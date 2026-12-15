@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Life at 15 Love · EP01 overlay renderer</title>
+<!-- Renders the graphics/text layer for one frame at a time: window.renderAt(seconds).
+     Transparent wherever B-roll shows; render.py screenshots each frame. -->
+<style>
+@font-face { font-family: 'Kanit'; src: url('../assets/fonts/Kanit-Medium.ttf'); font-weight: 500; }
+@font-face { font-family: 'Kanit'; src: url('../assets/fonts/Kanit-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Kanit'; src: url('../assets/fonts/Kanit-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Kanit'; src: url('../assets/fonts/Kanit-ExtraBold.ttf'); font-weight: 800; }
+@font-face { font-family: 'Anuphan'; src: url('../assets/fonts/Anuphan[wght].ttf'); font-weight: 100 700; }
+:root {
+  --blue: #2459C9; --navy: #13284A; --white: #FFFFFF; --ball: #DDF247;
+  --green: #2E9E4F; --honey: #F5C65A; --pink: #E8789A; --orchid: #F0AAF0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; background: transparent; overflow: hidden; }
+body { font-family: 'Anuphan', sans-serif; color: var(--white); -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden; }
+.bg { position: absolute; inset: 0;
+  background: radial-gradient(120% 80% at 30% 18%, #3069E0 0%, #2459C9 38%, #1A438F 78%, #13284A 100%); }
+.court { position: absolute; inset: 0; }
+.kanit { font-family: 'Kanit', sans-serif; }
+.hdr { position: absolute; left: 70px; right: 70px; top: 190px; height: 56px; display: flex;
+  align-items: center; justify-content: space-between; font-family: 'Kanit'; font-weight: 600;
+  font-size: 28px; letter-spacing: 3px; }
+.hdr .brand { display: flex; align-items: center; gap: 14px; }
+.hdr .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--ball); box-shadow: 0 0 0 4px rgba(221,242,71,.25); }
+.hdr .ep { opacity: .8; }
+.hdr-line { position: absolute; left: 70px; right: 70px; top: 258px; height: 3px; background: rgba(255,255,255,.28); }
+.hdr-line i { display: block; height: 100%; background: var(--ball); }
+.chip { display: inline-flex; align-items: center; gap: 12px; padding: 8px 26px 10px; border-radius: 999px;
+  font-family: 'Kanit'; font-weight: 600; font-size: 34px; line-height: 1.2; }
+.an { will-change: transform, opacity; }
+/* subtitles */
+#sub { position: absolute; left: 80px; right: 80px; top: 1360px; height: 200px; display: flex;
+  align-items: center; justify-content: center; }
+#sub span { display: inline-block; max-width: 880px; text-align: center; font-family: 'Anuphan';
+  font-weight: 600; font-size: 50px; line-height: 1.42; padding: 10px 30px 14px; border-radius: 22px;
+  background: rgba(19,40,74,.78); color: #fff; text-wrap: balance; }
+/* product cards */
+.card { position: absolute; background: #fff; border-radius: 30px; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(5,15,40,.38); display: flex; flex-direction: column; }
+.card .img { flex: 1; display: flex; align-items: center; justify-content: center; padding: 22px; min-height: 0; }
+.card .img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.card .lab { padding: 0 22px 20px; color: var(--navy); text-align: center; }
+.card .lab b { display: block; font-family: 'Kanit'; font-weight: 500; font-size: 24px; letter-spacing: 2px;
+  text-transform: uppercase; opacity: .62; }
+.card .lab em { display: block; font-style: normal; font-family: 'Kanit'; font-weight: 700; font-size: 34px; line-height: 1.15; }
+.card.hi { box-shadow: 0 0 0 8px var(--ball), 0 24px 60px rgba(5,15,40,.38); }
+.big { position: absolute; left: 70px; right: 70px; font-family: 'Kanit'; font-weight: 800; line-height: 1.08;
+  text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+.typechip { position: absolute; left: 70px; top: 300px; }
+.shade-top { position: absolute; left: 0; right: 0; top: 0; height: 900px;
+  background: linear-gradient(180deg, rgba(10,22,48,.70) 0%, rgba(10,22,48,.35) 55%, rgba(10,22,48,0) 100%); }
+.row { position: absolute; left: 60px; right: 60px; border-radius: 26px; background: rgba(255,255,255,.96);
+  color: var(--navy); display: grid; grid-template-columns: 128px 1fr; align-items: center; overflow: hidden; }
+.row .n { height: 100%; display: flex; align-items: center; justify-content: center; font-family: 'Kanit';
+  font-weight: 800; font-size: 54px; }
+.row .c { padding: 14px 26px 16px; }
+.row .c h3 { font-family: 'Kanit'; font-weight: 700; font-size: 40px; line-height: 1.1; }
+.row .c p { font-size: 29px; line-height: 1.3; font-weight: 600; }
+.row .c p.s { font-weight: 500; opacity: .75; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="sub"><span></span></div>
+<script src="timeline.js"></script>
+<script src="products.js"></script>
+<script>
+const W = 1080, H = 1920;
+const P = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eo = x => 1 - Math.pow(1 - clamp(x), 3);           // ease-out cubic
+const eio = x => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2; };
+const back = x => { x = clamp(x); const c = 1.5; return 1 + (c+1)*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
+const stage = document.getElementById('stage');
+const subEl = document.querySelector('#sub span'), subBox = document.getElementById('sub');
+let cur = -1;
+
+// ---------- shared pieces ----------
+function courtSVG() {
+  // tennis court lines in perspective, very subtle
+  return `<svg class="court" viewBox="0 0 1080 1920"><g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="6">
+    <path d="M140 1920 L420 520 L660 520 L940 1920"/><path d="M300 1920 L470 520 M780 1920 L610 520"/>
+    <path d="M330 980 L750 980"/><path d="M540 980 L540 1920"/><path d="M420 520 L660 520"/></g>
+    <g stroke="rgba(255,255,255,.06)" stroke-width="3">${Array.from({length:9},(_,i)=>`<path d="M${-200+i*180} 0 L${100+i*180} 1920"/>`).join('')}</g></svg>`;
+}
+function header(progress) {
+  return `<div class="hdr an" data-fx="fade" data-d="0"><div class="brand"><span class="dot"></span>LIFE AT 15–LOVE</div>
+    <div class="ep">STRINGS 101 · EP.01</div></div>
+    <div class="hdr-line"><i style="width:${progress*100}%"></i></div>`;
+}
+function typeChip(t, extra = '') {
+  const T = TYPES[t];
+  return `<span class="chip" style="background:${T.color};color:${T.ink}">${T.num === '+' ? 'HYBRID' : T.num + ' · ' + T.en}</span>${extra}`;
+}
+function card(p, x, y, w, h, hi, d = 0, sizes = null) {
+  const s = sizes || {};
+  return `<div class="card an${hi ? ' hi' : ''}" data-fx="pop" data-d="${d}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">
+    <div class="img"><img src="${p.img}"></div>
+    <div class="lab"><b style="font-size:${s.b||24}px">${p.brand}</b><em style="font-size:${s.m||34}px">${p.model}</em></div></div>`;
+}
+// generic entrance animation for .an elements; data-d = delay (s), data-fx = kind
+function animate(local) {
+  stage.querySelectorAll('.an').forEach(el => {
+    const d = parseFloat(el.dataset.d || 0), fx = el.dataset.fx || 'up', dur = parseFloat(el.dataset.dur || .45);
+    const x = (local - d) / dur, e = eo(x);
+    let tr = '', op = clamp(x * 1.6);
+    if (fx === 'up') tr = `translateY(${(1-e)*60}px)`;
+    else if (fx === 'left') tr = `translateX(${(1-e)*-90}px)`;
+    else if (fx === 'right') tr = `translateX(${(1-e)*90}px)`;
+    else if (fx === 'pop') { tr = `scale(${0.82 + 0.18*back(x)})`; }
+    else if (fx === 'fade') tr = '';
+    else if (fx === 'zoom') tr = `scale(${1.25 - .25*e})`;
+    el.style.opacity = op; el.style.transform = tr;
+  });
+}
+
+// ---------- cross-section drawings ----------
+function xsection(t, local, cx, cy, R, color) {
+  let s = '';
+  if (t === 0) { // core + wraps
+    const n = 30, shown = Math.floor(clamp((local - .3) / 1.4) * n);
+    const rot = local * 8;
+    s += `<circle cx="${cx}" cy="${cy}" r="${R*.70*eo(local/.5)}" fill="url(#g${t})"/>`;
+    for (let i = 0; i < shown; i++) {
+      const a = (i / n) * Math.PI * 2 + rot * Math.PI / 180;
+      s += `<circle cx="${cx + Math.cos(a)*R*.86}" cy="${cy + Math.sin(a)*R*.86}" r="${R*.085}" fill="${color}" stroke="#13284A" stroke-opacity=".25" stroke-width="3"/>`;
+    }
+    s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4"/>`;
+  } else if (t === 1) { // fibre bundle, filling out from centre
+    const r = R * .055, prog = clamp((local - .15) / 2.2);
+    s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="6"/>`;
+    for (let row = -18; row <= 18; row++) for (let col = -18; col <= 18; col++) {
+      const x = col * r * 2 + (row % 2 ? r : 0), y = row * r * 1.74;
+      const dd = Math.hypot(x, y); if (dd > R - r * 1.6) continue;
+      if (dd / R > prog) continue;
+      s += `<circle cx="${cx+x}" cy="${cy+y}" r="${r*.86}" fill="${color}" fill-opacity="${.55 + .45*(1-dd/R)}"/>`;
+    }
+  } else if (t === 2) { // twisted natural fibres (helix)
+    const strands = 5, L = R * 2.6, x0 = cx - L/2, ph = local * 2.4, reveal = clamp((local - .1) / 1.2);
+    for (let k = 0; k < strands; k++) {
+      let d = '';
+      for (let i = 0; i <= 120 * reveal; i++) {
+        const x = x0 + (i / 120) * L, a = (i / 120) * Math.PI * 6 + ph + k * (2*Math.PI/strands);
+        const y = cy + Math.sin(a) * R * .32;
+        d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      s += `<path d="${d}" fill="none" stroke="${k % 2 ? '#fff6dc' : color}" stroke-width="${R*.16}" stroke-linecap="round" stroke-opacity="${k%2? .75 : 1}"/>`;
+    }
+  } else if (t === 3) { // round + shaped monofilament
+    const e1 = back((local - .1) / .6), e2 = back((local - .45) / .6), rot = local * 25;
+    s += `<circle cx="${cx - R*.62}" cy="${cy}" r="${R*.5*e1}" fill="url(#g3)"/>`;
+    const pts = Array.from({length: 7}, (_, i) => { const a = i/7*Math.PI*2 + rot*Math.PI/180; return `${cx + R*.62 + Math.cos(a)*R*.52*e2},${cy + Math.sin(a)*R*.52*e2}`; }).join(' ');
+    s += `<polygon points="${pts}" fill="url(#g3)"/>`;
+    // spin arrows
+    const sp = clamp((local - .9) / .6);
+    if (sp > 0) s += `<path d="M ${cx + R*.62 - R*.72} ${cy - R*.2} A ${R*.75} ${R*.75} 0 0 1 ${cx + R*.62 + R*.55} ${cy - R*.55}" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="${400*sp} 999" marker-end="url(#ar)"/>`;
+  }
+  return s;
+}
+function defs() {
+  return `<defs>
+    <radialGradient id="g0" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9BE3B2"/><stop offset="1" stop-color="#2E9E4F"/></radialGradient>
+    <radialGradient id="g3" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F6FFB8"/><stop offset="1" stop-color="#B9CF2A"/></radialGradient>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#fff"/></marker>
+  </defs>`;
+}
+
+// ---------- scene builders: build(shot) -> html, update(shot, local) ----------
+const S = {};
+S.broll = {
+  build(sh) {
+    const T = sh.t != null ? TYPES[sh.t] : null;
+    return `<div class="shade-top"></div>${header(0)}
+      ${T ? `<div class="typechip an" data-fx="left" data-d=".05">${typeChip(sh.t)}</div>` : ''}
+      <div class="big an" data-fx="up" data-d=".12" style="top:${T ? 400 : 330}px;font-size:104px;color:#fff">${sh.big}</div>
+      ${sh.big2 ? `<div class="big an" data-fx="up" data-d=".3" style="top:${T ? 520 : 450}px;font-size:104px;color:var(--ball)">${sh.big2}</div>` : ''}`;
+  }
+};
+S.title = {
+  build() {
+    const chips = TYPES.slice(0, 4).map((T, i) => `<div class="an" data-fx="left" data-d="${1.6 + i*.28}" style="position:absolute;left:70px;top:${860 + i*112}px">
+      <span class="chip" style="background:${T.color};color:${T.ink};font-size:40px;padding:10px 30px 12px">${T.num} · ${T.en}</span></div>`).join('');
+    return `<div class="bg"></div>${courtSVG()}${header(0)}<svg id="bed" style="position:absolute;inset:0" viewBox="0 0 1080 1920"></svg>
+      <div class="an kanit" data-fx="up" data-d=".05" style="position:absolute;left:70px;top:340px;font-weight:600;font-size:36px;letter-spacing:4px;color:var(--ball)">TENNIS STRINGS 101</div>
+      <div class="big an" data-fx="up" data-d=".15" style="top:400px;font-size:118px">เอ็นเทนนิส</div>
+      <div class="big an" data-fx="up" data-d=".3" style="top:530px;font-size:118px">4 ประเภท</div>
+      <div class="big an" data-fx="up" data-d=".5" style="top:670px;font-size:92px;color:var(--ball)">เลือกแบบไหนดี?</div>${chips}`;
+  },
+  update(sh, l) { // racket string-bed lines drawn in on the right
+    const p = eo((l - .2) / 1.6); let s = '';
+    for (let i = 0; i < 9; i++) { const x = 780 + i*30; s += `<line x1="${x}" y1="880" x2="${x}" y2="${880 + 420*p}" stroke="#F5C65A" stroke-width="7" stroke-linecap="round"/>`; }
+    for (let i = 0; i < 12; i++) { const y = 900 + i*34, q = eo((l - .6 - i*.05) / .8); s += `<line x1="760" y1="${y}" x2="${760 + 260*q}" y2="${y}" stroke="#fff" stroke-opacity=".85" stroke-width="5" stroke-linecap="round"/>`; }
+    document.getElementById('bed').innerHTML = s;
+  }
+};
+S.type = {
+  build(sh) {
+    const T = TYPES[sh.t], intro = sh.phase === 'intro';
+    let h = `<div class="bg"></div>${courtSVG()}${header(0)}`;
+    if (intro) {
+      h += `<div class="an kanit" data-fx="zoom" data-d="0" style="position:absolute;left:60px;top:290px;font-weight:800;font-size:300px;line-height:1;color:${T.color};opacity:.95">${T.num}</div>
+        <div class="big an" data-fx="left" data-d=".15" style="top:600px;font-size:${T.en.length > 12 ? 104 : 116}px">${T.en}</div>
+        <div class="an" data-fx="left" data-d=".3" style="position:absolute;left:74px;top:735px;font-family:Kanit;font-weight:500;font-size:46px;opacity:.9">${T.th}</div>
+        <div class="an" data-fx="up" data-d=".5" style="position:absolute;left:70px;top:815px"><span class="chip" style="background:${T.color};color:${T.ink};font-size:38px">${T.tag}</span></div>
+        <svg id="xs" style="position:absolute;inset:0" viewBox="0 0 1080 1920"></svg>`;
+    } else {
+      h += `<div class="typechip an" data-fx="left" data-d="0">${typeChip(sh.t)}</div>
+        <svg id="xs" style="position:absolute;inset:0" viewBox="0 0 1080 1920"></svg>`;
+      const lab = T.labels;
+      if (sh.t === 3) {
+        h += `<div class="an kanit" data-fx="up" data-d=".3" style="position:absolute;left:120px;width:340px;text-align:center;top:930px;font-weight:600;font-size:38px">${lab[0]}</div>
+          <div class="an kanit" data-fx="up" data-d=".55" style="position:absolute;left:620px;width:340px;text-align:center;top:930px;font-weight:600;font-size:38px">${lab[1]}</div>`;
+      } else {
+        h += `<div class="an kanit" data-fx="up" data-d=".4" style="position:absolute;left:70px;right:70px;text-align:center;top:1000px;font-weight:600;font-size:42px">${lab.join('  ·  ')}</div>`;
+      }
+      h += `<div style="position:absolute;left:70px;right:70px;top:1090px;display:flex;flex-wrap:wrap;gap:16px;justify-content:center">` +
+        T.points.map((p, i) => `<span class="chip an" data-fx="pop" data-d="${1.0 + i*.35}" style="background:rgba(255,255,255,.14);border:3px solid ${T.color};font-size:36px">${p}</span>`).join('') + `</div>
+        <div class="an" data-fx="up" data-d="${1.0 + T.points.length*.35 + .2}" style="position:absolute;left:70px;right:70px;top:1210px;text-align:center;font-family:Kanit;font-weight:600;font-size:36px">
+          <span style="color:${T.color}">เหมาะกับ</span> ${T.suit}</div>`;
+    }
+    return h;
+  },
+  update(sh, l) {
+    const T = TYPES[sh.t], intro = sh.phase === 'intro';
+    const svg = document.getElementById('xs');
+    if (intro) svg.innerHTML = defs() + `<g opacity=".95">${xsection(sh.t, l, 780, 1120, 200, T.color)}</g>`;
+    else {
+      const cy = sh.t === 2 ? 640 : 640, R = sh.t === 2 ? 220 : 270;
+      svg.innerHTML = defs() + xsection(sh.t, l + 2, 540, cy, R, T.color) +
+        (sh.t === 0 ? pointer(l, 540, 640, 320, 470, 'แกน', .3) : '');
+    }
+  }
+};
+function pointer(l, x1, y1, x2, y2, txt, d) { return ''; }
+S.hero = {
+  build(sh) {
+    const p = P[sh.p], T = TYPES[p.type];
+    return `<div class="bg"></div>${courtSVG()}${header(0)}
+      <div class="typechip an" data-fx="left" data-d="0">${typeChip(p.type)}</div>
+      ${card(p, 150, 400, 780, 900, false, .05, {b: 32, m: 50})}`;
+  },
+  update(sh, l) { const c = stage.querySelector('.card'); if (c && l > .45) c.style.transform = `scale(${1 + (l - .45) * .012})`; }
+};
+S.grid = {
+  build(sh) {
+    const list = PRODUCTS.filter(p => p.type === sh.t), hi = (sh.hi || '').split(',');
+    const cols = list.length <= 2 ? 2 : 3, rows = Math.ceil(list.length / cols);
+    const top = 390, avail = (sh.warn ? 1240 : 1320) - top, gap = 22;
+    const cw = cols === 2 ? 430 : 286, ch = Math.min(cols === 2 ? 620 : 330, Math.floor((avail - gap*(rows-1)) / rows));
+    const x0 = (W - (cols*cw + (cols-1)*gap)) / 2 - (cols === 3 ? 30 : 0);
+    const small = ch < 260 ? {b: 18, m: 24} : {b: 21, m: 28};
+    let h = `<div class="bg"></div>${courtSVG()}${header(0)}
+      <div class="typechip an" data-fx="left" data-d="0">${typeChip(sh.t, sh.title ? `<span class="kanit" style="margin-left:18px;font-weight:600;font-size:34px">${sh.title}</span>` : `<span class="kanit" style="margin-left:18px;font-weight:600;font-size:32px;opacity:.85">ตัวอย่างรุ่น</span>`)}</div>`;
+    list.forEach((p, i) => {
+      const r = Math.floor(i / cols), c = i % cols;
+      const n = Math.min(cols, list.length - r*cols), off = (cols - n) * (cw + gap) / 2;
+      h += card(p, x0 + off + c*(cw + gap), top + r*(ch + gap), cw, ch, hi.includes(p.id), .05 + i*.07, cols === 2 ? {b: 24, m: 32} : small);
+    });
+    if (sh.warn) h += `<div class="an" data-fx="up" data-d=".9" style="position:absolute;left:70px;right:70px;top:1262px;text-align:center">
+      <span class="chip" style="background:var(--navy);color:#fff;font-size:36px;border:3px solid var(--ball)">⚠ ${sh.warn}</span></div>`;
+    return h;
+  }
+};
+S.tension = {
+  build() {
+    return `<div class="bg"></div>${courtSVG()}${header(0)}
+      <div class="typechip an" data-fx="left" data-d="0">${typeChip(3)}</div>
+      <div class="big an" data-fx="up" data-d=".1" style="top:390px;font-size:100px;text-align:center">ทนขาด</div>
+      <div class="big an" data-fx="pop" data-d=".35" style="top:500px;font-size:120px;text-align:center;color:var(--ball)">≠</div>
+      <div class="big an" data-fx="up" data-d=".55" style="top:630px;font-size:100px;text-align:center">คงความตึง</div>
+      <svg id="gauge" style="position:absolute;inset:0" viewBox="0 0 1080 1920"></svg>
+      <div class="an kanit" data-fx="up" data-d="1.1" style="position:absolute;left:0;right:0;top:1235px;text-align:center;font-weight:600;font-size:40px">
+        <span style="color:var(--ball)">✓</span> เอ็นยังไม่ขาด &nbsp; <span style="color:var(--honey)">↓</span> แต่ความตึงลดลงได้</div>`;
+  },
+  update(sh, l) {
+    const cx = 540, cy = 1050, R = 220, v = .92 - .5 * eio((l - .9) / 1.6); // needle position 0..1
+    const arc = (a0, a1, col, w) => { const p = a => [cx + Math.cos(Math.PI + a*Math.PI)*R, cy + Math.sin(Math.PI + a*Math.PI)*R];
+      const [x0, y0] = p(a0), [x1, y1] = p(a1); return `<path d="M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`; };
+    const a = Math.PI + v*Math.PI, op = clamp((l - .6) / .4);
+    document.getElementById('gauge').innerHTML = `<g opacity="${op}">${arc(0, 1, 'rgba(255,255,255,.18)', 34)}${arc(0, v, '#DDF247', 34)}
+      <line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(a)*(R-50)}" y2="${cy + Math.sin(a)*(R-50)}" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="${cx}" cy="${cy}" r="22" fill="#fff"/>
+      <text x="${cx - R}" y="${cy + 60}" fill="#fff" font-family="Anuphan" font-size="30" text-anchor="middle" opacity=".8">หย่อน</text>
+      <text x="${cx + R}" y="${cy + 60}" fill="#fff" font-family="Anuphan" font-size="30" text-anchor="middle" opacity=".8">ตึง</text></g>`;
+  }
+};
+S.hybridIntro = {
+  build() {
+    const T = TYPES[4];
+    return `<div class="bg"></div>${courtSVG()}${header(0)}
+      <div class="an kanit" data-fx="zoom" data-d="0" style="position:absolute;left:60px;top:330px;font-weight:800;font-size:200px;line-height:1;color:${T.color}">HYBRID</div>
+      <div class="big an" data-fx="up" data-d=".6" style="top:580px;font-size:84px">ไม่ใช่เอ็นอีกประเภท</div>
+      <div class="big an" data-fx="up" data-d="1.1" style="top:690px;font-size:96px;color:var(--ball)">= วิธีขึ้นเอ็น</div>
+      <div class="an" data-fx="up" data-d="1.6" style="position:absolute;left:70px;top:860px"><span class="chip" style="background:${T.color};color:${T.ink};font-size:40px">ผสมเอ็น 2 แบบ ในไม้เดียว</span></div>`;
+  }
+};
+S.racket = {
+  build() {
+    return `<div class="bg"></div>${courtSVG()}${header(0)}
+      <div class="typechip an" data-fx="left" data-d="0">${typeChip(4)}</div>
+      <svg id="rk" style="position:absolute;inset:0" viewBox="0 0 1080 1920"></svg>
+      <div id="lm" style="position:absolute;left:60px;top:1160px;width:440px;opacity:0">
+        <div class="chip" style="background:var(--honey);color:var(--navy);font-size:34px">เส้นตั้ง · Mains</div>
+        <div class="kanit" style="margin-top:12px;font-weight:700;font-size:46px;color:var(--honey)">Natural Gut</div></div>
+      <div id="lc" style="position:absolute;right:60px;top:1160px;width:440px;text-align:right;opacity:0">
+        <div class="chip" style="background:var(--ball);color:var(--navy);font-size:34px">เส้นนอน · Crosses</div>
+        <div class="kanit" style="margin-top:12px;font-weight:700;font-size:46px;color:var(--ball)">Polyester</div></div>`;
+  },
+  update(sh, l) {
+    const vo = sh.a + l, cx = 540, cy = 690, rx = 255, ry = 330;
+    const fr = eo(l / .6), pm = clamp((vo - sh.mains + .2) / 1.0), pc = clamp((vo - sh.crosses + .2) / 1.0);
+    let s = `<g opacity="${fr}">
+      <path d="M ${cx-60} ${cy+ry-10} L ${cx-24} ${cy+ry+200} L ${cx-24} ${cy+ry+330} M ${cx+60} ${cy+ry-10} L ${cx+24} ${cy+ry+200} L ${cx+24} ${cy+ry+330}" stroke="#fff" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <rect x="${cx-38}" y="${cy+ry+300}" width="76" height="40" rx="10" fill="#13284A" stroke="#fff" stroke-width="6"/>
+      <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="rgba(255,255,255,.06)" stroke="#fff" stroke-width="26"/></g>
+      <clipPath id="hd"><ellipse cx="${cx}" cy="${cy}" rx="${rx-14}" ry="${ry-14}"/></clipPath><g clip-path="url(#hd)">`;
+    for (let i = -7; i <= 7; i++) { const x = cx + i*30, q = eo(pm*1.6 - Math.abs(i)*.04); if (q <= 0) continue;
+      s += `<line x1="${x}" y1="${cy-ry}" x2="${x}" y2="${cy-ry + 2*ry*q}" stroke="#F5C65A" stroke-width="9"/>`; }
+    for (let j = -9; j <= 9; j++) { const y = cy + j*32, q = eo(pc*1.6 - (j+9)*.03); if (q <= 0) continue;
+      s += `<line x1="${cx-rx}" y1="${y}" x2="${cx-rx + 2*rx*q}" y2="${y}" stroke="#DDF247" stroke-width="8"/>`; }
+    s += `</g>`;
+    document.getElementById('rk').innerHTML = s;
+    const lm = document.getElementById('lm'), lc = document.getElementById('lc');
+    lm.style.opacity = clamp(pm*2); lm.style.transform = `translateX(${(1-eo(pm*1.5))*-60}px)`;
+    lc.style.opacity = clamp(pc*2); lc.style.transform = `translateX(${(1-eo(pc*1.5))*60}px)`;
+  }
+};
+S.summary = {
+  build(sh) {
+    const R = [
+      [0, 'เพิ่งเริ่มเล่น ยังหาฟีลไม่เจอ', 'รอบด้าน · ราคาสบายกระเป๋า'],
+      [1, 'สวิงเบา อยากได้แรงส่ง', 'นุ่ม · ช่วยส่งแรง · ตีหนักอาจขาดเร็ว'],
+      [2, 'ชอบสัมผัสนุ่ม มีงบเพิ่ม', 'ยืดหยุ่น · ตีสบาย · รักษาความตึงดี'],
+      [3, 'สวิงเร็ว ลูกชอบเลยเส้นหลัง', 'คุมลูก · สปิน · ทนขาด · กระด้างกว่า'],
+    ];
+    let h = `<div class="bg"></div>${courtSVG()}${header(0)}
+      <div class="big an" data-fx="up" data-d="0" style="top:280px;font-size:76px">เลือกเอ็นให้เข้ามือ</div>
+      <div class="an" data-fx="up" data-d=".1" style="position:absolute;left:60px;top:378px"><span class="chip" style="background:var(--ball);color:var(--navy);font-size:30px">🔖 SAVE ไว้ดูตอนเปลี่ยนเอ็น</span></div>`;
+    R.forEach(([t, suit, pts], i) => {
+      const T = TYPES[t];
+      h += `<div class="row an" data-fx="left" data-d="${.2 + i*.15}" style="top:${450 + i*160}px;height:148px">
+        <div class="n" style="background:${T.color};color:${T.ink}">${T.num}</div>
+        <div class="c"><h3>${T.en} <span style="font-family:Anuphan;font-weight:600;font-size:28px;opacity:.6">${T.th}</span></h3>
+        <p>เหมาะกับ: ${suit}</p><p class="s">${pts}</p></div></div>`;
+    });
+    h += `<div class="row an" data-fx="left" data-d=".85" style="top:1092px;height:96px;background:rgba(240,170,240,.96)">
+        <div class="n" style="font-size:30px;color:var(--navy)">HYBRID</div>
+        <div class="c"><p style="font-size:29px">ผสม 2 แบบ เส้นตั้ง × เส้นนอน เพื่อปรับความนุ่มและการคุมลูก</p></div></div>
+      <div id="cta" style="position:absolute;left:60px;right:60px;top:1204px;height:140px;border-radius:26px;background:var(--navy);border:3px solid var(--ball);
+        display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
+        <div class="kanit" style="font-weight:800;font-size:42px;letter-spacing:4px;color:var(--ball)">LIKE · SHARE · FOLLOW</div>
+        <div class="kanit" style="font-weight:600;font-size:32px">TikTok @lifeat15_love &nbsp;·&nbsp; FB · IG @lifeat15love</div></div>`;
+    return h;
+  },
+  update(sh, l) { const c = document.getElementById('cta'); const x = (sh.a + l - sh.cta) / .45;
+    c.style.opacity = clamp(x); c.style.transform = `translateY(${(1-eo(x))*40}px)`; }
+};
+
+// ---------- frame driver ----------
+window.renderAt = function (T) {            // T = absolute video seconds
+  const vo = T - OFF;
+  let i = SHOTS.findIndex(s => vo >= s.a && vo < s.b); if (i < 0) i = SHOTS.length - 1;
+  const sh = SHOTS[i], local = vo - sh.a;
+  if (i !== cur) { stage.innerHTML = S[sh.k].build(sh); cur = i; }
+  if (S[sh.k].update) S[sh.k].update(sh, local);
+  animate(local);
+  // header progress bar = position in the episode
+  const bar = stage.querySelector('.hdr-line i'); if (bar) bar.style.width = (clamp(vo / VO_END) * 100) + '%';
+  // subtitles
+  const s = SUBS.find(x => vo >= x[0] - .05 && vo < x[1] + .12);
+  if (s) { subEl.textContent = s[2]; subBox.style.opacity = 1; } else subBox.style.opacity = 0;
+  return { shot: i, kind: sh.k, broll: sh.k === 'broll' ? sh.clip : null };
+};
+window.allImages = () => Promise.all([...document.images].map(im => im.decode().catch(() => null)));
+</script>
+</body>
+</html>
