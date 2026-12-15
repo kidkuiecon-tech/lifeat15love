@@ -3,8 +3,9 @@
 
 ## คิววิดีโอ
 - B1 https://mixkit.co/free-stock-video/tennis-ball-bouncing-in-slow-motion-101289/
-- B2 https://www.pexels.com/video/tennis-racket-and-balls-in-sports-bag-closeup-34449202/
-- B3 https://www.pexels.com/video/women-walking-on-tennis-court-with-rackets-34445399/
+- B2 00:05–00:10 โคลสอัปรองเท้าและหน้าไม้ที่เห็นเส้นเอ็น เลือกเฟรมที่เห็นไม้ชัด https://mixkit.co/free-stock-video/tennis-players-feet-875/
+- B3 00:10–00:14 ผู้หญิงเสื้อชมพูเล่นเทนนิส https://mixkit.co/free-stock-video/tennis-player-during-a-match-876/
+- B2 และ B3 ตรวจภาพตัวอย่างและหน้า Mixkit Free License แล้ว ก่อนตัดตรวจเฟรมจริงอีกครั้ง ใช้ภาพกีฬาเทนนิสที่เห็นหน้าไม้ขึงเอ็น ห้ามใช้ไม้แผ่นเจาะรูของ padel
 - B4 https://www.pexels.com/video/a-person-playing-tennis-5730331/
 - B5 https://mixkit.co/free-stock-video/man-serving-tennis-ball-878/
 - เครื่องขึ้นเอ็น (เสียเงิน) https://www.pond5.com/stock-footage/item/341326438-stringing-tennis-racket-sports-shop-during-afternoon
