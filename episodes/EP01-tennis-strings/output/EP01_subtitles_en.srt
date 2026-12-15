@@ -151,10 +151,14 @@ Which string are you using right now,
 and at what tension?
 
 39
-00:01:29,100 --> 00:01:31,680
-If you liked this clip, don't forget to like and share
+00:01:29,270 --> 00:01:33,100
+The full list of strings in this clip is in the comments.
 
 40
-00:01:31,580 --> 00:01:32,900
+00:01:33,490 --> 00:01:36,070
+If you liked this clip, don't forget to like and share
+
+41
+00:01:35,970 --> 00:01:37,290
 and follow along!
 

@@ -26,7 +26,7 @@ Mixkit “Talent in the Air” (ID 473) · Stock Music Free License · https://a
 
 ## เสียงพากย์
 
-ElevenLabs · เสียง “Think then talk” (voice_id hOO4fYGwHsTz3KwWs8AA, เสียงโคลนของเจ้าของช่อง) · eleven_v4 · ~686 credits
+ElevenLabs · เสียง “Think then talk” (voice_id hOO4fYGwHsTz3KwWs8AA, เสียงโคลนของเจ้าของช่อง) · eleven_v4 · ~686 + 33 credits (ประโยคเพิ่ม "ลิสต์อยู่ในคอมเมนต์")
 
 ## ฟอนต์
 

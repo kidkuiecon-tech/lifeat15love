@@ -6,7 +6,7 @@ Series: **Tennis Strings 101 | รู้เรื่องเอ็นเทน�
 
 | File | What |
 |---|---|
-| `EP01_final.mp4` | 1080×1920, 30 fps, H.264 + AAC, ~96 s, loudness −15 LUFS |
+| `EP01_final.mp4` | 1080×1920, 30 fps, H.264 + AAC, ~101 s, loudness −15 LUFS |
 | `EP01_cover_9x16.jpg` | Reels / TikTok cover (Kanit) |
 | `EP01_cover_4x5.jpg` | Same cover cropped for the IG profile grid |
 | `EP01_subtitles_th.srt` / `EP01_subtitles_en.srt` | Thai / English subtitles timed to the VO |
@@ -21,7 +21,7 @@ Credits and rights status: `CREDITS.md`.
 - Header on every graphic: `LIFE AT 15–LOVE` + `STRINGS 101 · EP.01` with a Ball Yellow progress line.
 - Product packs always sit on equal white cards (same size per grid, no brand bigger than another); the model named in the VO gets a Ball Yellow ring.
 - Safe zones: nothing important above y=180, subtitles at y≈1360–1560, nothing below y≈1620, grids pulled left of the TikTok button column.
-- Ends on a summary table that holds ~13 s, with the CTA showing both handles: TikTok @lifeat15_love · FB/IG @lifeat15love.
+- Ends on a summary table that holds ~13 s; at 89 s a Ball Yellow box + VO line says the string list is in the comments, with the CTA showing both handles: TikTok @lifeat15_love · FB/IG @lifeat15love.
 
 ## Pipeline
 

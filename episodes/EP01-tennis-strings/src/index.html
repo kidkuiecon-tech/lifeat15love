@@ -353,14 +353,22 @@ S.summary = {
     h += `<div class="row an" data-fx="left" data-d=".85" style="top:1092px;height:96px;background:rgba(240,170,240,.96)">
         <div class="n" style="font-size:30px;color:var(--navy)">HYBRID</div>
         <div class="c"><p style="font-size:29px">ผสม 2 แบบ เส้นตั้ง × เส้นนอน เพื่อปรับความนุ่มและการคุมลูก</p></div></div>
+      <div id="lst" style="position:absolute;left:60px;right:60px;top:1204px;height:140px;border-radius:26px;background:var(--ball);color:var(--navy);
+        display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
+        <div class="kanit" style="font-weight:800;font-size:46px">📌 ลิสต์เอ็นทุกรุ่นในคลิป</div>
+        <div class="kanit" style="font-weight:600;font-size:34px">อยู่ในคอมเมนต์แล้วค่ะ 👇</div></div>
       <div id="cta" style="position:absolute;left:60px;right:60px;top:1204px;height:140px;border-radius:26px;background:var(--navy);border:3px solid var(--ball);
         display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
         <div class="kanit" style="font-weight:800;font-size:42px;letter-spacing:4px;color:var(--ball)">LIKE · SHARE · FOLLOW</div>
         <div class="kanit" style="font-weight:600;font-size:32px">TikTok @lifeat15_love &nbsp;·&nbsp; FB · IG @lifeat15love</div></div>`;
     return h;
   },
-  update(sh, l) { const c = document.getElementById('cta'); const x = (sh.a + l - sh.cta) / .45;
-    c.style.opacity = clamp(x); c.style.transform = `translateY(${(1-eo(x))*40}px)`; }
+  update(sh, l) { const vo = sh.a + l;
+    const c = document.getElementById('cta'), x = (vo - sh.cta) / .45;
+    c.style.opacity = clamp(x); c.style.transform = `translateY(${(1-eo(x))*40}px)`;
+    // "list in comments" box: in at sh.list, out as the CTA comes in
+    const L = document.getElementById('lst'), y = (vo - sh.list) / .4;
+    L.style.opacity = clamp(y) * (1 - clamp(x * 1.5)); L.style.transform = `translateY(${(1-eo(y))*40}px)`; }
 };
 
 // ---------- frame driver ----------

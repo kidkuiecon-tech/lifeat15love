@@ -1,8 +1,8 @@
 // EP01 timeline. All times are VOICE-OVER seconds (vo). Absolute video time = vo + OFF.
 // To retime for a new VO take: update SUBS from the ASR output and shift shot boundaries.
 window.OFF = 0.4;               // lead-in before the voice starts
-window.VO_END = 92.3;           // last spoken word
-window.END = 96.3;              // vo-time of the last frame (summary hold after the CTA)
+window.VO_END = 96.685;      // incl. the inserted 'list in comments' line (+4.385 s after vo 88.57)           // last spoken word
+window.END = 100.685;             // vo-time of the last frame (summary hold after the CTA)
 
 // Type 0..3 = the four string groups, 4 = hybrid
 window.TYPES = [
@@ -63,7 +63,7 @@ window.SHOTS = [
   { a: 73.5,  b: 78.08, k: 'racket', mains: 74.78, crosses: 76.54 },
   { a: 78.08, b: 80.08, k: 'grid', t: 4, title: 'ตัวอย่างชุด Hybrid' },
   { a: 80.08, b: 82.96, k: 'broll', clip: 'b09', t: 4, big: 'ปรับความนุ่ม', big2: '+ การคุมลูก' },
-  { a: 82.96, b: 96.3,  k: 'summary', cta: 88.7 }
+  { a: 82.96, b: 100.685, k: 'summary', list: 88.87, cta: 93.085 }
 ];
 
 // Subtitles (vo time) — text follows narration_th.txt; English for the EN .srt
@@ -106,6 +106,7 @@ window.SUBS = [
   [82.96, 85.34, 'เซฟหน้านี้ไว้ดูตอนเปลี่ยนเอ็นได้เลยค่ะ', 'Save this page for your next restring.'],
   [85.34, 87.10, 'แล้วตอนนี้เพื่อน ๆ ใช้เอ็นรุ่นไหน', 'Which string are you using right now,'],
   [87.28, 88.44, 'ขึ้นกี่ปอนด์กันบ้างคะ?', 'and at what tension?'],
-  [88.70, 91.18, 'ถ้าชอบคลิปนี้ อย่าลืมกดไลก์ กดแชร์', "If you liked this clip, don't forget to like and share"],
-  [91.18, 92.40, 'แล้วติดตามกันด้วยนะคะ', 'and follow along!']
+  [88.87, 92.60, 'เราใส่ลิสต์รายการเอ็นทุกรุ่นในคลิป ไว้ในคอมเมนต์แล้วค่ะ', 'The full list of strings in this clip is in the comments.'],
+  [93.09, 95.57, 'ถ้าชอบคลิปนี้ อย่าลืมกดไลก์ กดแชร์', "If you liked this clip, don't forget to like and share"],
+  [95.57, 96.79, 'แล้วติดตามกันด้วยนะคะ', 'and follow along!']
 ];
