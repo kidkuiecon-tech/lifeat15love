@@ -1,5 +1,7 @@
 # EP.01 · Production notes (template for EP.02+)
 
+Series: **Tennis Strings 101 | รู้เรื่องเอ็นเทนนิสใน 6 นาที** — 3 ตอนต่อเนื่อง: EP.1 เลือกประเภท → EP.2 เลือกรูปทรงและขนาด → EP.3 เลือกความตึงและเวลาเปลี่ยน. Header on screen: `TENNIS STRINGS 101 · EP.n/3`; the summary page teases the next episode.
+
 ## Deliverables — `output/`
 
 | File | What |
@@ -53,6 +55,10 @@ python3 src/cover.py && python3 src/make_srt.py
 3. Transcribe the take (faster-whisper `large-v3-turbo`, Thai, word timestamps) and put the cue times into `SUBS`; move shot boundaries in `SHOTS` to match.
 4. Only use Mixkit clips whose page says `videoFree`; check the sport is tennis.
 5. Render stills, look at them, then frames → video.
+
+## Audio note
+
+`render.py video` mixes the audio to `build/mix.wav` first and muxes it afterwards. Doing the mix inside the same ffmpeg graph as the PNG overlay dropped VO frames (voice skipped and ran ahead of the picture) in the first render. Always check the final file with ASR or by listening before delivery.
 
 ## Known follow-ups for EP.01
 

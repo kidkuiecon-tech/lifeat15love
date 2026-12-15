@@ -99,15 +99,24 @@ def video():
     # 2) audio: VO delayed by OFF, music low with ducking under the VO, final loudness -15 LUFS
     vo = os.path.join(EP, 'vo', 'vo_th.wav'); music = os.path.join(ASSETS, 'music', 'mixkit-473-talent-in-the-air.mp3')
     dur = total / FPS
-    afilter = (f'[1:a]adelay={int(off*1000)}|{int(off*1000)},apad,atrim=0:{dur:.3f},asplit=2[vo][sc];'
-               f'[2:a]atrim=0:{dur:.3f},volume=0.22,afade=t=in:d=0.6,afade=t=out:st={dur-2.2:.3f}:d=2.2[m];'
+    # Every branch is resampled to 48 kHz stereo BEFORE asplit/sidechain: mixing a 48k VO with a 44.1k
+    # mp3 inside sidechaincompress made ffmpeg drop VO frames (voice skipped and ran ahead of the picture).
+    fmt = 'aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo'
+    afilter = (f'[1:a]{fmt},adelay={int(off*1000)}:all=1,apad=whole_dur={dur:.3f},asplit=2[vo][sc];'
+               f'[2:a]{fmt},atrim=0:{dur:.3f},asetpts=PTS-STARTPTS,volume=0.22,afade=t=in:d=0.6,afade=t=out:st={dur-2.2:.3f}:d=2.2[m];'
                f'[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];'
-               f'[vo][md]amix=inputs=2:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[a]')
+               f'[vo][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[a]')
+    # Step A: audio mixed on its own. Running it in the same filtergraph as the PNG overlay made ffmpeg
+    # drop VO frames, so the voice skipped and ran ahead of the picture.
+    mix = os.path.join(BUILD, 'mix.wav')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vo, '-i', music, '-filter_complex',
+                    afilter.replace('[1:a]', '[0:a]').replace('[2:a]', '[1:a]').replace('[a]', ''),
+                    '-t', f'{dur:.3f}', mix], check=True)
+    # Step B: picture (B-roll track + overlay frames), then mux the finished audio.
     out = os.path.join(BUILD, 'EP01_final.mp4')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', bgtrack, '-i', vo, '-i', music,
-                    '-framerate', str(FPS), '-i', os.path.join(BUILD, 'frames', '%05d.png'),
-                    '-filter_complex', f'[0:v][3:v]overlay=format=auto,format=yuv420p[v];{afilter}',
-                    '-map', '[v]', '-map', '[a]', '-t', f'{dur:.3f}', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', bgtrack, '-framerate', str(FPS), '-i', os.path.join(BUILD, 'frames', '%05d.png'),
+                    '-i', mix, '-filter_complex', '[0:v][1:v]overlay=format=auto,format=yuv420p[v]',
+                    '-map', '[v]', '-map', '2:a', '-t', f'{dur:.3f}', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
                     '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
     print(out)
 
