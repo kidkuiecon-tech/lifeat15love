@@ -1,1 +1,3 @@
 asset_id,filename_or_reference,type,description,available_ep,timecode_in,timecode_out,speaker,rights_status,notes
+A001,MaxSpin_logo_nobg.png,image,MaxSpin AutoTennis logo (transparent background; from user),EP01|EP02|EP03,,,,provided by user for MaxSpin collab,circle cut-out of user-supplied logo
+A002,OneDrive: 20261216 MaxSpin Auto Tennis Asset (35 clips; link kept private),video,Raw footage 16 Dec 2026 — see EP01-Court-Review/footage_log.md,EP01|EP02|EP03,,,,private — not uploaded to GitHub,HEVC 10-bit HLG vertical
