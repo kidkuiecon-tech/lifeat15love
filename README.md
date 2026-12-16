@@ -9,3 +9,7 @@
 ผลิตคลิป EP.1 ภาษาไทยตาม brief ให้ครบ 7 ช่วง ใช้เฉพาะข้อความใน narration_th.txt เป็นบทพูด ทำกราฟิกต้นฉบับและคัดภาพที่มีสิทธิ์ใช้ตาม sources.md จัดจังหวะภาพและซับตามเสียงจริง ส่ง MP4 แนวตั้ง 1080×1920 ไม่เกิน 120 วินาที พร้อม SRT ภาษาไทย ภาพปก และรายการเครดิต ตรวจความยาวและการแสดงผลภาษาไทยก่อนส่ง ห้ามเผยแพร่โดยอัตโนมัติ
 
 ชุดนี้เป็นต้นฉบับสำหรับผลิตวิดีโอ ลิงก์สื่อภายนอกยังไม่มีไฟล์ต้นฉบับหรือใบอนุญาตแนบมา
+
+## MaxSpin AutoTennis × Life at 15 Love · Mini Series (3 EP)
+
+เริ่มที่ [Production brief (Draft)](episodes/MaxSpin-AutoTennis/brief.md) — EP.1 Court Review & Meet the Owners, EP.2 Intermediate Training Advertorial, EP.3 Backhand Slice Coaching Experience. รอฟุตเทจจริงก่อนจัดทำบทพากย์ฉบับสุดท้ายและ shot-by-shot edit plan; ห้ามเผยแพร่โดยอัตโนมัติ
