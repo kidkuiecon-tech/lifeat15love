@@ -13,3 +13,12 @@
 ### ผลงาน EP.1 (ผลิตแล้ว)
 
 ไฟล์ส่งงานอยู่ใน [`episodes/EP01-tennis-strings/output/`](episodes/EP01-tennis-strings/output/) · วิธี render ใหม่และขั้นตอนทำ EP.02 อยู่ใน [PRODUCTION.md](episodes/EP01-tennis-strings/PRODUCTION.md) · เครดิตและสถานะสิทธิ์ภาพอยู่ใน [CREDITS.md](episodes/EP01-tennis-strings/CREDITS.md)
+
+## MaxSpin AutoTennis × Life at 15 Love · Mini Series (3 EP)
+
+เริ่มที่ [Production brief (Draft)](episodes/MaxSpin-AutoTennis/brief.md) — EP.1 Court Review & Meet the Owners, EP.2 Intermediate Training Advertorial, EP.3 Backhand Slice Coaching Experience. รอฟุตเทจจริงก่อนจัดทำบทพากย์ฉบับสุดท้ายและ shot-by-shot edit plan; ห้ามเผยแพร่โดยอัตโนมัติ
+
+
+## Tennis Strings 101 · EP.2 ยิ่งเหลี่ยม ยิ่งสปินจริงไหม?
+
+[ชุดผลิต EP.2](episodes/EP02-shape-gauge/README.md) · [บทพากย์](episodes/EP02-shape-gauge/narration_th.txt) · [คิวตัดต่อ](episodes/EP02-shape-gauge/brief.md)
