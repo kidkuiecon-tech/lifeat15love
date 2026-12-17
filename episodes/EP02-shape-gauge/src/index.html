@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Life at 15 Love · EP02 overlay renderer</title>
+<!-- Same system as EP01: window.renderAt(seconds) draws one frame; render.py screenshots it.
+     Transparent wherever B-roll shows. -->
+<style>
+@font-face { font-family: 'Kanit'; src: url('../assets/fonts/Kanit-Medium.ttf'); font-weight: 500; }
+@font-face { font-family: 'Kanit'; src: url('../assets/fonts/Kanit-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Kanit'; src: url('../assets/fonts/Kanit-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Kanit'; src: url('../assets/fonts/Kanit-ExtraBold.ttf'); font-weight: 800; }
+@font-face { font-family: 'Anuphan'; src: url('../assets/fonts/Anuphan[wght].ttf'); font-weight: 100 700; }
+:root { --blue:#2459C9; --navy:#13284A; --white:#FFFFFF; --ball:#DDF247; --green:#2E9E4F; --honey:#F5C65A; --pink:#E8789A; --orchid:#F0AAF0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; background: transparent; overflow: hidden; }
+body { font-family: 'Anuphan', sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden; }
+.bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 30% 18%, #3069E0 0%, #2459C9 38%, #1A438F 78%, #13284A 100%); }
+.court { position: absolute; inset: 0; }
+.kanit { font-family: 'Kanit', sans-serif; }
+.hdr { position: absolute; left: 70px; right: 70px; top: 190px; height: 56px; display: flex; align-items: center; justify-content: space-between;
+  font-family: 'Kanit'; font-weight: 600; font-size: 28px; letter-spacing: 3px; }
+.hdr .brand { display: flex; align-items: center; gap: 14px; }
+.hdr .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--ball); box-shadow: 0 0 0 4px rgba(221,242,71,.25); }
+.hdr .ep { opacity: .8; }
+.hdr-line { position: absolute; left: 70px; right: 70px; top: 258px; height: 3px; background: rgba(255,255,255,.28); }
+.hdr-line i { display: block; height: 100%; background: var(--ball); }
+.chip { display: inline-flex; align-items: center; gap: 12px; padding: 8px 26px 10px; border-radius: 999px; font-family: 'Kanit'; font-weight: 600; font-size: 34px; line-height: 1.2; }
+.an { will-change: transform, opacity; }
+#sub { position: absolute; left: 80px; right: 80px; top: 1360px; height: 200px; display: flex; align-items: center; justify-content: center; }
+#sub span { display: inline-block; max-width: 880px; text-align: center; font-family: 'Anuphan'; font-weight: 600; font-size: 50px; line-height: 1.42;
+  padding: 10px 30px 14px; border-radius: 22px; background: rgba(19,40,74,.78); color: #fff; text-wrap: balance; }
+.card { position: absolute; background: #fff; border-radius: 30px; overflow: hidden; box-shadow: 0 24px 60px rgba(5,15,40,.38); display: flex; flex-direction: column; }
+.card .img { flex: 1; display: flex; align-items: center; justify-content: center; padding: 22px; min-height: 0; }
+.card .img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.card .lab { padding: 0 22px 20px; color: var(--navy); text-align: center; }
+.card .lab b { display: block; font-family: 'Kanit'; font-weight: 500; font-size: 24px; letter-spacing: 2px; text-transform: uppercase; opacity: .62; }
+.card .lab em { display: block; font-style: normal; font-family: 'Kanit'; font-weight: 700; font-size: 34px; line-height: 1.15; }
+.big { position: absolute; left: 70px; right: 70px; font-family: 'Kanit'; font-weight: 800; line-height: 1.08; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+.typechip { position: absolute; left: 70px; top: 300px; }
+.shade-top { position: absolute; left: 0; right: 0; top: 0; height: 900px; background: linear-gradient(180deg, rgba(10,22,48,.70) 0%, rgba(10,22,48,.35) 55%, rgba(10,22,48,0) 100%); }
+.row { position: absolute; left: 60px; right: 60px; border-radius: 26px; background: rgba(255,255,255,.96); color: var(--navy); display: grid; grid-template-columns: 128px 1fr; align-items: center; overflow: hidden; }
+.row .n { height: 100%; display: flex; align-items: center; justify-content: center; font-family: 'Kanit'; font-weight: 800; font-size: 54px; }
+.row .c { padding: 14px 26px 16px; }
+.row .c h3 { font-family: 'Kanit'; font-weight: 700; font-size: 38px; line-height: 1.1; }
+.row .c p { font-size: 29px; line-height: 1.3; font-weight: 600; }
+.note { position: absolute; left: 70px; right: 70px; text-align: center; font-family: 'Anuphan'; font-weight: 500; font-size: 26px; opacity: .78; }
+.lbl { position: absolute; font-family: 'Kanit'; font-weight: 600; text-align: center; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="sub"><span></span></div>
+<script src="timeline.js"></script>
+<script src="products.js"></script>
+<script>
+const W = 1080, H = 1920;
+const P = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eo = x => 1 - Math.pow(1 - clamp(x), 3);
+const eio = x => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2; };
+const back = x => { x = clamp(x); const c = 1.5; return 1 + (c+1)*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
+const stage = document.getElementById('stage');
+const subEl = document.querySelector('#sub span'), subBox = document.getElementById('sub');
+let cur = -1;
+const YEL = '#DDF247', NAVY = '#13284A';
+
+function courtSVG() {
+  return `<svg class="court" viewBox="0 0 1080 1920"><g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="6">
+    <path d="M140 1920 L420 520 L660 520 L940 1920"/><path d="M300 1920 L470 520 M780 1920 L610 520"/>
+    <path d="M330 980 L750 980"/><path d="M540 980 L540 1920"/><path d="M420 520 L660 520"/></g>
+    <g stroke="rgba(255,255,255,.06)" stroke-width="3">${Array.from({length:9},(_,i)=>`<path d="M${-200+i*180} 0 L${100+i*180} 1920"/>`).join('')}</g></svg>`;
+}
+function header() {
+  return `<div class="hdr an" data-fx="fade" data-d="0"><div class="brand"><span class="dot"></span>LIFE AT 15–LOVE</div><div class="ep">${EP_LABEL}</div></div>
+    <div class="hdr-line"><i></i></div>`;
+}
+const base = () => `<div class="bg"></div>${courtSVG()}${header()}`;
+const chip = (txt, bg = YEL, ink = NAVY, extra = '') => `<span class="chip" style="background:${bg};color:${ink};${extra}">${txt}</span>`;
+function card(p, x, y, w, h, d = 0, s = {}, extra = '') {
+  return `<div class="card an" data-fx="pop" data-d="${d}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${extra}">
+    <div class="img">${p.img ? `<img src="${p.img}">` : `<svg viewBox="0 0 400 400" style="width:70%;height:70%"><rect x="0" y="0" width="400" height="400" rx="40" fill="#13284A"/>${shape(p.graphic, 200, 200, 130, 0, YEL)}</svg>`}</div>
+    <div class="lab"><b style="font-size:${s.b||24}px">${p.brand}</b><em style="font-size:${s.m||34}px">${p.model}</em>
+      <i style="display:block;font-style:normal;font-family:Anuphan;font-weight:500;font-size:${Math.max(15, (s.b||24) - 4)}px;opacity:.55;margin-top:4px">${p.img ? 'ภาพ: ' + p.credit : 'กราฟิกหน้าตัด'}</i></div></div>`;
+}
+// cross-section outline: round / square / hex / oct
+function shape(kind, cx, cy, r, rot = 0, fill = YEL, extra = '') {
+  if (kind === 'round') return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" ${extra}/>`;
+  const n = { square: 4, hex: 6, oct: 8 }[kind];
+  const off = { square: Math.PI/4, hex: 0, oct: Math.PI/8 }[kind] + rot;
+  const pts = Array.from({length: n}, (_, i) => { const a = off + i * 2*Math.PI/n; return `${(cx + Math.cos(a)*r).toFixed(1)},${(cy + Math.sin(a)*r).toFixed(1)}`; }).join(' ');
+  return `<polygon points="${pts}" fill="${fill}" ${extra}/>`;
+}
+// ring around the printed gauge label (bottom-left of the Hyper-G Round pack photos), from the image's on-screen box
+function labelRing(img) { const r = img.getBoundingClientRect();
+  return `<rect x="${r.left + .10*r.width}" y="${r.top + .853*r.height}" width="${.31*r.width}" height="${.085*r.height}" rx="12" fill="none" stroke="${YEL}" stroke-width="8"/>`; }
+const SHAPE_TH = { round: 'กลม', square: '4 เหลี่ยม', hex: '6 เหลี่ยม', oct: '8 เหลี่ยม' };
+function animate(local) {
+  stage.querySelectorAll('.an').forEach(el => {
+    const d = parseFloat(el.dataset.d || 0), fx = el.dataset.fx || 'up', dur = parseFloat(el.dataset.dur || .45);
+    const x = (local - d) / dur, e = eo(x);
+    let tr = '', op = clamp(x * 1.6);
+    if (fx === 'up') tr = `translateY(${(1-e)*60}px)`;
+    else if (fx === 'left') tr = `translateX(${(1-e)*-90}px)`;
+    else if (fx === 'right') tr = `translateX(${(1-e)*90}px)`;
+    else if (fx === 'pop') tr = `scale(${0.82 + 0.18*back(x)})`;
+    else if (fx === 'zoom') tr = `scale(${1.25 - .25*e})`;
+    el.style.opacity = op; el.style.transform = tr;
+  });
+}
+const svgLayer = id => `<svg id="${id}" style="position:absolute;inset:0" viewBox="0 0 1080 1920"></svg>`;
+const ARROW = `<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#fff"/></marker>
+  <marker id="ary" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${YEL}"/></marker></defs>`;
+
+// ---------- scenes ----------
+const S = {};
+S.broll = { build: sh => `<div class="shade-top"></div>${header()}
+  <div class="typechip an" data-fx="left" data-d=".05">${chip(sh.tag)}</div>
+  <div class="big an" data-fx="up" data-d=".12" style="top:400px;font-size:${sh.big.length > 9 ? 96 : 110}px;color:#fff">${sh.big}</div>
+  ${sh.big2 ? `<div class="big an" data-fx="up" data-d=".3" style="top:525px;font-size:72px;color:var(--ball)">${sh.big2}</div>` : ''}` };
+
+S.twins = {
+  build: () => base() + `
+    <div class="an kanit" data-fx="up" data-d="0" style="position:absolute;left:70px;top:300px;font-weight:600;font-size:36px;color:var(--ball)">ชื่อเดียวกัน · Hyper-G</div>
+    <div class="big an" data-fx="up" data-d=".1" style="top:350px;font-size:96px">แต่หน้าตัดไม่เหมือนกัน</div>
+    ${card(P.hgr, 70, 520, 455, 640, .15, {b: 22, m: 32})}${card(P.hg, 555, 520, 455, 640, .3, {b: 22, m: 32})}
+    ${svgLayer('tw')}`,
+  update(sh, l) { const q = back((l - 1.2) / .5);
+    document.getElementById('tw').innerHTML = q > 0 ? `<g>${shape('round', 297, 1215, 58*q, 0, YEL, 'stroke="#13284A" stroke-width="6"')}${shape('square', 782, 1215, 70*q, 0, YEL, 'stroke="#13284A" stroke-width="6"')}</g>` : ''; }
+};
+S.twinShapes = {
+  build: () => base() + `<div class="big an" data-fx="up" data-d="0" style="top:320px;font-size:84px;text-align:center">กลม <span style="color:var(--ball)">vs</span> สี่เหลี่ยม</div>
+    ${svgLayer('ts')}
+    <div class="lbl an" data-fx="up" data-d=".4" style="left:60px;width:440px;top:1040px;font-size:40px">Hyper-G Round<br><span style="color:var(--ball)">กลม</span></div>
+    <div class="lbl an" data-fx="up" data-d=".55" style="left:580px;width:440px;top:1040px;font-size:40px">Hyper-G<br><span style="color:var(--ball)">4 เหลี่ยม</span></div>`,
+  update(sh, l) { const a = back(l / .5), b = back((l - .2) / .5), rot = l * .25;
+    document.getElementById('ts').innerHTML = `${shape('round', 280, 760, 170*a)}${shape('square', 800, 760, 205*b, rot*0)}
+      <circle cx="280" cy="760" r="${170*a}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/>`; }
+};
+S.title = {
+  build: () => base() + `
+    <div class="an kanit" data-fx="up" data-d=".05" style="position:absolute;left:70px;top:330px;font-weight:600;font-size:34px;letter-spacing:2px;color:var(--ball)">TENNIS STRINGS 101 | รู้เรื่องเอ็นเทนนิสใน 6 นาที</div>
+    <div class="big an" data-fx="up" data-d=".15" style="top:390px;font-size:130px">ยิ่งเหลี่ยม</div>
+    <div class="big an" data-fx="up" data-d=".3" style="top:530px;font-size:130px;color:var(--ball)">ยิ่งสปิน?</div>
+    <div class="an" data-fx="up" data-d=".5" style="position:absolute;left:70px;top:720px">${chip('EP.2 · รูปทรง & ขนาดเอ็น', '#fff', NAVY, 'font-size:40px')}</div>
+    ${svgLayer('mo')}`,
+  update(sh, l) { // the cross-section gains sides: round → 4 → 6 → 8
+    const kinds = ['round', 'square', 'hex', 'oct'], k = Math.min(3, Math.floor(clamp((l - .5) / 2.6) * 4));
+    const pulse = 1 + .08 * Math.sin(clamp((l - .5) / 2.6) * 4 % 1 * Math.PI);
+    document.getElementById('mo').innerHTML = `${shape(kinds[k], 540, 1080, 190 * pulse * eo((l - .3) / .5), l * .3)}
+      <text x="540" y="1340" fill="#fff" font-family="Kanit" font-weight="700" font-size="46" text-anchor="middle">${['กลม','4 เหลี่ยม','6 เหลี่ยม','8 เหลี่ยม'][k]}</text>`; }
+};
+S.shapes4 = {
+  build: () => base() + `<div class="big an" data-fx="up" data-d="0" style="top:300px;font-size:92px">ดูที่ “หน้าตัด”</div>${svgLayer('s4')}` +
+    [['Hyper-G Round', 'กลม', 300, 620], ['Hyper-G', '4 เหลี่ยม', 780, 620], ['Lynx Tour', '6 เหลี่ยม', 300, 1010], ['RPM Blast', '8 เหลี่ยม', 780, 1010]]
+      .map(([n, t, x, y], i) => `<div class="lbl an" data-fx="up" data-d="${.15 + i*.18}" style="left:${x-220}px;width:440px;top:${y+150}px;font-size:36px">${n} · <span style="color:var(--ball)">${t}</span></div>`).join(''),
+  update(sh, l) { document.getElementById('s4').innerHTML = [['round',300,620],['square',780,620],['hex',300,1010],['oct',780,1010]]
+      .map(([k, x, y], i) => shape(k, x, y, (k === 'square' ? 135 : 115) * back((l - .1 - i*.18) / .45))).join(''); }
+};
+S.hero = {
+  build(sh) { const p = P[sh.p];
+    return base() + `<div class="typechip an" data-fx="left" data-d="0">${chip(sh.shape ? 'SHAPE · หน้าตัด' : 'SURFACE · ผิว')}</div>
+      ${card(p, 120, 390, 660, sh.shape ? 900 : 780, .05, {b: 30, m: 48})}${svgLayer('hb')}
+      ${sh.shape ? `<div class="lbl an" data-fx="up" data-d=".45" style="left:690px;width:300px;top:1080px;font-size:46px;text-shadow:0 4px 16px rgba(0,0,0,.5)">${sh.label}</div>`
+        : `<div class="big an" data-fx="up" data-d=".45" style="top:1190px;font-size:64px;text-align:center"><span style="color:var(--ball)">Rough</span> = ผิวสัมผัส</div>`}
+      ${sh.note ? `<div class="note an" data-fx="up" data-d=".9" style="top:1280px">${sh.note}</div>` : ''}`; },
+  update(sh, l) { const q = back((l - .35) / .5), c = document.querySelector('.card');
+    if (c && l > .45) c.style.transform = `scale(${1 + (l - .45) * .01})`;
+    document.getElementById('hb').innerHTML = sh.shape ? `<circle cx="840" cy="920" r="${150*q}" fill="#13284A" stroke="${YEL}" stroke-width="8"/>
+      ${shape(sh.shape, 840, 920, (sh.shape === 'square' ? 100 : 84) * q, l * .25)}` :
+      `<g opacity="${clamp(q)}"><rect x="700" y="870" width="290" height="110" rx="55" fill="#13284A" stroke="${YEL}" stroke-width="6"/>
+        ${Array.from({length: 9}, (_, i) => `<circle cx="${735 + i*28}" cy="${925 + (i%2 ? 10 : -10)}" r="7" fill="${YEL}"/>`).join('')}</g>`; }
+};
+S.roughVsShape = {
+  build: () => base() + `<div class="big an" data-fx="up" data-d="0" style="top:300px;font-size:84px">แยกดู 2 เรื่อง</div>${svgLayer('rv')}
+    <div class="lbl an" data-fx="up" data-d=".3" style="left:70px;width:440px;top:960px;font-size:42px">หน้าตัด<br><span style="font-size:32px;color:var(--ball)">= นับเหลี่ยม</span></div>
+    <div class="lbl an" data-fx="up" data-d=".5" style="left:570px;width:440px;top:960px;font-size:42px">ผิว (Rough)<br><span style="font-size:32px;color:var(--ball)">= ผิวสัมผัส</span></div>
+    <div class="note an" data-fx="up" data-d="1.1" style="top:1150px;font-size:34px;opacity:.9">คำว่า Rough ไม่ได้บอกจำนวนเหลี่ยม</div>`,
+  update(sh, l) { const a = back((l - .15) / .5), b = eo((l - .35) / .9);
+    let tex = ''; for (let i = 0; i < 14; i++) { const x = 600 + i*26; if (x > 600 + 360*b) break; tex += `<circle cx="${x}" cy="${740 + (i%2 ? 22 : -22)}" r="9" fill="#13284A" opacity=".55"/>`; }
+    document.getElementById('rv').innerHTML = `${shape('oct', 290, 740, 150*a, l*.2)}
+      <rect x="600" y="690" width="${360*b}" height="100" rx="50" fill="${YEL}"/>${tex}
+      <line x1="540" y1="560" x2="540" y2="920" stroke="#fff" stroke-opacity=".3" stroke-width="4" stroke-dasharray="12 12"/>`; }
+};
+S.twoPoints = {
+  build: () => base() + `<div class="big an" data-fx="up" data-d="0" style="top:300px;font-size:84px">นับเหลี่ยม <span style="color:var(--ball)">≠</span> ฟันธงสปิน</div>
+    <div class="row an" data-fx="left" data-d=".5" style="top:520px;height:210px"><div class="n" style="background:var(--ball);color:var(--navy)">1</div>
+      <div class="c"><h3>เอ็น × ลูก</h3><p>BALL BITE · ขอบเอ็นจับผิวลูก</p></div></div>
+    <div class="row an" data-fx="left" data-d="1.0" style="top:760px;height:210px"><div class="n" style="background:var(--honey);color:var(--navy)">2</div>
+      <div class="c"><h3>เอ็น × เอ็น</h3><p>SNAPBACK · เอ็นเลื่อน แล้วดีดกลับ</p></div></div>
+    <div class="note an" data-fx="up" data-d="1.6" style="top:1030px;font-size:34px;opacity:.9">ลองดูทีละจุด 👇</div>`
+};
+// side view: ball brushes up across string cross-sections
+S.ballBite = {
+  build: () => base() + `<div class="typechip an" data-fx="left" data-d="0">${chip('จุดที่ 1 · BALL BITE')}</div>${svgLayer('bb')}
+    <div class="note an" data-fx="up" data-d=".2" style="top:1290px">แผนภาพอธิบาย · มุมมองด้านข้าง ไม่ใช่ภาพจริง</div>`,
+  update(sh, l) {
+    const colX = 720, lift = -170 * eio((l - .9) / 1.9);                       // racket face moves up (brushing)
+    const contact = clamp((l - .8) / .25) * (1 - clamp((l - 2.9) / .3));        // 0..1 while touching
+    const flat = 34 * contact;                                                  // ball flattening on the strings
+    const bx = l < .8 ? 120 + (colX - 40 - 300 - 120) * eo(l / .8) : (l < 2.9 ? colX - 40 - 300 + flat : colX - 40 - 300 - 340 * eo((l - 2.9) / .9));
+    const by = 800 + (l < 2.9 ? lift * .55 * clamp((l - .8) / 2.1) : lift * .55 - 260 * eo((l - 2.9) / .9));
+    const spin = l < .9 ? 0 : (l - .9) * 220 + (l > 2.9 ? (l - 2.9) * 500 : 0);  // degrees, topspin
+    let s = ARROW + `<clipPath id="area"><rect x="0" y="370" width="1080" height="900"/></clipPath><g clip-path="url(#area)"><clipPath id="bc"><rect x="0" y="0" width="${colX - 40 + 2}" height="1920"/></clipPath>
+      <g clip-path="url(#bc)"><circle cx="${bx}" cy="${by}" r="300" fill="${YEL}"/>
+        <g transform="rotate(${spin} ${bx} ${by})"><path d="M ${bx-300} ${by-40} C ${bx-120} ${by-200}, ${bx+120} ${by-200}, ${bx+300} ${by-40}" fill="none" stroke="#fff" stroke-width="16"/>
+        <path d="M ${bx-300} ${by+80} C ${bx-120} ${by+240}, ${bx+120} ${by+240}, ${bx+300} ${by+80}" fill="none" stroke="#fff" stroke-width="16"/></g></g>`;
+    // string cross-sections (racket face seen edge-on)
+    for (let i = -6; i <= 6; i++) { const y = 800 + i * 95 + lift; const hit = contact > 0 && Math.abs(y - by) < 260;
+      s += shape('oct', colX, y, 34, 0, '#fff', `stroke="${NAVY}" stroke-width="5"`);
+      if (hit) s += `<circle cx="${colX - 34}" cy="${y}" r="${10 + 6*Math.sin(l*20 + i)}" fill="${YEL}" stroke="${NAVY}" stroke-width="3" opacity="${contact}"/>`; }
+    s += `<line x1="${colX}" y1="${180 + lift}" x2="${colX}" y2="${1420 + lift}" stroke="#fff" stroke-opacity=".25" stroke-width="6"/>`;
+    // labels
+    const la = clamp((l - 1.0) / .4);
+    s += `<g opacity="${la}"><line x1="900" y1="1000" x2="900" y2="700" stroke="${YEL}" stroke-width="10" marker-end="url(#ary)"/>
+      <text x="900" y="1060" fill="#fff" font-family="Kanit" font-weight="700" font-size="40" text-anchor="middle">สวิงปาดขึ้น</text></g>
+      <g opacity="${clamp((l - 1.6) / .4)}"><text x="370" y="1240" fill="${YEL}" font-family="Kanit" font-weight="700" font-size="44" text-anchor="middle">ขอบเอ็นช่วยจับผิวลูก</text></g>
+      <g opacity="${clamp((l - 2.2) / .4)}"><path d="M ${bx - 200} ${by - 330} A 330 330 0 0 1 ${bx + 160} ${by - 300}" fill="none" stroke="#fff" stroke-width="9" marker-end="url(#ar)"/></g></g>`;
+    document.getElementById('bb').innerHTML = s;
+  }
+};
+// front view: mains slide along the crosses, then snap back while the ball is still on the strings
+function snapOffset(vo) {           // sideways displacement (px) of the mains near the ball
+  const cyc = (t0, t1, t2, t3, A) => vo < t0 ? 0 : vo < t1 ? A * eio((vo - t0) / (t1 - t0)) : vo < t2 ? A : vo < t3 ? A * (1 - eio((vo - t2) / (t3 - t2))) - (vo - t2) / (t3 - t2) * Math.sin(((vo - t2) / (t3 - t2)) * Math.PI) * A * .25 : 0;
+  return cyc(43.46, 45.3, 45.98, 47.2, 46) + cyc(51.0, 51.8, 52.1, 52.7, 46);
+}
+S.snap = {
+  build(sh) {
+    return base() + `<div class="typechip an" data-fx="left" data-d="0">${chip('จุดที่ 2 · SNAPBACK', 'var(--honey)')}</div>
+      <div id="ph" style="position:absolute;left:70px;right:70px;top:372px;display:flex;gap:14px;justify-content:center">
+        ${['1 สัมผัส', '2 เลื่อน', '3 ดีดกลับ'].map(t => `<span class="chip" style="font-size:32px;background:rgba(255,255,255,.12);color:#fff;border:3px solid rgba(255,255,255,.35)">${t}</span>`).join('')}</div>
+      ${svgLayer('sn')}
+      <div id="sb" class="big" style="top:1140px;font-size:86px;text-align:center;color:var(--ball);opacity:0">SNAPBACK</div>
+      <div id="rd" style="position:absolute;left:70px;right:70px;top:1240px;text-align:center;opacity:0"><span class="chip" style="background:#fff;color:${NAVY};font-size:34px">⚪ เอ็นกลมก็ดีดกลับได้</span></div>
+      <div class="note" style="top:1312px;font-size:24px">แผนภาพขยายการเคลื่อนที่ให้เห็นชัด · ไม่ใช่ผลวัดจริง</div>`;
+  },
+  update(sh, l) {
+    const vo = sh.a + l, cx = 540, cy = 800, span = 320, gap = 58, ballR = 135;
+    const impact = clamp((vo - 42.06) / .35), off = snapOffset(vo);
+    // phase chips
+    const ph = vo < 43.46 ? 0 : vo < 45.98 ? 1 : 2;
+    document.querySelectorAll('#ph .chip').forEach((c, i) => { const on = i === ph && vo < 50.46 || (vo >= 50.46 && i === 2);
+      c.style.background = on ? YEL : 'rgba(255,255,255,.12)'; c.style.color = on ? NAVY : '#fff'; c.style.borderColor = on ? YEL : 'rgba(255,255,255,.35)'; });
+    let s = ARROW + `<clipPath id="hd"><rect x="${cx-span}" y="${cy-span}" width="${2*span}" height="${2*span}" rx="40"/></clipPath>
+      <rect x="${cx-span}" y="${cy-span}" width="${2*span}" height="${2*span}" rx="40" fill="rgba(19,40,74,.45)" stroke="#fff" stroke-width="10"/><g clip-path="url(#hd)">`;
+    // crosses (horizontal, white)
+    for (let j = -5; j <= 5; j++) s += `<line x1="${cx-span}" y1="${cy + j*gap}" x2="${cx+span}" y2="${cy + j*gap}" stroke="#fff" stroke-opacity=".75" stroke-width="9"/>`;
+    // mains (vertical, yellow) bend sideways near the ball
+    for (let i = -5; i <= 5; i++) { const x0 = cx + i*gap, k = Math.exp(-Math.pow((x0 - cx) / 150, 2));
+      let d = ''; for (let y = cy - span; y <= cy + span; y += 12) { const g = Math.exp(-Math.pow((y - cy) / 170, 2)); d += (y === cy - span ? 'M' : 'L') + (x0 + off * k * g).toFixed(1) + ' ' + y; }
+      s += `<path d="${d}" fill="none" stroke="${YEL}" stroke-width="11" stroke-linecap="round"/>`; }
+    s += `</g>`;
+    // the ball sits on the string bed (translucent so the strings stay visible)
+    s += `<circle cx="${cx}" cy="${cy}" r="${ballR * (0.6 + .4*back(impact))}" fill="${YEL}" fill-opacity="${.35*impact}" stroke="#fff" stroke-width="6" stroke-opacity="${impact}"/>`;
+    // slide arrow while moving, spin arrow after the snap back
+    if (vo > 43.6 && vo < 46.2) s += `<line x1="${cx - 60}" y1="${cy - span - 22}" x2="${cx + 80}" y2="${cy - span - 22}" stroke="#fff" stroke-width="9" marker-end="url(#ar)" opacity="${clamp((vo - 43.6)/.3)}"/>`;
+    if (vo > 46.0 && vo < 47.6) s += `<line x1="${cx + 80}" y1="${cy - span - 22}" x2="${cx - 60}" y2="${cy - span - 22}" stroke="${YEL}" stroke-width="9" marker-end="url(#ary)"/>`;
+    const sp = clamp((vo - 46.6) / .6);
+    if (sp > 0) { const rot = (vo - 46.6) * 260;
+      s += `<g transform="rotate(${rot} ${cx} ${cy})" opacity="${sp}"><path d="M ${cx} ${cy - ballR - 36} A ${ballR + 36} ${ballR + 36} 0 0 1 ${cx + ballR + 36} ${cy}" fill="none" stroke="#fff" stroke-width="10" marker-end="url(#ar)"/>
+        <path d="M ${cx} ${cy + ballR + 36} A ${ballR + 36} ${ballR + 36} 0 0 1 ${cx - ballR - 36} ${cy}" fill="none" stroke="#fff" stroke-width="10" marker-end="url(#ar)"/></g>`;
+      if (vo > 48.86) s += `<text x="${cx}" y="${cy + 14}" fill="${NAVY}" font-family="Kanit" font-weight="800" font-size="44" text-anchor="middle" opacity="${clamp((vo-48.86)/.3)}">หมุนเพิ่ม</text>`; }
+    // round strings: small round cross-sections slide too
+    document.getElementById('sn').innerHTML = s;
+    const sb = document.getElementById('sb'); sb.style.opacity = clamp((vo - 50.46) / .35); sb.style.transform = `scale(${.9 + .1*back((vo - 50.46)/.45)})`;
+    document.getElementById('rd').style.opacity = clamp((vo - 52.7) / .35);
+  }
+};
+S.gaugePacks = {
+  build: () => base() + `<div class="typechip an" data-fx="left" data-d="0">${chip('GAUGE · ขนาดเอ็น')}</div>
+    <div class="big an" data-fx="up" data-d=".1" style="top:390px;font-size:76px">ดูขนาดเอ็นบนซอง</div>
+    ${card(P.hgr17, 70, 540, 455, 680, .2, {b: 20, m: 28})}${card(P.hgr16, 555, 540, 455, 680, .35, {b: 20, m: 28})}${svgLayer('gp')}
+    <div class="note an" data-fx="up" data-d="3.1" style="top:1250px;font-size:32px;opacity:.95">Hyper-G Round รุ่นเดียวกัน · ดูมุมซ้ายล่างของซอง</div>`,
+  update(sh, l) { const q = clamp((l - 3.0) / .4);
+    document.getElementById('gp').innerHTML = q > 0 ? `<g opacity="${q}">${[...stage.querySelectorAll('.card img')].map(labelRing).join('')}</g>` : ''; }
+};
+S.gaugeLabel = {
+  build(sh) { const mm = sh.g === '17' ? '1.20' : '1.30';
+    return base() + `<div class="typechip an" data-fx="left" data-d="0">${chip('Solinco Hyper-G Round')}</div>
+      ${card(P['hgr' + sh.g], 70, 390, 560, 880, .05, {b: 20, m: 26})}${svgLayer('gl')}
+      <div class="big an" data-fx="up" data-d=".3" style="left:650px;top:560px;font-size:84px;text-align:center">เบอร์<br>${sh.g}</div>
+      <div class="big an" data-fx="pop" data-d=".55" style="left:650px;top:800px;font-size:76px;text-align:center;color:var(--ball)">${mm}<br>mm</div>`; },
+  update(sh, l) { const q = clamp((l - .5) / .4), r = (sh.g === '17' ? 1.20 : 1.30) * 50 * back((l - .7) / .5);
+    const img = stage.querySelector('.card img');
+    document.getElementById('gl').innerHTML = (img && q > 0 ? `<g opacity="${q}">${labelRing(img)}</g>` : '') + `<circle cx="830" cy="1120" r="${Math.max(0, r)}" fill="${YEL}" stroke="#fff" stroke-width="5"/>`; }
+};
+S.gaugeCircles = {
+  build: () => base() + `<div class="big an" data-fx="up" data-d="0" style="top:310px;font-size:84px;text-align:center">เบอร์มาก <span style="color:var(--ball)">=</span> เส้นเล็ก</div>${svgLayer('gc')}
+    <div class="lbl an" data-fx="up" data-d=".4" style="left:70px;width:440px;top:960px;font-size:46px">เบอร์ 17<br><span style="color:var(--ball)">1.20 mm</span></div>
+    <div class="lbl an" data-fx="up" data-d=".55" style="left:570px;width:440px;top:960px;font-size:46px">เบอร์ 16<br><span style="color:var(--ball)">1.30 mm</span></div>
+    <div class="note an" data-fx="up" data-d="1.4" style="top:1180px;font-size:30px;opacity:.9">วงกลมวาดตามสัดส่วนจริง (×150)</div>`,
+  update(sh, l) { const a = back((l - .1) / .5), b = back((l - .3) / .5);
+    document.getElementById('gc').innerHTML = `<circle cx="290" cy="720" r="${1.20*150*a}" fill="${YEL}"/><circle cx="790" cy="720" r="${1.30*150*b}" fill="${YEL}"/>
+      <line x1="${290-180}" y1="${720}" x2="${290+180}" y2="720" stroke="${NAVY}" stroke-width="5" opacity="${clamp(l-.8)}"/><line x1="${790-195}" y1="720" x2="${790+195}" y2="720" stroke="${NAVY}" stroke-width="5" opacity="${clamp(l-.8)}"/>`; }
+};
+S.gaugeScale = {
+  build: () => base() + `<div class="big an" data-fx="up" data-d="0" style="top:300px;font-size:76px">เทียบข้ามแบรนด์</div>
+    <div class="big an" data-fx="up" data-d=".15" style="top:395px;font-size:76px;color:var(--ball)">ดูที่ “มิลลิเมตร”</div>
+    <div class="an kanit" data-fx="up" data-d=".3" style="position:absolute;left:70px;top:520px;font-weight:600;font-size:32px;opacity:.85">ตัวอย่าง: Solinco Hyper-G Round ทุกขนาด</div>${svgLayer('gs')}`,
+  update(sh, l) { const rows = [['18', 1.15], ['17', 1.20], ['16L', 1.25], ['16', 1.30]]; let s = '';
+    rows.forEach(([g, mm], i) => { const y = 640 + i*150, q = eo((l - .3 - i*.15) / .5), len = (mm - 1.0) * 2200 * q;
+      s += `<text x="70" y="${y + 52}" fill="#fff" font-family="Kanit" font-weight="800" font-size="54">${g}</text>
+        <rect x="200" y="${y}" width="${len}" height="${mm*50}" rx="${mm*25}" fill="${YEL}"/>
+        <text x="${210 + len + 14}" y="${y + 50}" fill="#fff" font-family="Kanit" font-weight="700" font-size="46" opacity="${q}">${mm.toFixed(2)} mm</text>`; });
+    document.getElementById('gs').innerHTML = s; }
+};
+S.thicker = {
+  build: () => base() + `<div class="typechip an" data-fx="left" data-d="0">${chip('ถ้าเอ็นขาดบ่อย')}</div>
+    ${card(P.hgr16l, 70, 400, 400, 560, .1, {b: 18, m: 25})}${card(P.hgr16, 610, 400, 400, 560, .5, {b: 18, m: 25})}
+    <div class="big an" data-fx="pop" data-d=".35" style="top:600px;font-size:110px;text-align:center">→</div>
+    <div class="big an" data-fx="up" data-d=".8" style="top:1010px;font-size:78px;text-align:center">1.25 <span style="color:var(--ball)">→</span> 1.30 mm</div>
+    <div class="note an" data-fx="up" data-d="2.4" style="top:1130px;font-size:36px;opacity:.95">เส้นใหญ่ขึ้น มักทนขาดกว่า · ในรุ่นเดิม</div>
+    <div class="note an" data-fx="up" data-d="2.8" style="top:1190px;font-size:26px">ตัวอย่างนี้ใช้เมื่อเอ็นขาดบ่อยเท่านั้น</div>`
+};
+S.checklist = {
+  build: () => base() + `<div class="typechip an" data-fx="left" data-d="0">${chip('ทดลองแบบแฟร์ ๆ')}</div>
+    <div class="card an" data-fx="pop" data-d=".05" style="left:70px;top:400px;width:940px;height:860px;padding:50px 56px;color:${NAVY};display:block">
+      <div class="kanit" style="font-weight:800;font-size:52px">บันทึกเอ็นของฉัน 📝</div>
+      ${[['ไม้เดิม', 0], ['ขึ้นปอนด์เท่าเดิม', 1.24], ['จดชั่วโมงที่ตีได้ก่อนขาด', 2.44]].map(([t, d], i) =>
+        `<div class="ck an" data-fx="left" data-d="${d}" style="display:flex;align-items:center;gap:22px;margin-top:${i ? 26 : 40}px;font-family:Kanit;font-weight:700;font-size:46px">
+          <span style="width:64px;height:64px;border-radius:16px;background:var(--ball);display:inline-flex;align-items:center;justify-content:center;font-size:44px">✓</span>${t}</div>`).join('')}
+      <div class="an" data-fx="up" data-d="3.0" style="margin-top:44px;border-top:3px dashed #c9d3e6;padding-top:28px;font-family:Anuphan;font-weight:600;font-size:38px;line-height:1.7">
+        1.25 mm · ตีได้ ____ ชม.<br>1.30 mm · ตีได้ ____ ชม.</div></div>`
+};
+S.summary = {
+  build(sh) {
+    const R = [['1', YEL, 'นับเหลี่ยม ≠ ฟันธงสปิน', 'ดูหน้าตัด + ผิว (Rough) แยกกัน'],
+               ['2', '#F5C65A', 'Ball Bite + Snapback', 'ขอบเอ็นจับลูก · เส้นตั้งเลื่อนแล้วดีดกลับ'],
+               ['3', '#FFFFFF', 'เบอร์มาก = เส้นเล็ก', 'เทียบข้ามแบรนด์ ดูตัวเลข mm'],
+               ['4', '#2E9E4F', 'ขาดบ่อย → เส้นใหญ่ขึ้น', 'รุ่นเดิม ไม้เดิม ปอนด์เดิม แล้วจดชั่วโมง']];
+    let h = base() + `<div class="big an" data-fx="up" data-d="0" style="top:280px;font-size:72px">เลือกเอ็นครั้งหน้า</div>
+      <div class="an" data-fx="up" data-d=".1" style="position:absolute;left:60px;top:378px">${chip('🔖 SAVE ไว้ดูที่ร้านขึ้นเอ็น', YEL, NAVY, 'font-size:30px')}</div>
+      <div id="tz" style="position:absolute;right:60px;top:378px;opacity:0">${chip('ต่อ EP.3 → ปอนด์ & เวลาเปลี่ยน', 'rgba(255,255,255,.14)', '#fff', 'font-size:30px;border:3px solid #fff')}</div>`;
+    R.forEach(([n, c, t, p], i) => { h += `<div class="row an" data-fx="left" data-d="${.2 + i*.15}" style="top:${450 + i*172}px;height:156px">
+      <div class="n" style="background:${c};color:${c === '#2E9E4F' ? '#fff' : NAVY}">${n}</div><div class="c"><h3>${t}</h3><p>${p}</p></div></div>`; });
+    h += `<div id="lst" style="position:absolute;left:60px;right:60px;top:1150px;height:140px;border-radius:26px;background:var(--ball);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
+        <div class="kanit" style="font-weight:800;font-size:46px">📌 รายการเอ็นในคลิป</div><div class="kanit" style="font-weight:600;font-size:34px">อยู่ในคอมเมนต์แล้วค่ะ 👇</div></div>
+      <div id="cta" style="position:absolute;left:60px;right:60px;top:1150px;height:140px;border-radius:26px;background:var(--navy);border:3px solid var(--ball);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
+        <div class="kanit" style="font-weight:800;font-size:42px;letter-spacing:4px;color:var(--ball)">LIKE · SHARE · FOLLOW</div>
+        <div class="kanit" style="font-weight:600;font-size:32px">TikTok @lifeat15_love &nbsp;·&nbsp; FB · IG @lifeat15love</div></div>`;
+    return h;
+  },
+  update(sh, l) { const vo = sh.a + l;
+    const tz = document.getElementById('tz'), t = (vo - sh.teaser) / .4; tz.style.opacity = clamp(t); tz.style.transform = `translateY(${(1-eo(t))*30}px)`;
+    const c = document.getElementById('cta'), x = (vo - sh.cta) / .45; c.style.opacity = clamp(x); c.style.transform = `translateY(${(1-eo(x))*40}px)`;
+    const L = document.getElementById('lst'), y = (vo - sh.list) / .4; L.style.opacity = clamp(y) * (1 - clamp(x*1.5)); L.style.transform = `translateY(${(1-eo(y))*40}px)`; }
+};
+
+// ---------- frame driver ----------
+window.renderAt = function (T) {
+  const vo = T - OFF;
+  let i = SHOTS.findIndex(s => vo >= s.a && vo < s.b); if (i < 0) i = SHOTS.length - 1;
+  const sh = SHOTS[i], local = vo - sh.a;
+  if (i !== cur) { stage.innerHTML = S[sh.k].build(sh); cur = i; }
+  if (S[sh.k].update) S[sh.k].update(sh, local);
+  animate(local);
+  const bar = stage.querySelector('.hdr-line i'); if (bar) bar.style.width = (clamp(vo / VO_END) * 100) + '%';
+  const s = SUBS.find(x => vo >= x[0] - .05 && vo < x[1] + .12);
+  if (s) { subEl.textContent = s[2]; subBox.style.opacity = 1; } else subBox.style.opacity = 0;
+  return { shot: i, kind: sh.k, broll: sh.k === 'broll' ? sh.clip : null };
+};
+window.allImages = () => Promise.all([...document.images].map(im => im.decode().catch(() => null)));
+</script>
+</body>
+</html>
