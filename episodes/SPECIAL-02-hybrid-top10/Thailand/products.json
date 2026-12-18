@@ -1,0 +1,204 @@
+[
+  {
+    "id": "01",
+    "name": "จัดคู่เอง • ซื้อแยก 2 ซอง",
+    "mains": "Wilson Sensation",
+    "crosses": "Wilson Synthetic Gut Power",
+    "price": 640,
+    "products": [
+      {
+        "name": "Wilson Sensation",
+        "price": 450,
+        "shop": "https://th.wilson.com/en/products/wilson-sensation-130-tennis-string-wrz941000",
+        "url": "https://img.myshopline.com/image/store/1724897924038/WRZ941000E-0-Sensation-16-Pkg.png?h=2000&q=80&w=2000",
+        "file": "photos/2.png"
+      },
+      {
+        "name": "Wilson Synthetic Gut Power",
+        "price": 190,
+        "shop": "https://th.wilson.com/th/products/synthetic-gut-power-tennis-string-wr830130216",
+        "url": "https://img.myshopline.com/image/store/1724897924038/WR8301302-0-Synthetic-Gut-Power-Set-Red.png?h=2000&q=80&w=2000",
+        "file": "photos/1.png"
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "name": "จัดคู่เอง • ซื้อแยก 2 ซอง",
+    "mains": "Wilson Revolve",
+    "crosses": "Wilson Synthetic Gut Power",
+    "price": 640,
+    "products": [
+      {
+        "name": "Wilson Revolve",
+        "price": 450,
+        "shop": "https://th.wilson.com/en/products/wilson-revolve-17-%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%84%E0%B8%A1%E0%B9%89%E0%B9%80%E0%B8%97%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%AA-wrz946900-official-store?sku=18073522707491285027952080",
+        "url": "https://img.myshopline.com/image/store/1724897924038/88d97a291d1447339182985fdfe21e06.jpg?h=800&q=80&w=800",
+        "file": "photos/3.jpg"
+      },
+      {
+        "name": "Wilson Synthetic Gut Power",
+        "price": 190,
+        "shop": "https://th.wilson.com/th/products/synthetic-gut-power-tennis-string-wr830130216",
+        "url": "https://img.myshopline.com/image/store/1724897924038/WR8301302-0-Synthetic-Gut-Power-Set-Red.png?h=2000&q=80&w=2000",
+        "file": "photos/1.png"
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "name": "จัดคู่เอง • ซื้อแยก 2 ซอง",
+    "mains": "Luxilon ALU Power Rough",
+    "crosses": "Wilson Sensation",
+    "price": 1270,
+    "products": [
+      {
+        "name": "Luxilon ALU Power Rough",
+        "price": 820,
+        "shop": "https://th.wilson.com/th/products/luxilon-alu-power-rough-125-tennis-string-wrz995200",
+        "url": "https://img.myshopline.com/image/store/1724897924038/WRZ995200E-0-ALU-Power-Rough-125-Set-Silver.png?h=2000&q=80&w=2000",
+        "file": "photos/4.png"
+      },
+      {
+        "name": "Wilson Sensation",
+        "price": 450,
+        "shop": "https://th.wilson.com/en/products/wilson-sensation-130-tennis-string-wrz941000",
+        "url": "https://img.myshopline.com/image/store/1724897924038/WRZ941000E-0-Sensation-16-Pkg.png?h=2000&q=80&w=2000",
+        "file": "photos/2.png"
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "name": "Wilson Duo Control",
+    "mains": "Luxilon 4G Rough",
+    "crosses": "Wilson NXT Control",
+    "price": 820,
+    "products": [
+      {
+        "name": "Wilson Duo Control",
+        "price": 820,
+        "shop": "https://th.wilson.com/en/products/wilson-duo-control-luxilon-4g-rough-1.25-nxt-16-%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%84%E0%B8%A1%E0%B9%89%E0%B9%80%E0%B8%97%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%AA-wrz949720-official-store?sku=18073521996474548694472080",
+        "url": "https://img.myshopline.com/image/store/1724897924038/01c2c709be7b40969e5c3213e510a015.jpg?h=1024&q=90&w=1024",
+        "file": "photos/7.jpg"
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "name": "จัดคู่เอง • ซื้อแยก 2 ซอง",
+    "mains": "Wilson Sensation",
+    "crosses": "Luxilon Element",
+    "price": 1140,
+    "products": [
+      {
+        "name": "Wilson Sensation",
+        "price": 450,
+        "shop": "https://th.wilson.com/en/products/wilson-sensation-130-tennis-string-wrz941000",
+        "url": "https://img.myshopline.com/image/store/1724897924038/WRZ941000E-0-Sensation-16-Pkg.png?h=2000&q=80&w=2000",
+        "file": "photos/2.png"
+      },
+      {
+        "name": "Luxilon Element",
+        "price": 690,
+        "shop": "https://th.wilson.com/en/products/wilson-element-130-set-wrz990109-official-store",
+        "url": "https://img.myshopline.com/image/store/1724897924038/f4eb13a0b4c443c7974bcec94d6c707c.jpg?h=1024&q=80&w=1024",
+        "file": "photos/5.jpg"
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "name": "จัดคู่เอง • ซื้อแยก 2 ซอง",
+    "mains": "Luxilon 4G Soft",
+    "crosses": "Wilson Sensation",
+    "price": 1270,
+    "products": [
+      {
+        "name": "Luxilon 4G Soft",
+        "price": 820,
+        "shop": "https://th.wilson.com/en/products/luxilon-4g-rough-soft-125-tennis-string-in-gold",
+        "url": "https://img.myshopline.com/image/store/1724897924038/WRZ997111E-0-4G-Soft-125-Set-Gold.png?h=2000&q=80&w=2000",
+        "file": "photos/6.png"
+      },
+      {
+        "name": "Wilson Sensation",
+        "price": 450,
+        "shop": "https://th.wilson.com/en/products/wilson-sensation-130-tennis-string-wrz941000",
+        "url": "https://img.myshopline.com/image/store/1724897924038/WRZ941000E-0-Sensation-16-Pkg.png?h=2000&q=80&w=2000",
+        "file": "photos/2.png"
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "name": "จัดคู่เอง • ซื้อแยก 2 ซอง",
+    "mains": "Wilson Revolve",
+    "crosses": "Luxilon Element",
+    "price": 1140,
+    "products": [
+      {
+        "name": "Wilson Revolve",
+        "price": 450,
+        "shop": "https://th.wilson.com/en/products/wilson-revolve-17-%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%84%E0%B8%A1%E0%B9%89%E0%B9%80%E0%B8%97%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%AA-wrz946900-official-store?sku=18073522707491285027952080",
+        "url": "https://img.myshopline.com/image/store/1724897924038/88d97a291d1447339182985fdfe21e06.jpg?h=800&q=80&w=800",
+        "file": "photos/3.jpg"
+      },
+      {
+        "name": "Luxilon Element",
+        "price": 690,
+        "shop": "https://th.wilson.com/en/products/wilson-element-130-set-wrz990109-official-store",
+        "url": "https://img.myshopline.com/image/store/1724897924038/f4eb13a0b4c443c7974bcec94d6c707c.jpg?h=1024&q=80&w=1024",
+        "file": "photos/5.jpg"
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "name": "Toroline O-Snap",
+    "mains": "O-Toro",
+    "crosses": "O-Toro Snap Tour Flex",
+    "price": 750,
+    "products": [
+      {
+        "name": "Toroline O-Snap",
+        "price": 750,
+        "shop": "https://torolinethailand.com/product/o-snap/",
+        "url": "https://torolinethailand.com/wp-content/uploads/2026/04/IMG_2445.jpeg",
+        "file": "photos/8.jpg"
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "name": "Toroline K-POP",
+    "mains": "Wasabi",
+    "crosses": "Caviar",
+    "price": 600,
+    "products": [
+      {
+        "name": "Toroline K-POP",
+        "price": 600,
+        "shop": "https://torolinethailand.com/product/k-pop/",
+        "url": "https://torolinethailand.com/wp-content/uploads/2026/04/IMG_2455.jpeg",
+        "file": "photos/9.jpg"
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "name": "Toroline Stevie",
+    "mains": "O-Toro Tour",
+    "crosses": "Truffle X",
+    "price": 750,
+    "products": [
+      {
+        "name": "Toroline Stevie",
+        "price": 750,
+        "shop": "https://torolinethailand.com/product/stevie/",
+        "url": "https://torolinethailand.com/wp-content/uploads/2026/04/IMG_2440.jpeg",
+        "file": "photos/10.jpg"
+      }
+    ]
+  }
+]
