@@ -26,7 +26,8 @@ window.SHOTS = [
   { a: 72.12, b: 76.58, k: 'broll', clip: 'B04', tag: 'จุดที่ 3', big: 'คุมความลึก', big2: 'ได้เหมือนเดิม?' },
   { a: 76.58, b: 80.40, k: 'decay' },
   { a: 80.40, b: 85.34, k: 'decide' },
-  { a: 85.34, b: 107.3, k: 'notebook', ask: 93.68, finale: 96.22, cta: 99.88 }
+  { a: 85.34, b: 93.68, k: 'notebook' },
+  { a: 93.68, b: 107.3, k: 'summary', list: 93.68, finale: 96.22, cta: 99.88 }
 ];
 
 window.SUBS = [

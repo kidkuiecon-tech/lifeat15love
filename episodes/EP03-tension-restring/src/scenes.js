@@ -72,7 +72,11 @@ S.startTitle = {
   build: () => base() + `<div class="big an" data-fx="up" data-d="0" style="top:330px;font-size:104px">เริ่มลอง</div>
     <div class="big an" data-fx="up" data-d=".15" style="top:450px;font-size:104px;color:var(--ball)">ที่เท่าไหร่?</div>
     <div class="an" data-fx="up" data-d=".6" style="position:absolute;left:70px;top:640px">${chip('แนวทาง: Tennis Warehouse', '#fff', NAVY, 'font-size:40px')}</div>
-    <div class="note an" data-fx="up" data-d="1.0" style="top:760px;font-size:34px;text-align:left;opacity:.9">สำหรับไม้ที่เพิ่งลอง · ขึ้นเอ็นแบบเดียวทั้งหน้าไม้</div>`
+    <div class="note an" data-fx="up" data-d="1.0" style="top:760px;font-size:34px;text-align:left;opacity:.9">สำหรับไม้ที่เพิ่งลอง · ขึ้นเอ็นแบบเดียวทั้งหน้าไม้</div>
+    <svg class="an" data-fx="pop" data-d=".35" style="position:absolute;inset:0" viewBox="0 0 1080 1920">
+      <circle cx="540" cy="1080" r="190" fill="${YEL}"/>
+      <path d="M 372 990 Q 425 1080 372 1170 M 708 990 Q 655 1080 708 1170" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"/>
+      ${T('? lbs', 540, 1110, 84, NAVY, 'middle', 800)}</svg>`
 };
 S.startSplit = {
   build: () => base() + `<div class="typechip an" data-fx="left" data-d="0">${chip('ไม้ตัวอย่าง 45–55 lbs')}</div>
@@ -102,13 +106,14 @@ S.dial = {
     <div id="rb" class="row" style="top:1090px;height:150px;opacity:.45"><div class="n" style="background:#F5C65A;font-size:40px">↑2</div>
       <div class="c"><h3>ตีเลยเส้นหลังบ่อย · อยากคุมขึ้น</h3><p>50 → 52 lbs</p></div></div>
     <div class="note" style="top:1255px;font-size:24px">ตัวอย่างทดลองของเพจ · ปรับในช่วงที่ไม้แนะนำ · ไม่ใช่ระยะลูกตกที่วัดได้</div>`,
-  update(sh, l) { const vo = sh.a + l, v = dialValue(vo), cx = 540, cy = 640, R = 230;
-    const ang = v2 => Math.PI * (1 + (v2 - 40) / 20);           // 40..60 lbs across a half circle
-    let s = `<path d="M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy}" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="40"/>`;
-    for (let t = 40; t <= 60; t += 2) { const a = ang(t); s += `<line x1="${cx + Math.cos(a)*(R - 34)}" y1="${cy + Math.sin(a)*(R - 34)}" x2="${cx + Math.cos(a)*(R + 22)}" y2="${cy + Math.sin(a)*(R + 22)}" stroke="#fff" stroke-width="${t % 10 ? 4 : 8}"/>`;
-      if (t % 10 === 0) s += T(t, cx + Math.cos(a)*(R + 60), cy + Math.sin(a)*(R + 60) + 14, 34); }
-    const a = ang(v); s += `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(a)*(R - 40)}" y2="${cy + Math.sin(a)*(R - 40)}" stroke="${YEL}" stroke-width="14" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="26" fill="${YEL}"/>`;
-    s += T(v.toFixed(0) + ' lbs', cx, cy + 120, 96, '#fff', 'middle', 800);
+  update(sh, l) { const vo = sh.a + l, v = dialValue(vo), cx = 540, cy = 700, R = 250, f = x => (x - 40) / 20;
+    const arc = (a0, a1, col, w) => { const p = a => [cx + Math.cos(Math.PI + a*Math.PI)*R, cy + Math.sin(Math.PI + a*Math.PI)*R];
+      const [x0, y0] = p(a0), [x1, y1] = p(a1); return `<path d="M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`; };
+    const a = Math.PI + f(v)*Math.PI;
+    let s = arc(0, 1, 'rgba(255,255,255,.18)', 40) + arc(0, f(v), YEL, 40);
+    s += `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(a)*(R-56)}" y2="${cy + Math.sin(a)*(R-56)}" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="24" fill="#fff"/>`;
+    s += `<text x="${cx - R}" y="${cy + 64}" fill="#fff" font-family="Anuphan" font-size="30" text-anchor="middle" opacity=".8">หย่อน</text><text x="${cx + R}" y="${cy + 64}" fill="#fff" font-family="Anuphan" font-size="30" text-anchor="middle" opacity=".8">ตึง</text>`;
+    s += T(v.toFixed(0) + ' lbs', cx, cy + 150, 104, YEL, 'middle', 800);
     document.getElementById('dl').innerHTML = s;
     const on = (id, a0, a1) => { const e = document.getElementById(id), act = vo >= a0 && vo < a1; e.style.opacity = act ? 1 : .45; e.style.transform = `scale(${act ? 1.02 : 1})`; e.style.boxShadow = act ? `0 0 0 6px ${YEL}` : 'none'; };
     on('ra', 36.96, 43.40); on('rb', 43.40, 49.30); }
@@ -123,8 +128,8 @@ S.variables = {
 S.checks3 = {
   build: () => base() + `<div class="big an" data-fx="up" data-d="0" style="top:310px;font-size:84px">ยังไม่ขาด</div>
     <div class="big an" data-fx="up" data-d=".15" style="top:410px;font-size:84px;color:var(--ball)">ต้องเปลี่ยนไหม?</div>` +
-    [['1', 'รอยบากที่จุดไขว้', 'มัลติ: ดูเส้นใยรุ่ยด้วย'], ['2', 'เส้นตั้งเลื่อนแล้วค้าง', 'จากที่เคยดีดกลับ'], ['3', 'คุมความลึกได้เหมือนเดิม?', 'กับลูกที่ตีประจำ']].map(([n, h, p], k) =>
-      `<div class="row an" data-fx="left" data-d="${2.5 + k*.3}" style="top:${580 + k*175}px;height:150px"><div class="n" style="background:${YEL}">${n}</div>
+    [['1', 'รอยบากที่จุดไขว้', 'มัลติ: ดูเส้นใยรุ่ยด้วย', YEL], ['2', 'เส้นตั้งเลื่อนแล้วค้าง', 'จากที่เคยดีดกลับ', '#F5C65A'], ['3', 'คุมความลึกได้เหมือนเดิม?', 'กับลูกที่ตีประจำ', '#FFFFFF']].map(([n, h, p, c], k) =>
+      `<div class="row an" data-fx="left" data-d="${.8 + k*.3}" style="top:${580 + k*175}px;height:150px"><div class="n" style="background:${c};${c === '#FFFFFF' ? 'box-shadow:inset -3px 0 0 #e1e7f2' : ''}">${n}</div>
         <div class="c"><h3>${h}</h3><p>${p}</p></div></div>`).join('')
 };
 // MG03 part 1: zoom into one crossing of the string bed
@@ -133,9 +138,9 @@ S.cross = {
     <div id="cl" class="lbl" style="left:70px;right:70px;top:1150px;font-size:52px;opacity:0">ดูรอย <span style="color:var(--ball)">“บาก”</span> ตรงจุดไขว้</div>`,
   update(sh, l) { const z = eio((l - .4) / 2.0), sc = 1 + z * 3.2, cx = 540, cy = 760;
     let s = `<clipPath id="cz"><rect x="90" y="370" width="900" height="760" rx="40"/></clipPath><g clip-path="url(#cz)"><g transform="translate(${cx} ${cy}) scale(${sc}) translate(${-cx} ${-cy})">`;
-    for (let j = -7; j <= 7; j++) s += `<line x1="0" y1="${cy + j*60}" x2="1080" y2="${cy + j*60}" stroke="#fff" stroke-opacity=".8" stroke-width="10"/>`;
+    for (let j = -7; j <= 7; j++) s += `<line x1="0" y1="${cy + j*60}" x2="1080" y2="${cy + j*60}" stroke="${YEL}" stroke-opacity=".8" stroke-width="10"/>`;
     for (let i = -8; i <= 8; i++) s += `<line x1="${cx + i*60}" y1="300" x2="${cx + i*60}" y2="1200" stroke="${YEL}" stroke-width="12"/>`;
-    s += `</g></g><rect x="90" y="370" width="900" height="760" rx="40" fill="none" stroke="#fff" stroke-width="8"/>`;
+    s += `</g></g><rect x="90" y="370" width="900" height="760" rx="40" fill="none" stroke="#fff" stroke-width="12"/>`;
     const h = clamp((l - 2.2) / .4); s += `<circle cx="${cx}" cy="${cy}" r="${120 + 10*Math.sin(l*6)}" fill="none" stroke="${YEL}" stroke-width="10" opacity="${h}"/>`;
     document.getElementById('cr').innerHTML = s; document.getElementById('cl').style.opacity = clamp((l - 2.4) / .4); }
 };
@@ -203,21 +208,33 @@ S.notebook = {
       ${[['📷 ถ่ายรูปซองเอ็น', 1.14], ['ปอนด์: 50 lbs', 2.26], ['วันที่ขึ้น: ___ / ___ / ___', 3.02], ['ตีไปแล้ว: ____ ชั่วโมง', 3.82]].map(([t, d], i) =>
         `<div class="an" data-fx="left" data-d="${d}" style="display:flex;align-items:center;gap:20px;margin-top:${i ? 22 : 36}px;font-family:Kanit;font-weight:700;font-size:44px">
           <span style="width:58px;height:58px;border-radius:14px;background:var(--ball);display:inline-flex;align-items:center;justify-content:center;font-size:38px">✓</span>${t}</div>`).join('')}
-      <div class="an" data-fx="up" data-d="5.0" style="margin-top:34px;border-top:3px dashed #c9d3e6;padding-top:22px;font-family:Anuphan;font-weight:600;font-size:34px">จะรู้ว่าเอ็น 1 ชุดอยู่กับเราได้นานแค่ไหน</div></div>
-    <div id="ask" style="position:absolute;left:0;right:0;top:1100px;text-align:center;opacity:0">${chip('ใช้เอ็นอะไร กี่ปอนด์? เล่าให้ฟังหน่อย 👇', '#fff', NAVY, 'font-size:38px')}</div>
-    <div id="fin" style="position:absolute;left:60px;right:60px;top:330px;opacity:0">
-      <div class="big" style="position:static;font-size:60px;color:var(--ball)">TENNIS STRINGS 101</div>
-      <div class="big" style="position:static;font-size:84px;margin-top:6px">ครบ 3 ตอนแล้ว 🎾</div>
-      ${[['EP.1', 'เลือกประเภทเอ็น', '#2E9E4F'], ['EP.2', 'รูปทรงและขนาด', '#F5C65A'], ['EP.3', 'ความตึงและเวลาเปลี่ยน', '#DDF247']].map(([e, t, c]) =>
-        `<div class="row" style="position:relative;left:0;right:0;margin-top:22px;height:120px"><div class="n" style="background:${c};font-size:36px;color:${c === '#2E9E4F' ? '#fff' : NAVY}">${e}</div><div class="c"><h3>${t}</h3></div></div>`).join('')}
-      <div style="margin-top:26px">${chip('🔖 SAVE ไว้ทั้งซีรีส์', YEL, NAVY, 'font-size:34px')}</div></div>
-    <div id="cta" style="position:absolute;left:60px;right:60px;top:1190px;height:140px;border-radius:26px;background:var(--navy);border:3px solid var(--ball);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
-      <div class="kanit" style="font-weight:800;font-size:42px;letter-spacing:4px;color:var(--ball)">LIKE · SHARE · FOLLOW</div>
-      <div class="kanit" style="font-weight:600;font-size:32px">TikTok @lifeat15_love &nbsp;·&nbsp; FB · IG @lifeat15love</div></div>`,
-  update(sh, l) { const vo = sh.a + l;
-    const ask = document.getElementById('ask'), a = (vo - sh.ask) / .4, f = (vo - sh.finale) / .5;
-    ask.style.opacity = clamp(a) * (1 - clamp(f * 2)); ask.style.transform = `translateY(${(1 - eo(a)) * 30}px)`;
-    const nb = document.getElementById('nb'), p = l / .45; nb.style.opacity = clamp(p * 1.6) * (1 - clamp(f * 2)); nb.style.transform = `scale(${0.82 + 0.18 * back(p)})`;
-    const fin = document.getElementById('fin'); fin.style.opacity = clamp(f); fin.style.transform = `translateY(${(1 - eo(f)) * 40}px)`;
-    const c = document.getElementById('cta'), x = (vo - sh.cta) / .45; c.style.opacity = clamp(x); c.style.transform = `translateY(${(1 - eo(x)) * 40}px)`; }
+      <div class="an" data-fx="up" data-d="5.0" style="margin-top:34px;border-top:3px dashed #c9d3e6;padding-top:22px;font-family:Anuphan;font-weight:600;font-size:34px">จะรู้ว่าเอ็น 1 ชุดอยู่กับเราได้นานแค่ไหน</div></div>`,
+  update(sh, l) { const nb = document.getElementById('nb'), p = l / .45; nb.style.opacity = clamp(p * 1.6); nb.style.transform = `scale(${0.82 + 0.18 * back(p)})`; }
+};
+// finale summary — same layout as EP.1/EP.2 summary (title, SAVE chip, numbered rows, yellow box → CTA box)
+S.summary = {
+  build(sh) {
+    const R = [['1', YEL, 'เริ่มที่ค่ากลางของช่วง', 'โพลี: ลองต่ำกว่าค่ากลาง 2 lbs'],
+               ['2', '#F5C65A', 'ปรับทีละ 2 lbs', 'ลูกตกสั้น → ลด · เลยเส้นหลัง → เพิ่ม'],
+               ['3', '#FFFFFF', 'ยังไม่ขาด ก็เช็ก 3 จุด', 'รอยบาก · เส้นตั้งค้าง · คุมความลึก'],
+               ['4', '#2E9E4F', 'จดบันทึกทุกครั้งที่ขึ้นเอ็น', 'ซอง · ปอนด์ · วันที่ · ชั่วโมงที่ตี']];
+    let h = base() + `<div class="big an" data-fx="up" data-d="0" style="top:280px;font-size:72px">ขึ้นเอ็นครั้งหน้า</div>
+      <div class="an" data-fx="up" data-d=".1" style="position:absolute;left:60px;top:378px">${chip('🔖 SAVE ไว้ดูที่ร้านขึ้นเอ็น', YEL, NAVY, 'font-size:30px')}</div>
+      <div id="tz" style="position:absolute;right:60px;top:378px;opacity:0">${chip('✓ ครบ 3 ตอน · จบซีรีส์', 'rgba(255,255,255,.14)', '#fff', 'font-size:30px;border:3px solid #fff')}</div>`;
+    R.forEach(([n, c, t, p], i) => { h += `<div class="row an" data-fx="left" data-d="${.2 + i*.15}" style="top:${450 + i*160}px;height:146px">
+      <div class="n" style="background:${c};color:${c === '#2E9E4F' ? '#fff' : NAVY}">${n}</div><div class="c"><h3>${t}</h3><p>${p}</p></div></div>`; });
+    h += `<div id="ser" class="row" style="top:1094px;height:64px;grid-template-columns:150px 1fr;background:#F0AAF0;opacity:0">
+        <div class="n" style="font-size:28px;background:#13284A;color:#F0AAF0">SERIES</div>
+        <div class="c" style="padding:0 22px"><p style="font-family:Kanit;font-weight:600;font-size:27px">EP.1 ประเภท · EP.2 รูปทรง & ขนาด · EP.3 ความตึง & เวลาเปลี่ยน</p></div></div>
+      <div id="lst" style="position:absolute;left:60px;right:60px;top:1180px;height:140px;border-radius:26px;background:var(--ball);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
+        <div class="kanit" style="font-weight:800;font-size:46px">💬 ใช้เอ็นอะไร กี่ปอนด์?</div><div class="kanit" style="font-weight:600;font-size:34px">เล่าให้ฟังในคอมเมนต์ได้เลยค่ะ 👇</div></div>
+      <div id="cta" style="position:absolute;left:60px;right:60px;top:1180px;height:140px;border-radius:26px;background:var(--navy);border:3px solid var(--ball);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
+        <div class="kanit" style="font-weight:800;font-size:42px;letter-spacing:4px;color:var(--ball)">LIKE · SHARE · FOLLOW</div>
+        <div class="kanit" style="font-weight:600;font-size:32px">TikTok @lifeat15_love &nbsp;·&nbsp; FB · IG @lifeat15love</div></div>`;
+    return h;
+  },
+  update(sh, l) { const vo = sh.a + l, up = (id, a, d = 30) => { const e = document.getElementById(id); e.style.opacity = clamp(a); e.style.transform = `translateY(${(1 - eo(a)) * d}px)`; return e; };
+    const f = (vo - sh.finale) / .45; up('tz', f); up('ser', f);
+    const x = (vo - sh.cta) / .45; up('cta', x, 40);
+    const L = up('lst', (vo - sh.list) / .4, 40); L.style.opacity = clamp((vo - sh.list) / .4) * (1 - clamp(x * 1.5)); }
 };
