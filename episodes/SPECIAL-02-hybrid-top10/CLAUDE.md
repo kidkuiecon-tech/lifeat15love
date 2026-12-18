@@ -1,3 +1,5 @@
+**ฉบับปัจจุบันสำหรับผู้ซื้อในไทย** ใช้ [Thailand/README.md](Thailand/README.md) และ [Thailand/CLAUDE.md](Thailand/CLAUDE.md) สำหรับการผลิตทั้งหมด ข้อมูลด้านล่างเป็นเวอร์ชันเดิม เก็บไว้เพื่ออ้างอิงเท่านั้น
+
 # ผลิตคลิป Life at 15 Love • Tennis Strings 101 • SPECIAL 02
 ชื่อปก “10 คู่เอ็น Hybrid ที่น่าลอง” ตัวเลขคือคิวภาพ ห้ามอ้างอันดับยอดขาย
 
