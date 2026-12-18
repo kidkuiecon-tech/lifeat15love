@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Life at 15 Love · SPECIAL 02 overlay renderer</title>
+<!-- Same system as EP01: window.renderAt(seconds) draws one frame; render.py screenshots it.
+     Transparent wherever B-roll shows. -->
+<style>
+@font-face { font-family: 'Kanit'; src: url('../assets/fonts/Kanit-Medium.ttf'); font-weight: 500; }
+@font-face { font-family: 'Kanit'; src: url('../assets/fonts/Kanit-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Kanit'; src: url('../assets/fonts/Kanit-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Kanit'; src: url('../assets/fonts/Kanit-ExtraBold.ttf'); font-weight: 800; }
+@font-face { font-family: 'Anuphan'; src: url('../assets/fonts/Anuphan[wght].ttf'); font-weight: 100 700; }
+:root { --blue:#2459C9; --navy:#13284A; --white:#FFFFFF; --ball:#DDF247; --green:#2E9E4F; --honey:#F5C65A; --pink:#E8789A; --orchid:#F0AAF0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; background: transparent; overflow: hidden; }
+body { font-family: 'Anuphan', sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden; }
+.bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 30% 18%, #3069E0 0%, #2459C9 38%, #1A438F 78%, #13284A 100%); }
+.court { position: absolute; inset: 0; }
+.kanit { font-family: 'Kanit', sans-serif; }
+.hdr { position: absolute; left: 70px; right: 70px; top: 190px; height: 56px; display: flex; align-items: center; justify-content: space-between;
+  font-family: 'Kanit'; font-weight: 600; font-size: 28px; letter-spacing: 3px; }
+.hdr .brand { display: flex; align-items: center; gap: 14px; }
+.hdr .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--ball); box-shadow: 0 0 0 4px rgba(221,242,71,.25); }
+.hdr .ep { opacity: .8; }
+.hdr-line { position: absolute; left: 70px; right: 70px; top: 258px; height: 3px; background: rgba(255,255,255,.28); }
+.hdr-line i { display: block; height: 100%; background: var(--ball); }
+.chip { display: inline-flex; align-items: center; gap: 12px; padding: 8px 26px 10px; border-radius: 999px; font-family: 'Kanit'; font-weight: 600; font-size: 34px; line-height: 1.2; }
+.an { will-change: transform, opacity; }
+#sub { position: absolute; left: 80px; right: 80px; top: 1360px; height: 200px; display: flex; align-items: center; justify-content: center; }
+#sub span { display: inline-block; max-width: 880px; text-align: center; font-family: 'Anuphan'; font-weight: 600; font-size: 50px; line-height: 1.42;
+  padding: 10px 30px 14px; border-radius: 22px; background: rgba(19,40,74,.78); color: #fff; text-wrap: balance; }
+.card { position: absolute; background: #fff; border-radius: 30px; overflow: hidden; box-shadow: 0 24px 60px rgba(5,15,40,.38); display: flex; flex-direction: column; }
+.card .img { flex: 1; display: flex; align-items: center; justify-content: center; padding: 22px; min-height: 0; }
+.card .img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.card .lab { padding: 0 22px 20px; color: var(--navy); text-align: center; }
+.card .lab b { display: block; font-family: 'Kanit'; font-weight: 500; font-size: 24px; letter-spacing: 2px; text-transform: uppercase; opacity: .62; }
+.card .lab em { display: block; font-style: normal; font-family: 'Kanit'; font-weight: 700; font-size: 34px; line-height: 1.15; }
+.big { position: absolute; left: 70px; right: 70px; font-family: 'Kanit'; font-weight: 800; line-height: 1.08; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+.typechip { position: absolute; left: 70px; top: 300px; }
+.shade-top { position: absolute; left: 0; right: 0; top: 0; height: 900px; background: linear-gradient(180deg, rgba(10,22,48,.70) 0%, rgba(10,22,48,.35) 55%, rgba(10,22,48,0) 100%); }
+.row { position: absolute; left: 60px; right: 60px; border-radius: 26px; background: rgba(255,255,255,.96); color: var(--navy); display: grid; grid-template-columns: 128px 1fr; align-items: center; overflow: hidden; }
+.row .n { height: 100%; display: flex; align-items: center; justify-content: center; font-family: 'Kanit'; font-weight: 800; font-size: 54px; }
+.row .c { padding: 14px 26px 16px; }
+.row .c h3 { font-family: 'Kanit'; font-weight: 700; font-size: 38px; line-height: 1.1; }
+.row .c p { font-size: 29px; line-height: 1.3; font-weight: 600; }
+.note { position: absolute; left: 70px; right: 70px; text-align: center; font-family: 'Anuphan'; font-weight: 500; font-size: 26px; opacity: .78; }
+.lbl { position: absolute; font-family: 'Kanit'; font-weight: 600; text-align: center; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="sub"><span></span></div>
+<script src="products.js"></script>
+<script src="timeline.js"></script>
+<script>
+const W = 1080, H = 1920;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eo = x => 1 - Math.pow(1 - clamp(x), 3);
+const eio = x => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2; };
+const back = x => { x = clamp(x); const c = 1.5; return 1 + (c+1)*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
+const stage = document.getElementById('stage');
+const subEl = document.querySelector('#sub span'), subBox = document.getElementById('sub');
+let cur = -1;
+const YEL = '#DDF247', NAVY = '#13284A';
+
+function courtSVG() {
+  return `<svg class="court" viewBox="0 0 1080 1920"><g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="6">
+    <path d="M140 1920 L420 520 L660 520 L940 1920"/><path d="M300 1920 L470 520 M780 1920 L610 520"/>
+    <path d="M330 980 L750 980"/><path d="M540 980 L540 1920"/><path d="M420 520 L660 520"/></g>
+    <g stroke="rgba(255,255,255,.06)" stroke-width="3">${Array.from({length:9},(_,i)=>`<path d="M${-200+i*180} 0 L${100+i*180} 1920"/>`).join('')}</g></svg>`;
+}
+function header() {
+  return `<div class="hdr an" data-fx="fade" data-d="0"><div class="brand"><span class="dot"></span>LIFE AT 15–LOVE</div><div class="ep">${EP_LABEL}</div></div>
+    <div class="hdr-line"><i></i></div>`;
+}
+const base = () => `<div class="bg"></div>${courtSVG()}${header()}`;
+const chip = (txt, bg = YEL, ink = NAVY, extra = '') => `<span class="chip" style="background:${bg};color:${ink};${extra}">${txt}</span>`;
+function card(p, x, y, w, h, d = 0, s = {}, extra = '') {
+  return `<div class="card an" data-fx="pop" data-d="${d}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${extra}">
+    <div class="img">${p.img ? `<img src="${p.img}">` : `<svg viewBox="0 0 400 400" style="width:70%;height:70%"><rect x="0" y="0" width="400" height="400" rx="40" fill="#13284A"/>${shape(p.graphic, 200, 200, 130, 0, YEL)}</svg>`}</div>
+    <div class="lab"><b style="font-size:${s.b||24}px">${p.brand}</b><em style="font-size:${s.m||34}px">${p.model}</em>
+      <i style="display:block;font-style:normal;font-family:Anuphan;font-weight:500;font-size:${Math.max(15, (s.b||24) - 4)}px;opacity:.55;margin-top:4px">${p.img ? 'ภาพ: ' + p.credit : 'กราฟิกหน้าตัด'}</i></div></div>`;
+}
+// cross-section outline: round / square / hex / oct
+function shape(kind, cx, cy, r, rot = 0, fill = YEL, extra = '') {
+  if (kind === 'round') return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" ${extra}/>`;
+  const n = { square: 4, hex: 6, oct: 8 }[kind];
+  const off = { square: Math.PI/4, hex: 0, oct: Math.PI/8 }[kind] + rot;
+  const pts = Array.from({length: n}, (_, i) => { const a = off + i * 2*Math.PI/n; return `${(cx + Math.cos(a)*r).toFixed(1)},${(cy + Math.sin(a)*r).toFixed(1)}`; }).join(' ');
+  return `<polygon points="${pts}" fill="${fill}" ${extra}/>`;
+}
+// ring around the printed gauge label (bottom-left of the Hyper-G Round pack photos), from the image's on-screen box
+function labelRing(img) { const r = img.getBoundingClientRect();
+  return `<rect x="${r.left + .10*r.width}" y="${r.top + .853*r.height}" width="${.31*r.width}" height="${.085*r.height}" rx="12" fill="none" stroke="${YEL}" stroke-width="8"/>`; }
+const SHAPE_TH = { round: 'กลม', square: '4 เหลี่ยม', hex: '6 เหลี่ยม', oct: '8 เหลี่ยม' };
+function animate(local) {
+  stage.querySelectorAll('.an').forEach(el => {
+    const d = parseFloat(el.dataset.d || 0), fx = el.dataset.fx || 'up', dur = parseFloat(el.dataset.dur || .45);
+    const x = (local - d) / dur, e = eo(x);
+    let tr = '', op = clamp(x * 1.6);
+    if (fx === 'up') tr = `translateY(${(1-e)*60}px)`;
+    else if (fx === 'left') tr = `translateX(${(1-e)*-90}px)`;
+    else if (fx === 'right') tr = `translateX(${(1-e)*90}px)`;
+    else if (fx === 'pop') tr = `scale(${0.82 + 0.18*back(x)})`;
+    else if (fx === 'zoom') tr = `scale(${1.25 - .25*e})`;
+    el.style.opacity = op; el.style.transform = tr;
+  });
+}
+const svgLayer = id => `<svg id="${id}" style="position:absolute;inset:0" viewBox="0 0 1080 1920"></svg>`;
+const ARROW = `<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#fff"/></marker>
+  <marker id="ary" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${YEL}"/></marker></defs>`;
+
+// ---------- frame driver ----------
+window.renderAt = function (T) {
+  const vo = T - OFF;
+  let i = SHOTS.findIndex(s => vo >= s.a && vo < s.b); if (i < 0) i = SHOTS.length - 1;
+  const sh = SHOTS[i], local = vo - sh.a;
+  if (i !== cur) { stage.innerHTML = S[sh.k].build(sh); cur = i; }
+  if (S[sh.k].update) S[sh.k].update(sh, local);
+  animate(local);
+  const bar = stage.querySelector('.hdr-line i'); if (bar) bar.style.width = (clamp(vo / VO_END) * 100) + '%';
+  const s = SUBS.find(x => vo >= x[0] - .05 && vo < x[1] + .12);
+  if (s) { subEl.innerHTML = s[2].split('|').join('<br>'); subBox.style.opacity = 1; } else subBox.style.opacity = 0;
+  return { shot: i, kind: sh.k, broll: sh.k === 'broll' ? sh.clip : null };
+};
+window.allImages = () => Promise.all([...document.images].map(im => im.decode().catch(() => null)));
+</script>
+<script src="scenes.js"></script>
+</body>
+</html>
