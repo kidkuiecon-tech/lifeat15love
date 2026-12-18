@@ -22,3 +22,7 @@
 ## Tennis Strings 101 · EP.3 ขึ้นเอ็นกี่ปอนด์? ยังไม่ขาด เปลี่ยนเมื่อไหร่?
 
 [ชุดผลิตตอนจบ](episodes/EP03-tension-restring/README.md) · [บทพากย์](episodes/EP03-tension-restring/narration_th.txt) · [คิวตัดต่อ](episodes/EP03-tension-restring/brief.md)
+
+## Tennis Strings 101 · SPECIAL • Hybrid Strings
+
+[ชุดผลิตตอนพิเศษ](episodes/SPECIAL-hybrid-strings/README.md) · [บทพากย์](episodes/SPECIAL-hybrid-strings/narration_th.txt) · [คิวภาพ](episodes/SPECIAL-hybrid-strings/brief.md)
