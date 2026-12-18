@@ -61,7 +61,8 @@ S.groupA = {   // pairs 01–03 share the cross string
       <div class="an" data-fx="right" data-d=".1" style="position:absolute;right:70px;top:300px">${chip('โพลี × ซินเธติกกัต', 'rgba(255,255,255,.14)', '#fff', 'border:3px solid #fff;font-size:26px')}</div>
       <div class="an" data-fx="up" data-d=".2">${emptySlot('mains', 'เปลี่ยนเส้นตั้ง 3 แบบ')}</div>
       <div class="an" data-fx="pop" data-d=".4">${slotCard('crosses', sgp, 'x0')}</div>
-      <div class="big an" data-fx="up" data-d=".9" style="top:930px;font-size:54px;text-align:center">เส้นนอนเดิมทั้ง 3 คู่</div>`; }
+      <div class="big an" data-fx="up" data-d=".9" style="top:910px;font-size:54px;text-align:center">เส้นนอนเดิมทั้ง 3 คู่</div>
+      <div class="an" data-fx="up" data-d="1.3" style="position:absolute;left:0;right:0;top:1000px;text-align:center">${chip('เส้นตั้ง = นิสัยหลักของหน้าไม้', YEL, NAVY, 'font-size:30px')}</div>`; }
 };
 S.groupB = {   // pairs 04–06 share the main string
   build: () => { const sen = PRODUCTS[3].items[0], c = [PRODUCTS[3].items[1], PRODUCTS[4].items[1], PRODUCTS[5].items[1]];
@@ -72,7 +73,8 @@ S.groupB = {   // pairs 04–06 share the main string
         <div style="margin-bottom:10px">${mchip('เส้นนอน: เลือก 1 จาก 3', CROSS, 'font-size:24px;padding:4px 16px 6px')}</div>`;
     c.forEach(it => { h += `<div class="card" style="position:relative;left:0;top:0;width:465px;height:140px;margin-bottom:12px;display:grid;grid-template-columns:140px 1fr;align-items:center">
         <img src="${it.img}" style="width:120px;height:120px;object-fit:contain;margin:10px"><div class="kanit" style="font-weight:700;font-size:30px;color:${NAVY};padding-right:12px">${it.name}</div></div>`; });
-    return h + `</div><div class="big an" data-fx="up" data-d="2.4" style="top:930px;font-size:54px;text-align:center">เส้นตั้งเดิมทั้ง 3 คู่</div>`; }
+    return h + `</div><div class="big an" data-fx="up" data-d="2.4" style="top:910px;font-size:54px;text-align:center">เส้นตั้งเดิมทั้ง 3 คู่</div>
+      <div class="an" data-fx="up" data-d="2.8" style="position:absolute;left:0;right:0;top:1000px;text-align:center">${chip('มัลติอยู่เส้นตั้ง → นุ่ม แรงส่งดี', YEL, NAVY, 'font-size:30px')}</div>`; }
 };
 
 S.pair = {
@@ -89,7 +91,7 @@ S.pair = {
         h += fixed ? slotCard(slot, p.items[k], 's' + k) : `<div class="an" data-fx="${slot === 'mains' ? 'left' : 'right'}" data-d="${p.fixed ? .15 : .1 + k * .25}">${slotCard(slot, p.items[k], 's' + k)}</div>`; });
     }
     h += `<div id="hl" style="position:absolute;left:60px;right:60px;top:${one ? 905 : 900}px;height:72px;border-radius:20px;background:#fff;color:${NAVY};display:flex;align-items:center;justify-content:center;gap:14px;opacity:0">
-      <span class="kanit" style="font-weight:700;font-size:32px">${one ? `<span style="color:${LIME_T}">■</span> ${p.mains} + <span style="color:${BLUE_T}">■</span> ${p.crosses}` : '✓ ' + p.hl}</span></div>${svgLayer('rk')}`;
+      <span class="kanit" style="font-weight:700;font-size:32px">${'✓ ' + p.hl}</span></div>${svgLayer('rk')}`;
     return h;
   },
   update(sh, l) { const vo = sh.a + l, p = PRODUCTS[sh.p];
@@ -110,8 +112,8 @@ S.summary = {
         <div class="n" style="background:${c};font-size:40px;color:${c === '#2E9E4F' ? '#fff' : NAVY}">${p.id}</div>
         <div class="c" style="padding:8px 18px 10px"><p style="font-family:Kanit;font-weight:700;font-size:30px;line-height:1.3;opacity:1"><span style="color:${LIME_T}">■</span> ${p.mains}<br><span style="color:${BLUE_T}">■</span> ${p.crosses}</p></div>
         <div style="text-align:right;padding-right:22px" class="kanit"><div style="font-weight:700;font-size:24px;color:${p.set ? '#2E9E4F' : '#b07d10'}">${p.set ? 'ชุดสำเร็จ' : 'ซื้อ 2 ซอง'}</div>
-          <div style="font-weight:600;font-size:20px;opacity:.6">${p.soldout ? 'เช็กสต็อก' : p.group}</div></div></div>`; });
-    h += `<div class="note" style="top:1150px;font-size:22px;opacity:.85">ร้าน: th.wilson.com · ลิงก์ร้านอยู่ในแคปชัน</div>
+          <div style="font-weight:800;font-size:24px;color:#2459C9">${p.tag}</div></div></div>`; });
+    h += `<div class="note" style="top:1150px;font-size:22px;opacity:.85">ฟีลเป็นแนวโน้มทั่วไป ขึ้นกับความตึงและไม้ · ลิงก์ร้านในแคปชัน</div>
       <div id="ask" style="position:absolute;left:60px;right:60px;top:1196px;height:130px;border-radius:26px;background:var(--ball);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
         <div class="kanit" style="font-weight:800;font-size:42px">💬 เพื่อน ๆ ใช้คู่ไหนกันอยู่?</div><div class="kanit" style="font-weight:600;font-size:30px">คอมเมนต์มาแชร์กันหน่อยค่ะ 👇</div></div>
       <div id="cta" style="position:absolute;left:60px;right:60px;top:1196px;height:130px;border-radius:26px;background:var(--navy);border:3px solid var(--ball);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
