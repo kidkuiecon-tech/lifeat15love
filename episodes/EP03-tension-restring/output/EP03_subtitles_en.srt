@@ -31,98 +31,110 @@ with synthetic gut, multifilament or natural gut, start at the midpoint.
 With stiffer poly, try 2 lbs below the midpoint.
 
 9
-00:00:31,080 --> 00:00:33,560
+00:00:31,080 --> 00:00:33,420
 For this example racquet, that is 48.
 
 10
-00:00:33,460 --> 00:00:35,260
-So how do you know it suits you?
+00:00:33,360 --> 00:00:35,620
+For example, a racquet marked 50–60 lbs:
 
 11
-00:00:35,480 --> 00:00:39,860
-Say you use multi at 50 lbs and normal swings still land short.
+00:00:35,760 --> 00:00:39,450
+add the two and divide by two: the midpoint is 55.
 
 12
-00:00:39,980 --> 00:00:43,500
-If you want more depth, try 48 next time.
+00:00:40,020 --> 00:00:43,950
+With poly, take off 2 more lbs: 53.
 
 13
-00:00:43,800 --> 00:00:46,940
-If you often hit long and want more control,
+00:00:44,300 --> 00:00:46,100
+So how do you know it suits you?
 
 14
-00:00:47,140 --> 00:00:49,700
-try moving from 50 to 52.
+00:00:46,320 --> 00:00:50,700
+Say you use multi at 50 lbs and normal swings still land short.
 
 15
-00:00:49,600 --> 00:00:52,560
-Same racquet, same string, same gauge,
+00:00:50,820 --> 00:00:54,340
+If you want more depth, try 48 next time.
 
 16
-00:00:52,460 --> 00:00:55,260
-change only the tension, and you will learn what you like.
+00:00:54,640 --> 00:00:57,780
+If you often hit long and want more control,
 
 17
-00:00:55,520 --> 00:00:58,040
-Now, if the strings haven't broken, should you change them?
+00:00:57,980 --> 00:01:00,540
+try moving from 50 to 52.
 
 18
-00:00:58,280 --> 00:01:00,140
-Check three things.
+00:01:00,440 --> 00:01:03,400
+Same racquet, same string, same gauge,
 
 19
-00:01:00,040 --> 00:01:03,620
-One: where the strings cross, are there deep notches?
+00:01:03,300 --> 00:01:06,100
+change only the tension, and you will learn what you like.
 
 20
-00:01:03,860 --> 00:01:07,460
-With multi, also check whether fraying has thinned the string a lot.
+00:01:06,360 --> 00:01:08,880
+Now, if the strings haven't broken, should you change them?
 
 21
-00:01:07,900 --> 00:01:12,620
-Two: do mains that used to snap back now slide and stay out of place more often?
+00:01:09,120 --> 00:01:10,980
+Check three things.
 
 22
-00:01:12,520 --> 00:01:17,080
-Three: on your usual shots, can you still control depth like before?
+00:01:10,880 --> 00:01:14,460
+One: where the strings cross, are there deep notches?
 
 23
-00:01:17,200 --> 00:01:20,300
-Strings gradually lose tension and can rub against each other more.
+00:01:14,700 --> 00:01:18,300
+With multi, also check whether fraying has thinned the string a lot.
 
 24
-00:01:20,200 --> 00:01:24,020
-If they are badly worn, or the feel keeps changing until control is hard,
+00:01:18,740 --> 00:01:23,460
+Two: do mains that used to snap back now slide and stay out of place more often?
 
 25
-00:01:24,080 --> 00:01:25,840
-it's time to try a restring.
+00:01:23,360 --> 00:01:27,920
+Three: on your usual shots, can you still control depth like before?
 
 26
-00:01:25,740 --> 00:01:28,100
-Next time you restring, photograph the pack,
+00:01:28,040 --> 00:01:31,140
+Strings gradually lose tension and can rub against each other more.
 
 27
-00:01:28,000 --> 00:01:31,160
-note the tension, the date and the hours you play,
+00:01:31,040 --> 00:01:34,860
+If they are badly worn, or the feel keeps changing until control is hard,
 
 28
-00:01:31,060 --> 00:01:33,880
-so you know how long one set lasts you.
+00:01:34,920 --> 00:01:36,680
+it's time to try a restring.
 
 29
-00:01:34,080 --> 00:01:36,360
-Which string and tension are you using?
+00:01:36,580 --> 00:01:38,940
+Next time you restring, photograph the pack,
 
 30
-00:01:36,620 --> 00:01:40,000
-Thank you for watching all three episodes of Tennis Strings 101.
+00:01:38,840 --> 00:01:42,000
+note the tension, the date and the hours you play,
 
 31
-00:01:40,280 --> 00:01:43,000
-If you liked this clip, don't forget to like and share
+00:01:41,900 --> 00:01:44,720
+so you know how long one set lasts you.
 
 32
-00:01:42,900 --> 00:01:44,140
+00:01:44,920 --> 00:01:47,200
+Which string and tension are you using?
+
+33
+00:01:47,460 --> 00:01:50,840
+Thank you for watching all three episodes of Tennis Strings 101.
+
+34
+00:01:51,120 --> 00:01:53,840
+If you liked this clip, don't forget to like and share
+
+35
+00:01:53,740 --> 00:01:54,980
 and follow along!
 

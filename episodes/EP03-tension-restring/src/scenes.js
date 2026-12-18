@@ -94,10 +94,34 @@ S.startSplit = {
     const d = eio((vo - 28.6) / 1.6); document.getElementById('pv').textContent = Math.round(50 - 2 * d);
     document.getElementById('pv').style.color = d > .99 ? '#2E9E4F' : '#2459C9'; document.getElementById('pm').style.opacity = clamp((vo - 29.6) / .3); }
 };
+
+// Example: any other range on the throat — same method (midpoint; poly = midpoint − 2)
+S.otherRange = {
+  build: sh => base() + `<div class="typechip an" data-fx="left" data-d="0">${chip('ถ้าไม้เราระบุช่วงอื่น?')}</div>
+    <div class="big an" data-fx="up" data-d=".1" style="top:380px;font-size:66px">ตัวอย่าง: ไม้ระบุ <span style="color:var(--ball)">50–60 lbs</span></div>${svgLayer('or')}
+    <div id="oe" class="big" style="top:800px;font-size:76px;text-align:center;opacity:0">(50 + 60) ÷ 2 = <span style="color:var(--ball)">55</span></div>
+    <div id="op" class="row" style="top:930px;height:140px;opacity:0"><div class="n" style="background:#F5C65A;font-size:40px">−2</div>
+      <div class="c"><h3>ใช้โพลี: 55 − 2 = <span style="color:#2459C9">53 lbs</span></h3><p>Synthetic Gut / มัลติ / เอ็นธรรมชาติ: เริ่มที่ 55</p></div></div>
+    <div id="of" style="position:absolute;left:60px;right:60px;top:1100px;border-radius:22px;border:3px solid var(--ball);background:rgba(19,40,74,.55);padding:14px 24px;opacity:0">
+      <div class="kanit" style="font-weight:700;font-size:32px">ค่ากลาง = (ต่ำสุด + สูงสุด) ÷ 2</div>
+      <div class="kanit" style="font-weight:600;font-size:28px;opacity:.9">โพลี = ค่ากลาง − 2 lbs · ใช้ตัวเลขที่คอไม้ของเราเอง</div></div>`,
+  update(sh, l) { const vo = sh.a + l, x0 = 150, x1 = 930, y = 650, m = eio((vo - sh.sum) / 1.6);
+    const xa = x0 + (540 - x0) * m, xb = x1 - (x1 - 540) * m;
+    let s = `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#fff" stroke-width="10" stroke-linecap="round"/>`;
+    for (let v = 50; v <= 60; v++) { const x = x0 + (v - 50) * (x1 - x0) / 10; s += `<line x1="${x}" y1="${y - (v % 5 ? 18 : 34)}" x2="${x}" y2="${y + (v % 5 ? 18 : 34)}" stroke="#fff" stroke-width="${v % 5 ? 4 : 7}"/>`; }
+    s += T('50', x0, y - 60, 64) + T('60', x1, y - 60, 64) + `<g opacity="${clamp((vo - sh.mid) / .4)}">${T('55', 540, y - 60, 84, YEL, 'middle', 800)}</g>`;
+    const pq = clamp((vo - sh.poly) / .5), xp = 540 - (2 * (x1 - x0) / 10) * eio(pq);
+    if (pq > 0) s += `<circle cx="${xp}" cy="${y}" r="26" fill="#F5C65A" stroke="#13284A" stroke-width="6"/><g opacity="${pq}">${T('53', xp, y + 86, 56, '#F5C65A', 'middle', 800)}</g>`;
+    s += `<circle cx="${xa}" cy="${y}" r="30" fill="${YEL}" stroke="#13284A" stroke-width="6"/><circle cx="${xb}" cy="${y}" r="30" fill="${YEL}" stroke="#13284A" stroke-width="6"/>`;
+    document.getElementById('or').innerHTML = s;
+    const f = (id, t, d = 30) => { const e = document.getElementById(id), x = (vo - t) / .4; e.style.opacity = clamp(x); e.style.transform = `translateY(${(1 - eo(x)) * d}px)`; };
+    f('oe', sh.mid); f('op', sh.poly); f('of', sh.poly + 1.0); }
+};
+
 function dialValue(vo) {
-  if (vo < 41.22) return 50; if (vo < 42.3) return 50 - 2 * eio((vo - 41.22) / 1.08);
-  if (vo < 43.40) return 48; if (vo < 44.0) return 48 + 2 * eio((vo - 43.40) / .6);
-  if (vo < 46.74) return 50; if (vo < 47.8) return 50 + 2 * eio((vo - 46.74) / 1.06); return 52;
+  if (vo < 52.06) return 50; if (vo < 53.14) return 50 - 2 * eio((vo - 52.06) / 1.08);
+  if (vo < 54.24) return 48; if (vo < 54.84) return 48 + 2 * eio((vo - 54.24) / .6);
+  if (vo < 57.58) return 50; if (vo < 58.64) return 50 + 2 * eio((vo - 57.58) / 1.06); return 52;
 }
 S.dial = {
   build: () => base() + `<div class="typechip an" data-fx="left" data-d="0">${chip('ตัวอย่าง: มัลติ 50 lbs')}</div>${svgLayer('dl')}
@@ -116,7 +140,7 @@ S.dial = {
     s += T(v.toFixed(0) + ' lbs', cx, cy + 150, 104, YEL, 'middle', 800);
     document.getElementById('dl').innerHTML = s;
     const on = (id, a0, a1) => { const e = document.getElementById(id), act = vo >= a0 && vo < a1; e.style.opacity = act ? 1 : .45; e.style.transform = `scale(${act ? 1.02 : 1})`; e.style.boxShadow = act ? `0 0 0 6px ${YEL}` : 'none'; };
-    on('ra', 36.96, 43.40); on('rb', 43.40, 49.30); }
+    on('ra', 47.80, 54.24); on('rb', 54.24, 60.14); }
 };
 S.variables = {
   build: () => base() + `<div class="big an" data-fx="up" data-d="0" style="top:310px;font-size:80px">ทดลองแบบแฟร์ ๆ</div>` +
@@ -159,12 +183,12 @@ S.notch = {
     xs.forEach(x => { s += `<circle cx="${x}" cy="${y - 34 - 40 + 26*d}" r="40" fill="#fff" stroke="#13284A" stroke-width="6"/>`; });
     xs.forEach((x, i) => { if (d > .5) s += `<line x1="${x}" y1="${y + 60}" x2="${x}" y2="${y + 12}" stroke="#fff" stroke-width="5" marker-end="url(#ar)" opacity="${clamp((d - .5) * 2)}"/>`; });
     // fraying multifilament (separate example) from vo 63.46
-    const f = eio((sh.a + l - 63.5) / 1.4);
+    const f = eio((sh.a + l - 74.34) / 1.4);
     if (f > 0) { s += `<g opacity="${f}"><rect x="80" y="${940}" width="920" height="60" rx="30" fill="#fff"/>`;
       for (let i = 0; i < 26; i++) { const x = 300 + i * 18, a = (i % 2 ? -1 : 1) * (20 + (i * 37 % 50)) * f;
         s += `<path d="M ${x} ${i % 2 ? 940 : 1000} q 10 ${a * .6} ${a * .35} ${a}" stroke="#fff" stroke-width="5" fill="none"/>`; }
       s += `<rect x="290" y="${952}" width="480" height="36" rx="18" fill="#c9d3e6" opacity=".7"/></g>`; }
-    document.getElementById('nt').innerHTML = ARROW + s; document.getElementById('fl').style.opacity = clamp((sh.a + l - 63.6) / .4); }
+    document.getElementById('nt').innerHTML = ARROW + s; document.getElementById('fl').style.opacity = clamp((sh.a + l - 74.44) / .4); }
 };
 // MG03 part 3: two mains pushed equally — fresh one snaps back, tired one stays offset
 S.stuck = {
