@@ -1,112 +1,144 @@
 1
-00:00:00,400 --> 00:00:04,760
+00:00:00,400 --> 00:00:04,600
 With only two brands, Wilson and Luxilon, how many pairs can you make?
 
 2
-00:00:04,680 --> 00:00:06,480
+00:00:04,520 --> 00:00:06,250
 Here are ten recipes.
 
 3
-00:00:06,400 --> 00:00:09,520
+00:00:06,170 --> 00:00:09,250
 Green shows the mains, blue shows the crosses.
 
 4
-00:00:10,400 --> 00:00:14,600
+00:00:09,730 --> 00:00:14,010
 The first three all use Wilson Synthetic Gut Power in the crosses.
 
 5
-00:00:15,460 --> 00:00:18,500
+00:00:14,490 --> 00:00:17,570
 Pair one: Luxilon Element in the mains.
 
 6
-00:00:20,540 --> 00:00:25,050
-Pair two: if you like a textured string, switch the mains to ALU Power Rough.
+00:00:17,710 --> 00:00:20,790
+The softest of this group, with control.
 
 7
-00:00:27,040 --> 00:00:30,250
-Pair three: for control, try 4G Soft.
+00:00:21,270 --> 00:00:25,740
+Pair two: for a textured string, switch the mains to ALU Power Rough.
 
 8
-00:00:31,420 --> 00:00:35,720
-For a soft multifilament feel, put Wilson Sensation in the mains
+00:00:25,880 --> 00:00:28,720
+The texture grips the ball for spin.
 
 9
-00:00:35,640 --> 00:00:37,900
-and pick a cross from these three.
+00:00:29,200 --> 00:00:32,370
+Pair three: for control, try 4G Soft.
 
 10
-00:00:38,600 --> 00:00:42,600
-Pair four: with Element, to start from a soft feel.
+00:00:32,520 --> 00:00:35,500
+The most control in the group, but less power.
 
 11
-00:00:44,620 --> 00:00:46,940
-Pair five: with ALU Power Rough.
+00:00:36,170 --> 00:00:40,360
+For a soft multifilament feel, put Wilson Sensation in the mains.
 
 12
-00:00:46,860 --> 00:00:50,450
-Notice the rough string has moved to the crosses.
+00:00:40,500 --> 00:00:44,490
+With multi in the mains, the stringbed feels softer with more power.
 
 13
-00:00:52,300 --> 00:00:54,260
-Pair six: with 4G Soft,
+00:00:44,970 --> 00:00:48,830
+Pair four: with Element, to start from a soft feel.
 
 14
-00:00:54,180 --> 00:00:57,200
-to tune the feel for more control.
+00:00:48,970 --> 00:00:51,420
+The softest of all ten.
 
 15
-00:00:58,480 --> 00:01:00,880
-The next three are poly in both directions,
+00:00:51,900 --> 00:00:54,130
+Pair five: with ALU Power Rough.
 
 16
-00:01:00,800 --> 00:01:03,200
-for players already used to poly.
+00:00:54,060 --> 00:00:57,600
+Notice the rough string has moved to the crosses.
 
 17
-00:01:03,900 --> 00:01:06,560
-Pair seven: ALU Power Rough in the mains
+00:00:57,740 --> 00:01:01,390
+The feel stays soft from Sensation; the rough string adds control.
 
 18
-00:01:06,480 --> 00:01:09,000
-with Wilson Revolve in the crosses.
+00:01:01,870 --> 00:01:03,750
+Pair six: with 4G Soft,
 
 19
-00:01:10,980 --> 00:01:13,500
-Pair eight: Revolve switches to the mains
+00:01:03,670 --> 00:01:06,490
+to tune the feel for more control.
 
 20
-00:01:13,420 --> 00:01:15,400
-with Element in the crosses.
+00:01:06,630 --> 00:01:09,280
+More control, still arm-friendly.
 
 21
-00:01:17,380 --> 00:01:20,040
-Pair nine: keep Revolve in the mains,
+00:01:11,100 --> 00:01:13,700
+Pair seven: ALU Power Rough in the mains
 
 22
-00:01:19,960 --> 00:01:23,600
-change the cross to 4G Soft and compare with pair eight.
+00:01:13,620 --> 00:01:16,010
+with Wilson Revolve in the crosses.
 
 23
-00:01:25,560 --> 00:01:27,720
-Pair ten: for a single pack,
+00:01:16,150 --> 00:01:18,650
+Textured mains, built for spin.
 
 24
-00:01:27,640 --> 00:01:32,450
-try Wilson Duo Control: 4G Rough with NXT Control.
+00:01:19,130 --> 00:01:21,590
+Pair eight: Revolve switches to the mains
 
 25
-00:01:33,960 --> 00:01:36,000
-Save your favourite to show your stringer.
+00:01:21,510 --> 00:01:23,460
+with Element in the crosses.
 
 26
-00:01:36,140 --> 00:01:37,900
-Which pair are you using?
+00:01:23,600 --> 00:01:26,830
+Revolve adds control; Element softens it.
 
 27
-00:01:38,040 --> 00:01:40,680
-If you liked this clip, don't forget to like and share
+00:01:27,300 --> 00:01:29,900
+Pair nine: keep Revolve in the mains,
 
 28
-00:01:40,600 --> 00:01:42,200
+00:01:29,820 --> 00:01:33,370
+change the cross to 4G Soft and compare with pair eight.
+
+29
+00:01:33,510 --> 00:01:37,260
+The firmest, low power, more control than pair eight.
+
+30
+00:01:37,740 --> 00:01:39,860
+Pair ten: for a single pack,
+
+31
+00:01:39,770 --> 00:01:44,420
+try Wilson Duo Control: 4G Rough with NXT Control.
+
+32
+00:01:44,560 --> 00:01:48,320
+With 4G Rough in the mains you get spin and feel.
+
+33
+00:01:49,080 --> 00:01:51,110
+Save your favourite to show your stringer.
+
+34
+00:01:51,260 --> 00:01:52,930
+Which pair are you using?
+
+35
+00:01:53,080 --> 00:01:55,620
+If you liked this clip, don't forget to like and share
+
+36
+00:01:55,540 --> 00:01:57,160
 and follow along!
 

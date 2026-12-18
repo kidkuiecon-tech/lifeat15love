@@ -74,7 +74,7 @@ S.groupB = {   // pairs 04–06 share the main string
     c.forEach(it => { h += `<div class="card" style="position:relative;left:0;top:0;width:465px;height:140px;margin-bottom:12px;display:grid;grid-template-columns:140px 1fr;align-items:center">
         <img src="${it.img}" style="width:120px;height:120px;object-fit:contain;margin:10px"><div class="kanit" style="font-weight:700;font-size:30px;color:${NAVY};padding-right:12px">${it.name}</div></div>`; });
     return h + `</div><div class="big an" data-fx="up" data-d="2.4" style="top:910px;font-size:54px;text-align:center">เส้นตั้งเดิมทั้ง 3 คู่</div>
-      <div class="an" data-fx="up" data-d="2.8" style="position:absolute;left:0;right:0;top:1000px;text-align:center">${chip('มัลติอยู่เส้นตั้ง → นุ่ม แรงส่งดี', YEL, NAVY, 'font-size:30px')}</div>`; }
+      <div class="an" data-fx="up" data-d="4.6" style="position:absolute;left:0;right:0;top:1000px;text-align:center">${chip('มัลติอยู่เส้นตั้ง → นุ่ม แรงส่งดี', YEL, NAVY, 'font-size:30px')}</div>`; }
 };
 
 S.pair = {
