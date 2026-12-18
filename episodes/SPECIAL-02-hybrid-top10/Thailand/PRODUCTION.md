@@ -14,3 +14,14 @@ python3 fetch_photos.py
 python3 src/render.py frames && python3 src/render.py video
 python3 src/make_srt.py && python3 src/cover.py
 ```
+
+---
+# Wilson × Luxilon edition (current) — SP02WL_*
+
+Output: `output/SP02WL_final.mp4`, cover `SP02WL_cover_9x16.png` (+ 4:5), SRT TH/EN, `SP02WL_captions.md`. Older `SP02TH_*` files are the previous Thai-store edition, kept for history.
+
+- Source: products.json, narration_th.txt, packshots/ (7 Wilson Thailand images), stringbed geometry from visuals/ (mains #DAFA52 green, crosses #6CDAFF blue, handle down).
+- Voice: one ElevenLabs take (`vo_wl/vo_th_raw.mp3`, 700 credits). "ป้าขวัญมีสิบสูตร" → "วันนี้มีสิบสูตร" as in earlier editions; closing extended with like/share/follow.
+- **No prices** at the user's request ("ไม่ต้องบอกราคา"): the three price lines were cut from the take (`vo_wl/splice.json`), and no baht figures appear on screen, in the summary or in captions. This overrides the price lines in CLAUDE.md.
+- Pair 10: Wilson Thailand page showed Duo Control as Sold Out on 18 Dec 2026 (checked in the cloud browser); shown as a stock note. The Shopee listing could not be opened from the cloud browser, so its preorder price/status is not on screen; the caption only links it. The Shopee URL in products.json/README contains a pasted artefact ("; rewritten summary of …"); the captions use the clean URL.
+- Layout: pairs 01–03 keep Synthetic Gut Power fixed in the right (crosses) slot; 04–06 keep Sensation fixed left (mains); 07–09 highlight Revolve moving from crosses to mains; the fixed string is drawn already in place while the changing direction is drawn in.

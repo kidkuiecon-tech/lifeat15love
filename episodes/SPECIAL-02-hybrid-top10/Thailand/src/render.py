@@ -3,7 +3,7 @@
 
   python3 src/render.py stills 1.0 7.0 ...   -> build/stills/*.jpg (overlay composited on B-roll / black)
   python3 src/render.py frames               -> build/frames/%05d.png (transparent overlay layer, 30 fps)
-  python3 src/render.py video                -> build/SP02TH_final.mp4 (B-roll track + overlay + VO + music)
+  python3 src/render.py video                -> build/SP02WL_final.mp4 (B-roll track + overlay + VO + music)
 
 Needs: google-chrome, playwright (python), ffmpeg. Timing lives in src/timeline.js.
 """
@@ -97,7 +97,7 @@ def video():
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', ';'.join(parts + [concat]), '-map', '[bg]',
                     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', '-pix_fmt', 'yuv420p', bgtrack], check=True)
     # 2) audio: VO delayed by OFF, music low with ducking under the VO, final loudness -15 LUFS
-    vo = os.path.join(EP, 'vo', 'vo_th.wav'); music = os.path.join(ASSETS, 'music', 'mixkit-473-talent-in-the-air.mp3')
+    vo = os.path.join(EP, 'vo_wl', 'vo_th.wav'); music = os.path.join(ASSETS, 'music', 'mixkit-473-talent-in-the-air.mp3')
     dur = total / FPS
     # Every branch is resampled to 48 kHz stereo BEFORE asplit/sidechain: mixing a 48k VO with a 44.1k
     # mp3 inside sidechaincompress made ffmpeg drop VO frames (voice skipped and ran ahead of the picture).
@@ -113,7 +113,7 @@ def video():
                     afilter.replace('[1:a]', '[0:a]').replace('[2:a]', '[1:a]').replace('[a]', ''),
                     '-t', f'{dur:.3f}', mix], check=True)
     # Step B: picture (B-roll track + overlay frames), then mux the finished audio.
-    out = os.path.join(BUILD, 'SP02TH_final.mp4')
+    out = os.path.join(BUILD, 'SP02WL_final.mp4')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', bgtrack, '-framerate', str(FPS), '-i', os.path.join(BUILD, 'frames', '%05d.png'),
                     '-i', mix, '-filter_complex', '[0:v][1:v]overlay=format=auto,format=yuv420p[v]',
                     '-map', '[v]', '-map', '2:a', '-t', f'{dur:.3f}', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',

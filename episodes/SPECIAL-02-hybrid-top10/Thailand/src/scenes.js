@@ -22,92 +22,104 @@ function racket(cx, cy, s, pm, pc) {
   return `<defs><clipPath id="face"><ellipse rx="272" ry="332"/></clipPath><linearGradient id="rim"><stop stop-color="#788ca3"/><stop offset=".45" stop-color="#f8ffff"/><stop offset="1" stop-color="#91aad1"/></linearGradient></defs>` + g;
 }
 
-S.broll = { build: sh => sh.title ? `<div class="shade-top" style="height:1200px;background:linear-gradient(180deg,rgba(10,22,48,.82),rgba(10,22,48,.55) 60%,rgba(10,22,48,0))"></div>${header()}
-    <div class="typechip an" data-fx="left" data-d=".05">${chip('TENNIS STRINGS 101 · SPECIAL 02')}</div>
-    <div class="big an" data-fx="pop" data-d=".1" style="top:420px;font-size:150px;color:var(--ball)">10 คู่เอ็น</div>
-    <div class="big an" data-fx="up" data-d=".25" style="top:590px;font-size:104px">Hybrid ซื้อได้ในไทย</div>
-    <div class="note an" data-fx="up" data-d=".6" style="top:750px;text-align:left;font-size:30px;opacity:.92">จากร้านในไทย: th.wilson.com · torolinethailand.com<br>ตัวเลขคือลำดับคิวในคลิป ไม่ใช่อันดับยอดขาย</div>`
-  : `<div class="shade-top"></div>${header()}
+
+const LIME_T = '#7d9400', BLUE_T = '#1c8fc0';
+S.broll = { build: sh => `<div class="shade-top"></div>${header()}
     <div class="typechip an" data-fx="left" data-d=".05">${chip(sh.tag)}</div>
     <div class="big an" data-fx="up" data-d=".12" style="top:400px;font-size:104px;color:#fff">${sh.big}</div>
-    ${sh.big2 ? `<div class="big an" data-fx="up" data-d=".3" style="top:520px;font-size:104px;color:var(--ball)">${sh.big2}</div>` : ''}` };
+    ${sh.big2 ? `<div class="big an" data-fx="up" data-d=".3" style="top:520px;font-size:96px;color:var(--ball)">${sh.big2}</div>` : ''}` };
 
-const SETC = '#2E9E4F', DIYC = '#F5C65A';
-const kindChip = (set, extra = '') => set ? chip('ชุดสำเร็จ', SETC, '#fff', 'font-size:28px;' + extra) : chip('ซื้อแยก 2 ซอง', DIYC, NAVY, 'font-size:28px;' + extra);
-const baht = n => '฿' + n.toLocaleString('en-US');
-
-S.legend = {
-  build: () => base() + `<div class="big an" data-fx="up" data-d="0" style="top:300px;font-size:72px">ดูยังไงในคลิปนี้</div>
-    <div id="lm" style="position:absolute;left:70px;top:410px;opacity:0">${mchip('สีเขียว = เส้นตั้ง · MAINS', MAIN, 'font-size:32px')}</div>
-    <div id="lc" style="position:absolute;left:70px;top:478px;opacity:0">${mchip('สีฟ้า = เส้นนอน · CROSSES', CROSS, 'font-size:32px')}</div>
-    <div class="an" data-fx="up" data-d="1.2" style="position:absolute;left:70px;right:70px;top:1110px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
-      ${kindChip(true, 'font-size:32px')}${kindChip(false, 'font-size:32px')}<span class="kanit" style="font-weight:600;font-size:30px">🛒 ลิงก์ร้านอยู่ในแคปชัน</span></div>
-    ${svgLayer('rk')}`,
-  update(sh, l) { const vo = sh.a + l, pm = (vo - sh.M) / 1.4, pc = (vo - sh.C) / 1.3;
-    document.getElementById('rk').innerHTML = racket(540, 790, .5, pm, pc);
-    const f = (id, x) => { const e = document.getElementById(id); e.style.opacity = clamp(x); e.style.transform = `translateX(${(1 - eo(x)) * -60}px)`; };
+// opening: title + racquet revealing mains then crosses
+S.intro = {
+  build: () => base() + `<div class="typechip an" data-fx="left" data-d="0">${chip('TENNIS STRINGS 101 · SPECIAL 02')}</div>
+    <div class="big an" data-fx="pop" data-d=".1" style="top:360px;font-size:132px;color:var(--ball)">10 สูตร Hybrid</div>
+    <div class="big an" data-fx="up" data-d=".25" style="top:520px;font-size:92px">Wilson × Luxilon</div>
+    <div class="note an" data-fx="up" data-d=".5" style="top:650px;text-align:left;font-size:28px;opacity:.9">ตัวเลขคือลำดับในคลิป ไม่ใช่อันดับยอดขาย · ไม่ใช่สูตรรับรองจากแบรนด์</div>
+    <div id="lm" style="position:absolute;left:60px;top:740px;opacity:0">${mchip('สีเขียว = เส้นตั้ง', MAIN, 'font-size:32px')}</div>
+    <div id="lc" style="position:absolute;right:60px;top:740px;opacity:0">${mchip('สีฟ้า = เส้นนอน', CROSS, 'font-size:32px')}</div>${svgLayer('rk')}`,
+  update(sh, l) { const vo = sh.a + l;
+    document.getElementById('rk').innerHTML = racket(540, 1060, .42, (vo - sh.M) / 1.3, (vo - sh.C) / 1.2);
+    const f = (id, x) => { const e = document.getElementById(id); e.style.opacity = clamp(x); e.style.transform = `translateY(${(1 - eo(x)) * 20}px)`; };
     f('lm', (vo - sh.M) / .35); f('lc', (vo - sh.C) / .35); }
 };
 
-function packCard(it, x, w, h) {
-  return `<div class="card" style="left:${x}px;top:0;width:${w}px;height:${h}px">
-    <div class="img" style="padding:26px"><img src="${it.img}"></div>
-    <div class="lab"><em style="font-size:34px">${it.name}</em>
-      <i style="display:block;font-style:normal;font-family:Anuphan;font-weight:500;font-size:20px;opacity:.55;margin-top:2px">ภาพ: ${it.credit}</i></div></div>`;
+const SLOT = { mains: { x: 60, lab: 'เส้นตั้ง · MAINS', col: MAIN }, crosses: { x: 555, lab: 'เส้นนอน · CROSSES', col: CROSS } };
+function slotCard(slot, it, id, extra = '') {
+  const s = SLOT[slot];
+  return `<div id="${id}" class="card" style="left:${s.x}px;top:380px;width:465px;height:500px;${extra}">
+    <div style="position:absolute;left:16px;top:14px;z-index:2">${mchip(s.lab, s.col, 'font-size:24px;padding:4px 16px 6px')}</div>
+    <div class="img" style="padding:58px 34px 10px"><img src="${it.img}"></div>
+    <div class="lab" style="padding:4px 18px 14px"><em style="font-size:32px">${it.name}</em>
+      <i style="display:block;font-style:normal;font-family:Anuphan;font-weight:500;font-size:19px;opacity:.55">ภาพ: Wilson Thailand</i></div></div>`;
 }
+const emptySlot = (slot, txt) => `<div class="card" style="left:${SLOT[slot].x}px;top:380px;width:465px;height:500px;background:rgba(255,255,255,.08);border:4px dashed rgba(255,255,255,.55);box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff">
+    <div class="kanit" style="font-weight:800;font-size:150px;line-height:1;color:var(--ball)">?</div><div class="kanit" style="font-weight:600;font-size:30px;text-align:center;padding:0 20px">${txt}</div></div>`;
+
+S.groupA = {   // pairs 01–03 share the cross string
+  build: () => { const sgp = PRODUCTS[0].items[1];
+    return base() + `<div class="typechip an" data-fx="left" data-d="0">${chip('สูตร 01–03')}</div>
+      <div class="an" data-fx="right" data-d=".1" style="position:absolute;right:70px;top:300px">${chip('โพลี × ซินเธติกกัต', 'rgba(255,255,255,.14)', '#fff', 'border:3px solid #fff;font-size:26px')}</div>
+      <div class="an" data-fx="up" data-d=".2">${emptySlot('mains', 'เปลี่ยนเส้นตั้ง 3 แบบ')}</div>
+      <div class="an" data-fx="pop" data-d=".4">${slotCard('crosses', sgp, 'x0')}</div>
+      <div class="big an" data-fx="up" data-d=".9" style="top:930px;font-size:54px;text-align:center">เส้นนอนเดิมทั้ง 3 คู่</div>`; }
+};
+S.groupB = {   // pairs 04–06 share the main string
+  build: () => { const sen = PRODUCTS[3].items[0], c = [PRODUCTS[3].items[1], PRODUCTS[4].items[1], PRODUCTS[5].items[1]];
+    let h = base() + `<div class="typechip an" data-fx="left" data-d="0">${chip('สูตร 04–06')}</div>
+      <div class="an" data-fx="right" data-d=".1" style="position:absolute;right:70px;top:300px">${chip('มัลติ × โพลี', 'rgba(255,255,255,.14)', '#fff', 'border:3px solid #fff;font-size:26px')}</div>
+      <div class="an" data-fx="pop" data-d="1.9">${slotCard('mains', sen, 'x0')}</div>
+      <div class="an" data-fx="up" data-d="4.2" style="position:absolute;left:555px;top:380px;width:465px">
+        <div style="margin-bottom:10px">${mchip('เส้นนอน: เลือก 1 จาก 3', CROSS, 'font-size:24px;padding:4px 16px 6px')}</div>`;
+    c.forEach(it => { h += `<div class="card" style="position:relative;left:0;top:0;width:465px;height:140px;margin-bottom:12px;display:grid;grid-template-columns:140px 1fr;align-items:center">
+        <img src="${it.img}" style="width:120px;height:120px;object-fit:contain;margin:10px"><div class="kanit" style="font-weight:700;font-size:30px;color:${NAVY};padding-right:12px">${it.name}</div></div>`; });
+    return h + `</div><div class="big an" data-fx="up" data-d="2.4" style="top:930px;font-size:54px;text-align:center">เส้นตั้งเดิมทั้ง 3 คู่</div>`; }
+};
+
 S.pair = {
-  build(sh) { const p = PRODUCTS[sh.p], two = p.items.length === 2;
-    const cards = two ? packCard(p.items[0], 0, 440, 640) + `<div class="kanit" style="position:absolute;left:428px;top:270px;width:44px;text-align:center;font-weight:800;font-size:60px;color:var(--ball);text-shadow:0 4px 16px rgba(0,0,0,.4)">+</div>` + packCard(p.items[1], 460, 440, 640)
-                      : packCard(p.items[0], 170, 560, 640);
-    const brk = two ? `ซื้อ ${p.items[0].name} + ${p.items[1].name} แยกซอง` : `ชุดเดียวจบ · ${p.items[0].credit}`;
-    return base() + `
-    <div class="typechip an" data-fx="left" data-d="0">${chip(`HYBRID ${p.id} / 10`)}</div>
-    <div class="an" data-fx="right" data-d=".1" style="position:absolute;right:70px;top:300px">${kindChip(p.set)}</div>
-    <div id="pc" style="position:absolute;left:90px;top:385px;width:900px;height:640px;transform-origin:0 0">${cards}</div>
-    <div id="rm" style="position:absolute;left:60px;width:470px;top:928px;opacity:0">${mchip('เส้นตั้ง · MAINS', MAIN)}<div class="kanit" style="font-weight:700;font-size:32px;margin-top:6px;line-height:1.1">${p.mains}</div></div>
-    <div id="rx" style="position:absolute;left:560px;width:460px;top:928px;opacity:0">${mchip('เส้นนอน · CROSSES', CROSS)}<div class="kanit" style="font-weight:700;font-size:32px;margin-top:6px;line-height:1.1">${p.crosses}</div></div>
-    <div id="pr" style="position:absolute;left:60px;right:60px;top:1088px;height:110px;border-radius:24px;background:#fff;color:${NAVY};display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 26px;opacity:0">
-      <div style="display:flex;gap:10px;align-items:center">${kindChip(p.set, 'padding:2px 16px 4px;font-size:26px')}${p.soldout ? chip('หมดชั่วคราว ณ 18 ธ.ค.', '#F0AAF0', NAVY, 'padding:2px 16px 4px;font-size:24px') : ''}<span class="kanit" style="font-weight:600;font-size:24px;opacity:.65;margin-left:auto">🛒 ลิงก์ในแคปชัน</span></div>
-      <div style="font-family:Anuphan;font-weight:600;font-size:25px;line-height:1.2">${brk}</div></div>
-    <div id="hl" class="kanit" style="position:absolute;left:60px;right:60px;top:1222px;font-weight:700;font-size:34px;text-align:center;opacity:0"><span style="color:var(--ball)">✓</span> ${p.hl}</div>
-    ${svgLayer('rk')}`;
+  build(sh) { const p = PRODUCTS[sh.p], one = p.items.length === 1;
+    let h = base() + `<div class="typechip an" data-fx="left" data-d="0">${chip(`สูตร ${p.id} / 10`)}</div>
+      <div class="an" data-fx="right" data-d=".1" style="position:absolute;right:70px;top:300px">${one ? chip('ชุดสำเร็จ · ซองเดียว', '#2E9E4F', '#fff', 'font-size:26px') : chip(p.group, 'rgba(255,255,255,.14)', '#fff', 'border:3px solid #fff;font-size:26px')}</div>`;
+    if (one) {
+      const it = p.items[0];
+      h += `<div class="card an" data-fx="pop" data-d=".1" style="left:250px;top:380px;width:580px;height:500px"><div class="img" style="padding:24px 40px 8px"><img src="${it.img}"></div>
+        <div class="lab" style="padding:4px 18px 14px"><em style="font-size:34px">${it.name}</em><i style="display:block;font-style:normal;font-family:Anuphan;font-weight:500;font-size:19px;opacity:.55">ภาพ: Wilson Thailand</i></div></div>`;
+      if (p.soldout) h += `<div class="an" data-fx="up" data-d=".6" style="position:absolute;left:0;right:0;top:845px;text-align:center">${chip('ณ 18 ธ.ค. 2569 เว็บ Wilson Thailand แจ้งสินค้าหมด · เช็กสต็อกก่อนสั่ง', '#F0AAF0', NAVY, 'font-size:24px')}</div>`;
+    } else {
+      ['mains', 'crosses'].forEach((slot, k) => { const fixed = p.fixed === slot;
+        h += fixed ? slotCard(slot, p.items[k], 's' + k) : `<div class="an" data-fx="${slot === 'mains' ? 'left' : 'right'}" data-d="${p.fixed ? .15 : .1 + k * .25}">${slotCard(slot, p.items[k], 's' + k)}</div>`; });
+    }
+    h += `<div id="hl" style="position:absolute;left:60px;right:60px;top:${one ? 905 : 900}px;height:72px;border-radius:20px;background:#fff;color:${NAVY};display:flex;align-items:center;justify-content:center;gap:14px;opacity:0">
+      <span class="kanit" style="font-weight:700;font-size:32px">${one ? `<span style="color:${LIME_T}">■</span> ${p.mains} + <span style="color:${BLUE_T}">■</span> ${p.crosses}` : '✓ ' + p.hl}</span></div>${svgLayer('rk')}`;
+    return h;
   },
-  update(sh, l) { const vo = sh.a + l, pc = document.getElementById('pc');
-    const a = l / .45; pc.style.opacity = clamp(a * 1.6);
-    const k = eio((vo - sh.B) / .55), sA = .82 + .18 * back(a), sB = .56;
-    const s = k > 0 ? 1 + (sB - 1) * k : sA;
-    pc.style.transform = `translate(${410 * k + (1 - s) * 450 * (k > 0 ? 0 : 1)}px,0) scale(${s})`;
-    const on = (id, t, d = 24) => { const e = document.getElementById(id), x2 = (vo - t) / .35; e.style.opacity = clamp(x2); e.style.transform = `translateY(${(1 - eo(x2)) * d}px)`; };
-    on('pr', sh.a + .5); on('rm', sh.M); on('rx', sh.C); on('hl', sh.H);
-    const rk = document.getElementById('rk');
-    if (vo < sh.B + .2) rk.innerHTML = ''; else { const o = clamp((vo - sh.B - .2) / .35);
-      rk.innerHTML = `<g opacity="${o}">${racket(270, 600 + (1 - eo(o)) * 40, .57, (vo - sh.M) / 1.3, (vo - sh.C) / 1.2)}</g>`; }
-  }
+  update(sh, l) { const vo = sh.a + l, p = PRODUCTS[sh.p];
+    const pm = p.fixed === 'mains' ? 1 : (vo - sh.M) / 1.2, pc = p.fixed === 'crosses' ? 1 : (vo - sh.C) / 1.1;
+    const o = clamp(l / .4);
+    document.getElementById('rk').innerHTML = `<g opacity="${o}">${racket(540, 1140, .38, pm, pc)}</g>`;
+    const e = document.getElementById('hl'), x = (vo - sh.H) / .35; e.style.opacity = clamp(x); e.style.transform = `translateY(${(1 - eo(x)) * 20}px)`; }
 };
 
 const TILE = ['#DDF247', '#F5C65A', '#FFFFFF', '#2E9E4F', '#F0AAF0'];
 S.summary = {
   build(sh) { const L = PRODUCTS.slice(sh.page * 5, sh.page * 5 + 5);
-    let h = base() + `<div class="big an" data-fx="up" data-d="0" style="top:280px;font-size:60px">10 คู่เอ็น Hybrid ซื้อได้ในไทย</div>
-      <div class="an" data-fx="up" data-d=".1" style="position:absolute;left:60px;top:366px;display:flex;gap:10px">${chip('🔖 SAVE', YEL, NAVY, 'font-size:26px;padding:6px 18px 8px')}${kindChip(true, 'font-size:26px;padding:6px 18px 8px')}${kindChip(false, 'font-size:26px;padding:6px 18px 8px')}</div>
+    let h = base() + `<div class="big an" data-fx="up" data-d="0" style="top:280px;font-size:62px">10 สูตร Hybrid · Wilson × Luxilon</div>
+      <div class="an" data-fx="up" data-d=".1" style="position:absolute;left:60px;top:366px;display:flex;gap:10px">${chip('🔖 SAVE ไว้บอกช่าง', YEL, NAVY, 'font-size:26px;padding:6px 18px 8px')}${mchip('■ เส้นตั้ง', MAIN, 'font-size:26px')}${mchip('■ เส้นนอน', CROSS, 'font-size:26px')}</div>
       <div class="an" data-fx="up" data-d=".1" style="position:absolute;right:60px;top:366px"><span class="chip" style="font-size:26px;padding:6px 18px 8px;border:3px solid #fff">${sh.page + 1}/2</span></div>`;
     L.forEach((p, i) => { const c = TILE[i];
-      h += `<div class="row an" data-fx="left" data-d="${.15 + i * .1}" style="top:${440 + i * 142}px;height:128px;grid-template-columns:96px 1fr 200px">
+      h += `<div class="row an" data-fx="left" data-d="${.15 + i * .1}" style="top:${440 + i * 142}px;height:128px;grid-template-columns:96px 1fr 190px">
         <div class="n" style="background:${c};font-size:40px;color:${c === '#2E9E4F' ? '#fff' : NAVY}">${p.id}</div>
-        <div class="c" style="padding:8px 18px 10px"><h3 style="font-size:30px">${p.set ? p.title : 'จัดคู่เอง'}</h3>
-          <p style="font-size:24px;line-height:1.25"><span style="color:#7d9400">■</span> ${p.mains}<br><span style="color:#1c8fc0">■</span> ${p.crosses}</p></div>
-        <div style="text-align:right;padding-right:22px"><div class="kanit" style="font-weight:700;font-size:24px;color:${p.set ? SETC : '#b07d10'}">${p.set ? 'ชุดสำเร็จ' : 'ซื้อแยก 2 ซอง'}</div>
-          <div style="font-family:Anuphan;font-weight:600;font-size:19px;opacity:.6">${p.items[0].credit}${p.soldout ? '<br>หมดชั่วคราว' : ''}</div></div></div></div>`; });
-    h += `<div class="note" style="top:1150px;font-size:22px;opacity:.85">ร้านในไทย: th.wilson.com · torolinethailand.com · เช็กสต็อกก่อนสั่ง</div>
+        <div class="c" style="padding:8px 18px 10px"><p style="font-family:Kanit;font-weight:700;font-size:30px;line-height:1.3;opacity:1"><span style="color:${LIME_T}">■</span> ${p.mains}<br><span style="color:${BLUE_T}">■</span> ${p.crosses}</p></div>
+        <div style="text-align:right;padding-right:22px" class="kanit"><div style="font-weight:700;font-size:24px;color:${p.set ? '#2E9E4F' : '#b07d10'}">${p.set ? 'ชุดสำเร็จ' : 'ซื้อ 2 ซอง'}</div>
+          <div style="font-weight:600;font-size:20px;opacity:.6">${p.soldout ? 'เช็กสต็อก' : p.group}</div></div></div>`; });
+    h += `<div class="note" style="top:1150px;font-size:22px;opacity:.85">ร้าน: th.wilson.com · ลิงก์ร้านอยู่ในแคปชัน</div>
       <div id="ask" style="position:absolute;left:60px;right:60px;top:1196px;height:130px;border-radius:26px;background:var(--ball);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
-        <div class="kanit" style="font-weight:800;font-size:40px">🛒 ลิงก์ร้านอยู่ในแคปชันแล้วค่ะ</div><div class="kanit" style="font-weight:600;font-size:30px">ใช้คู่ไหนกันอยู่ คอมเมนต์มาแชร์หน่อย 👇</div></div>
+        <div class="kanit" style="font-weight:800;font-size:42px">💬 เพื่อน ๆ ใช้คู่ไหนกันอยู่?</div><div class="kanit" style="font-weight:600;font-size:30px">คอมเมนต์มาแชร์กันหน่อยค่ะ 👇</div></div>
       <div id="cta" style="position:absolute;left:60px;right:60px;top:1196px;height:130px;border-radius:26px;background:var(--navy);border:3px solid var(--ball);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
         <div class="kanit" style="font-weight:800;font-size:42px;letter-spacing:4px;color:var(--ball)">LIKE · SHARE · FOLLOW</div>
         <div class="kanit" style="font-weight:600;font-size:32px">TikTok @lifeat15_love &nbsp;·&nbsp; FB · IG @lifeat15love</div></div>`;
     return h;
   },
   update(sh, l) { const vo = sh.a + l, up = (id, x) => { const e = document.getElementById(id); e.style.opacity = clamp(x); e.style.transform = `translateY(${(1 - eo(x)) * 40}px)`; };
-    const x = sh.cta ? (vo - sh.cta) / .45 : -1;
-    if (sh.ask) { const e = document.getElementById('ask'), y = (vo - sh.ask) / .4; up('ask', y); e.style.opacity = clamp(y) * (1 - clamp(x * 1.5)); }
-    if (sh.cta) up('cta', x); }
+    if (sh.ask) up('ask', (vo - sh.ask) / .4);
+    if (sh.cta) up('cta', (vo - sh.cta) / .45); }
 };

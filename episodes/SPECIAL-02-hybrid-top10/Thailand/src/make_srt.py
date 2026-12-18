@@ -1,4 +1,4 @@
-"""Write build/SP02TH_subtitles_th.srt and build/SP02TH_subtitles_en.srt from src/timeline.js (SUBS + OFF).
+"""Write build/SP02WL_subtitles_th.srt and build/SP02WL_subtitles_en.srt from src/timeline.js (SUBS + OFF).
 Needs node (reads the same timeline the renderer uses)."""
 import json, os, subprocess
 EP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -14,7 +14,7 @@ def ts(t):
 
 os.makedirs(os.path.join(EP, 'build'), exist_ok=True)
 for lang, col in (('th', 2), ('en', 3)):
-    with open(os.path.join(EP, 'build', f'SP02TH_subtitles_{lang}.srt'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(EP, 'build', f'SP02WL_subtitles_{lang}.srt'), 'w', encoding='utf-8') as f:
         for i, s in enumerate(subs, 1):
             f.write(f'{i}\n{ts(s[0] + off)} --> {ts(s[1] + off + 0.1)}\n{s[col].replace('|', chr(10))}\n\n')
 print(len(subs), 'cues')

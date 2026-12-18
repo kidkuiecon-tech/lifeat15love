@@ -1,4 +1,4 @@
-"""Render the cover: python3 src/cover.py  -> build/SP02TH_cover_9x16.jpg + build/SP02TH_cover_4x5.jpg"""
+"""Render the cover: python3 src/cover.py  -> build/SP02WL_cover_9x16.jpg + build/SP02WL_cover_4x5.jpg"""
 import asyncio, os
 from playwright.async_api import async_playwright
 from PIL import Image
@@ -11,8 +11,8 @@ async def main():
         await pg.wait_for_timeout(300)
         png = os.path.join(EP, 'build', 'cover.png'); await pg.screenshot(path=png); await b.close()
     im = Image.open(png).convert('RGB')
-    im.save(os.path.join(EP, 'build', 'SP02TH_cover_9x16.png'))
-    im.save(os.path.join(EP, 'build', 'SP02TH_cover_9x16.jpg'), quality=93)
-    im.crop((0, 285, 1080, 1635)).save(os.path.join(EP, 'build', 'SP02TH_cover_4x5.jpg'), quality=93)
+    im.save(os.path.join(EP, 'build', 'SP02WL_cover_9x16.png'))
+    im.save(os.path.join(EP, 'build', 'SP02WL_cover_9x16.jpg'), quality=93)
+    im.crop((0, 285, 1080, 1635)).save(os.path.join(EP, 'build', 'SP02WL_cover_4x5.jpg'), quality=93)
     os.remove(png)
 asyncio.run(main())
