@@ -26,3 +26,7 @@
 ## Tennis Strings 101 · SPECIAL • Hybrid Strings
 
 [ชุดผลิตตอนพิเศษ](episodes/SPECIAL-hybrid-strings/README.md) · [บทพากย์](episodes/SPECIAL-hybrid-strings/narration_th.txt) · [คิวภาพ](episodes/SPECIAL-hybrid-strings/brief.md)
+
+## Tennis Strings 101 · SPECIAL 02
+
+[10 คู่เอ็น Hybrid พร้อมภาพหน้าไม้และภาพสินค้าอ้างอิง](episodes/SPECIAL-02-hybrid-top10/README.md)

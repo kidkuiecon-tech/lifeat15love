@@ -1,0 +1,102 @@
+[
+  {
+    "id": "01",
+    "name": "Wilson Champion’s Choice Duo",
+    "mains": "Wilson Natural Gut",
+    "crosses": "Luxilon ALU Power Rough",
+    "source": "https://www.holabirdsports.com/products/wilson-champions-choice-duo",
+    "url": "https://www.holabirdsports.com/cdn/shop/products/011899_1.jpg?v=1591113906",
+    "graphic": "visuals/01.svg",
+    "photo": "photos/01.jpg"
+  },
+  {
+    "id": "02",
+    "name": "Babolat RPM Blast + Touch VS",
+    "mains": "Babolat RPM Blast",
+    "crosses": "Babolat Touch VS",
+    "source": "https://www.babolat.com/jp/rpm-blast-125-%EF%BC%8B-touch-vs-130/281037.html",
+    "url": "https://media.babolat.com/image/upload/f_auto%2Cq_auto%2Cc_pad%2Cw_3024%2Ch_3024/v1741184485/Product_Media/2026/Tennis/STRINGS/CORRECTIONS/281037-RPM_BLAST_125_TOUCH_VS_130-105-1-Pack_Recto.png",
+    "graphic": "visuals/02.svg",
+    "photo": "photos/02.png"
+  },
+  {
+    "id": "03",
+    "name": "Wilson Duo Power",
+    "mains": "Luxilon ALU Power",
+    "crosses": "Wilson NXT",
+    "source": "https://www.anthem-sports.com/wilson-duo-power-alu-p-125-nxt-p-16-tennis-string-40.html",
+    "url": "https://www.anthem-sports.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/a/6/a67-137-new.jpg",
+    "graphic": "visuals/03.svg",
+    "photo": "photos/03.jpg"
+  },
+  {
+    "id": "04",
+    "name": "Wilson Duo Control",
+    "mains": "Luxilon 4G Rough",
+    "crosses": "Wilson NXT Control",
+    "source": "https://racquetstore.com/products/copy-of-wilson-duo-control-hybrid",
+    "url": "https://racquetstore.com/cdn/shop/files/Wilson_Duo_Control_Tennis_String.jpg?v=1747172766",
+    "graphic": "visuals/04.svg",
+    "photo": "photos/04.jpg"
+  },
+  {
+    "id": "05",
+    "name": "Wilson Duo Feel",
+    "mains": "Wilson NXT",
+    "crosses": "Luxilon Element",
+    "source": "https://racquetstore.com/products/copy-of-wilson-duo-feel-hybrid",
+    "url": "https://racquetstore.com/cdn/shop/files/WilsonDuoFeelTennisString.jpg?v=1747173696&width=1946",
+    "graphic": "visuals/05.svg",
+    "photo": "photos/05.jpg"
+  },
+  {
+    "id": "06",
+    "name": "Solinco Tour Bite + Vanquish",
+    "mains": "Solinco Tour Bite",
+    "crosses": "Solinco Vanquish",
+    "source": "https://www.centauro.com.br/corda-solinco-tour-bite-16l-1-25mm-prata-x-vanquish-16l-1-30mm-natural---set-individual-m102f6-mktp.html",
+    "url": "https://imgcentauro-a.akamaihd.net/1366x1366/M102F625.jpg",
+    "graphic": "visuals/06.svg",
+    "photo": "photos/06.jpg"
+  },
+  {
+    "id": "07",
+    "name": "Babolat RPM Blast + RPM Soft",
+    "mains": "Babolat RPM Blast",
+    "crosses": "Babolat RPM Soft",
+    "source": "https://www.babolat.com/gb/rpm-blast-rpm-soft/281039.html",
+    "url": "https://media.babolat.com/image/upload/f_auto%2Cq_auto%2Cc_pad%2Cw_3024%2Ch_3024/v1665666587/Product_Media/2023/Strings/281039-RPM_Blast_RPM_Soft-100-1-Pack_recto.png",
+    "graphic": "visuals/07.svg",
+    "photo": "photos/07.png"
+  },
+  {
+    "id": "08",
+    "name": "Solinco Hyper-G Hybrid System",
+    "mains": "Solinco Hyper-G",
+    "crosses": "Solinco Hyper-G Round",
+    "source": "https://allthingstennis.co.uk/products/solinco-hyper-g-hybrid-system",
+    "url": "https://allthingstennis.co.uk/cdn/shop/files/HyperGHybrid.png?v=1722277689&width=1024",
+    "graphic": "visuals/08.svg",
+    "photo": "photos/08.jpg"
+  },
+  {
+    "id": "09",
+    "name": "Toroline K-POP",
+    "mains": "Toroline Wasabi",
+    "crosses": "Toroline Caviar",
+    "source": "https://baselinetennis.ph/products/toroline-k-pop",
+    "url": "https://baselinetennis.ph/cdn/shop/files/TorolineKpop.png?v=1760085891&width=1946",
+    "graphic": "visuals/09.svg",
+    "photo": "photos/09.jpg"
+  },
+  {
+    "id": "10",
+    "name": "Solinco Hyper-Mach BD",
+    "mains": "Solinco Hyper-G Round",
+    "crosses": "Solinco Mach-10",
+    "source": "https://wearebraindead.com/products/brain-dead-x-solinco-hyper-mach-bd-green-blue",
+    "url": "https://wearebraindead.com/cdn/shop/files/Brain_Dead_x_Solinco_Tennis_String_Green_Blue_Strings_optimized_42fb7acb-7ae7-4c4d-9a85-649125e0e263.jpg?v=1763581273&width=1920",
+    "graphic": "visuals/10.svg",
+    "photo": "photos/10.jpg"
+  }
+]
