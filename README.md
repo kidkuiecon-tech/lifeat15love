@@ -30,3 +30,9 @@
 ## Tennis Strings 101 · SPECIAL 02
 
 [10 คู่เอ็น Hybrid พร้อมภาพหน้าไม้และภาพสินค้าอ้างอิง](episodes/SPECIAL-02-hybrid-top10/README.md)
+
+## โค้ชคนนี้ที่ฉันรัก · EP.01 โค้ชแน้ค
+
+[Production Pack](episodes/COACH-01-nack/README.md) · [Claude prompt](episodes/COACH-01-nack/prompt_claude.md) · [VO](episodes/COACH-01-nack/vo.md) · [Timeline](episodes/COACH-01-nack/timeline.md)
+
+Source footage อยู่ใน OneDrive ของเจ้าของงาน; ส่งลิงก์แยกให้ Claude เป็นการส่วนตัว. ห้ามเผยแพร่โดยอัตโนมัติ
