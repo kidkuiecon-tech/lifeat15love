@@ -36,3 +36,7 @@
 [Production Pack](episodes/COACH-01-nack/README.md) · [Claude prompt](episodes/COACH-01-nack/prompt_claude.md) · [VO](episodes/COACH-01-nack/vo.md) · [Timeline](episodes/COACH-01-nack/timeline.md)
 
 Source footage อยู่ใน OneDrive ของเจ้าของงาน; ส่งลิงก์แยกให้ Claude เป็นการส่วนตัว. ห้ามเผยแพร่โดยอัตโนมัติ
+
+## Beyond the Baseline · EP.01 — Elena Rybakina
+
+[Creative direction and 13 real photo assets](episodes/ATHLETE-01-rybakina/README.md) · [Claude handoff](episodes/ATHLETE-01-rybakina/prompt_claude.md) · [Photo credits](episodes/ATHLETE-01-rybakina/sources.md). Draft for review; do not publish automatically.
