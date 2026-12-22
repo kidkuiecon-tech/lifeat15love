@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><style>
+@font-face{font-family:An;src:url("fonts/Anuphan%255Bwght%255D.ttf");font-weight:100 700}
+@font-face{font-family:Anton;src:url(fonts/Anton-Regular.ttf)}
+@font-face{font-family:Kn;src:url(fonts/Kanit-Black.ttf);font-weight:900}
+@font-face{font-family:Kn;src:url(fonts/Kanit-Bold.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#13284A;font-family:An;color:#fff}
+.sc,.sc *{position:absolute}.sc{inset:0;overflow:hidden}
+.sc span,.sc b,.sc br{position:static}
+.blue{background:#2459C9}.navy{background:#13284A}.ivory{background:#F7F3E8;color:#13284A}.sky{background:#67BFD6;color:#13284A}.yel{background:#DDF247;color:#13284A}
+.t{white-space:nowrap;line-height:1.25;font-weight:700}
+.en{font-family:Anton;white-space:nowrap;line-height:1.08;font-weight:400;letter-spacing:.01em}
+.c{left:0;width:1080px;text-align:center}
+.y{color:#DDF247}.b{color:#2459C9}
+.win{overflow:hidden;border:12px solid #fff}
+.card{filter:drop-shadow(0 14px 22px rgba(10,20,45,.28))}
+.lab{font-size:27px;font-weight:600;background:#13284A;color:#fff;padding:5px 16px 7px;white-space:nowrap;line-height:1.3}
+.tag{font-size:50px;font-weight:700;padding:10px 30px 14px;white-space:nowrap;line-height:1.3;border-radius:8px}
+.ty{background:#DDF247;color:#13284A}.tn{background:#13284A;color:#fff}.tw{background:#fff;color:#13284A}.tb{background:#2459C9;color:#fff}.th{background:#F5C65A;color:#13284A}
+.badge{width:210px;height:210px;border-radius:50%;background:#DDF247;color:#13284A;border:10px solid #13284A;font-family:Anton;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.05;text-align:center}
+.badge span{display:block}
+svg{overflow:visible}
+#top{position:absolute;left:60px;top:178px;width:960px;height:52px;display:flex;justify-content:space-between;align-items:center;z-index:50}
+#wm{font-family:Kn;font-weight:700;font-size:30px;letter-spacing:.02em}
+#score{display:flex;gap:6px;font-family:Anton;font-size:27px}#score i{font-style:normal;padding:4px 14px 5px;border-radius:6px;opacity:.55}
+.dk #score i.on{background:#13284A;color:#DDF247}
+#score i.on{background:#DDF247;color:#13284A;opacity:1}
+#top.dk #score i.on{background:#13284A;color:#DDF247}
+#cap{position:absolute;left:0;width:1080px;bottom:266px;text-align:center;z-index:60}
+#cap div{display:inline-block;background:rgba(19,40,74,.88);color:#fff;font-weight:700;font-size:56px;line-height:1.38;padding:10px 34px 16px;border-radius:12px;white-space:pre}
+#ball{position:absolute;left:0;top:0;width:190px;height:190px;z-index:40}
+</style></head><body><div id="stage"></div>
+<div id="top"><div id="wm">LIFE AT 15 LOVE</div><div id="score"><i>0</i><i>15</i><i>30</i><i>40</i><i>GAME</i></div></div>
+<svg id="ball" viewBox="0 0 100 100"></svg><div id="cap"><div></div></div>
+<script src="tl.js"></script><script>
+const T=x=>{for(const[a,b,o]of TL.off)if(x>=a&&x<b)return x+o;return x+TL.last};
+const BALL=`<circle cx="50" cy="50" r="48" fill="#DDF247"/><path d="M50 98A48 48 0 0 0 98 50 60 60 0 0 1 50 98Z" fill="#B9CF2C" opacity=".55"/><path d="M14 18C40 34 40 66 14 82M86 18C60 34 60 66 86 82" fill="none" stroke="#fff" stroke-width="6"/>`;
+const ballS=(x,y,s,a='')=>`<svg viewBox="0 0 100 100" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px" ${a}>${BALL}</svg>`;
+const CUP=(x,y,s,a)=>`<svg viewBox="0 0 100 110" style="left:${x}px;top:${y}px;width:${s}px;height:${s*1.1}px" ${a}><path d="M26 18H8c0 24 10 34 24 36M74 18h18c0 24-10 34-24 36" fill="none" stroke="#F5C65A" stroke-width="8"/><path d="M24 8h52v28c0 20-10 32-26 32S24 56 24 36Z" fill="#F5C65A" stroke="#13284A" stroke-width="6"/><path d="M50 68v18M28 96h44" stroke="#F5C65A" stroke-width="12"/><circle cx="50" cy="34" r="12" fill="#DDF247"/></svg>`;
+// perspective court lines, drawn on per scene
+const COURT=(col,at,o=.35)=>`<svg viewBox="0 0 1080 1920" style="left:0;top:0;width:1080px;height:1920px;opacity:${o}" data-draw="${at}"><g fill="none" stroke="${col}" stroke-width="9"><path d="M-160 1920L300 980H780L1240 1920"/><path d="M60 1920L372 980M1020 1920L708 980"/><path d="M190 1400H890"/><path d="M540 980V1400"/></g></svg>`;
+// photo card. im,natural w/h, window x,y,w,h, scale, offset; pop=cutout breaks out of the frame top/sides
+function card(id,nw,nh,x,y,w,h,s,ox,oy,rot,at,pop,lab,labpos='l',fx='card'){
+ const im=(src)=>`<img src="${src}" style="left:${ox}px;top:${oy}px;width:${nw*s}px;height:${nh*s}px">`;
+ return `<div class="card" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;rotate:${rot}deg" data-in="${at}" data-fx="${fx}"><div class="win" style="inset:0"><div style="left:-12px;top:-12px">${im('p'+id+'.jpg')}</div></div>`+
+ (pop?`<div style="left:-500px;top:-600px;width:${w+1000}px;height:${h+600-12}px;overflow:hidden"><div style="left:500px;top:600px">${im('c'+id+'.png')}</div></div>`:'')+
+ (lab?`<div class="lab" style="${labpos=='r'?'right:0;bottom:0':labpos=='t'?'left:0;top:0':'left:0;bottom:0'}">${lab}</div>`:'')+`</div>`}
+const S=[];const add=(t,cls,wipe,score,html)=>S.push({t,cls,wipe,score,html});
+const st=(x,y,extra='')=>`left:${x}px;top:${y}px;${extra}`;
+// 1 HOOK
+const hero=(f)=>`<img src="${f}" style="left:0;top:0;width:1080px;height:1933px">`;
+add(0,'navy','',0,`<div data-zoom="0,5,1.0,1.07" style="inset:0;transform-origin:60% 20%">${hero('p01.jpg')}</div>
+<div class="en" style="${st(56,300,'font-size:270px')}" data-in="-1">QUIET</div><div class="en" style="${st(62,250,'font-size:64px')}" data-in="-1">THE</div>
+<div class="en y" style="${st(56,590,'font-size:360px')}" data-in="${T(1.05)}" data-fx="stamp">POWER</div>
+<div data-zoom="0,5,1.0,1.07" style="inset:0;transform-origin:60% 20%">${hero('c01.png')}</div>
+<div class="tag ty" style="${st(60,1210)}" data-in="-1">Beyond the Baseline · EP.01</div>
+<div class="en" style="${st(60,1310,'font-size:92px;text-shadow:0 3px 18px rgba(10,30,20,.45)')}" data-in="-1">ELENA RYBAKINA</div>
+<div class="lab" style="left:60px;top:1428px" data-in="0.2" data-fx="fade">ภาพ: Wimbledon 2026</div>`);
+// 2 NAME
+add(T(3.86)-.3,'blue','slant',0,COURT('#fff',T(3.95))+`<div class="en c" style="${st(0,262,'font-size:150px')}" data-in="${T(4.6)}" data-fx="up">ELENA</div>
+<div class="en c y" style="${st(0,420,'font-size:262px')}" data-in="${T(5.05)}" data-fx="stamp">RYBAKINA</div>
+<div data-in="${T(3.95)}" data-fx="right" style="inset:0"><div data-zoom="${T(3.9)},${T(9.3)},1,1.04" style="inset:0"><img src="c05.png" style="left:30px;top:480px;width:960px;height:1440px"></div></div>
+<div class="tag ty en" style="${st(530,1240,'rotate:-3deg;font-size:70px;font-family:Anton;font-weight:400')}" data-in="${T(6.38)}" data-fx="pop">THE QUIET POWER</div>
+<div class="lab" style="right:60px;top:1395px" data-in="${T(4.6)}" data-fx="fade">ภาพ: US Open 2023</div>`);
+// 3 KAZAKHSTAN + height
+add(T(9.34)-.35,'sky','bounce',0,`<div class="t c" style="${st(0,262,'font-size:64px')}" data-in="${T(9.44)}" data-fx="up">นักเทนนิสตัวแทน</div>
+<div class="en c" style="${st(0,345,'font-size:196px')}" data-in="${T(10.6)}" data-fx="stamp">KAZAKHSTAN</div>`+
+card('07',1280,960,60,700,640,760,1.12,-275,-342,-2,T(9.5),1,'ภาพ: ซ้อมที่ US Open 2024')+
+`<svg viewBox="0 0 120 800" style="left:738px;top:640px;width:120px;height:820px" data-ruler="${T(11.5)}"></svg>
+<div class="en" style="${st(812,900,'font-size:150px')}" data-in="${T(11.5)}" data-fx="fade"><span data-count="${T(11.55)},${T(12.75)},150,184">184</span></div><div class="t" style="${st(816,1062,'font-size:58px')}" data-in="${T(12.7)}" data-fx="up">ซม.</div>`);
+add(T(13.41)-.2,'ivory','slant',0,`<div class="t c" style="${st(0,262,'font-size:68px')}" data-in="${T(13.43)}" data-fx="up">เริ่มเล่นเทนนิสตอนอายุ</div>
+<div class="en b" style="${st(395,350,'font-size:380px')}" data-in="${T(14.72)}" data-fx="stamp">5</div><div class="t" style="${st(590,560,'font-size:120px')}" data-in="${T(15.15)}" data-fx="up">ขวบ</div>`+
+card('13',1280,932,115,850,850,600,.68,-10,-8,2,T(13.5),0,'ภาพยุคเยาวชน: ITF Junior Masters 2017 (คนขวา)')+ballS(860,760,170,`data-in="${T(14.3)}" data-fx="ball"`));
+// 4 2019
+add(T(15.58)-.35,'navy','bounce',1,COURT('#67BFD6',T(15.7),.25)+`<div class="en c y" style="${st(0,250,'font-size:300px')}" data-in="${T(15.66)}" data-fx="up"><span data-count="${T(15.7)},${T(16.5)},2010,2019">2019</span></div>
+<div class="t c" style="${st(0,575,'font-size:84px')}" data-in="${T(17.45)}" data-fx="up">แชมป์ WTA ครั้งแรก</div>`+
+card('11',960,1440,70,790,450,620,.56,-40,-6,-4,T(16.0),0,'Wimbledon รอบคัดเลือก 2019','t')+
+card('12',960,1438,490,770,520,690,.66,-58,12,3,T(16.85),1,'Roland Garros 2019','r')+
+`<div class="tag ty en" style="${st(90,1280,'rotate:-3deg;font-size:76px;font-family:Anton;font-weight:400')}" data-in="${T(18.95)}" data-fx="pop">BUCHAREST</div>`+CUP(885,675,150,`data-in="${T(18.4)}" data-fx="pop"`));
+// 5 2022
+add(T(19.77)-.35,'yel','slant',2,`<div data-out="${T(22.6)}"><div class="t" style="${st(0,262,'font-size:70px;width:1080px;text-align:center')}" data-in="${T(20.0)}" data-fx="up">ในวัย</div>
+<div class="en b" style="${st(0,345,'font-size:300px;width:1080px;text-align:center')}" data-in="${T(20.5)}" data-fx="stamp">23</div><div class="t" style="${st(720,520,'font-size:100px')}" data-in="${T(20.9)}" data-fx="up">ปี</div>`+
+card('03',1024,819,110,730,860,700,.95,-60,-15,-2,T(19.95),0,'ภาพ: Wimbledon 2022')+`</div>
+<div class="t c" style="${st(0,250,'font-size:64px')}" data-in="${T(22.68)}" data-fx="up">แกรนด์สแลมแรก</div>
+<div class="en c b" style="${st(0,330,'font-size:220px')}" data-in="${T(22.8)}" data-fx="stamp">WIMBLEDON</div>`+
+card('02',482,697,240,760,600,690,1.5,-72,-152,2,T(22.68),1,'ภาพ: แชมป์ Wimbledon 2022')+
+`<div class="badge" style="${st(60,1200,'rotate:-10deg;background:#2459C9;color:#fff')}" data-in="${T(23.5)}" data-fx="pop"><span style="font-size:31px">GRAND SLAM</span><span style="font-size:96px">1</span></div>`);
+// 6 2023
+add(T(24.89)-.35,'blue','bounce',3,COURT('#fff',T(25),.25)+`<div class="en c" style="${st(0,250,'font-size:300px')}" data-in="${T(24.96)}" data-fx="up"><span data-count="${T(25)},${T(25.5)},2019,2023">2023</span></div>`+
+card('06',960,1440,70,640,560,760,.6,0,-24,-3,T(25.1),0,'ภาพ: US Open 2023')+
+`<div class="tag tw" style="${st(520,690,'rotate:2deg;font-size:46px')}" data-in="${T(26.3)}" data-fx="pop"><span class="en" style="font-size:58px">AUSTRALIAN OPEN</span><br>เข้าชิงชนะเลิศ</div>
+<div class="tag ty" style="${st(560,900,'rotate:-2deg;font-size:46px')}" data-in="${T(28.25)}" data-fx="pop"><span class="en" style="font-size:66px">INDIAN WELLS</span><br>แชมป์</div>
+<div class="tag ty" style="${st(620,1115,'rotate:2deg;font-size:46px')}" data-in="${T(29.2)}" data-fx="pop"><span class="en" style="font-size:66px">ROME</span><br>แชมป์</div>
+<div class="badge" style="${st(815,1175,'rotate:8deg')}" data-in="${T(29.5)}" data-fx="pop"><span style="font-size:86px">×2</span><span style="font-size:36px">WTA 1000</span></div>`);
+// 7 2025
+const balls=[...Array(5)].map((_,i)=>ballS(200+i*140,1330,120,`data-in="${T(33.02)+i*.15}" data-fx="pop"`)).join('');
+add(T(29.67)-.35,'ivory','slant',3,`<div class="en c b" style="${st(0,250,'font-size:220px')}" data-in="${T(29.72)}" data-fx="up"><span data-count="${T(29.75)},${T(30.3)},2023,2025">2025</span></div>
+<div class="en c" style="${st(0,500,'font-size:130px')}" data-in="${T(31.8)}" data-fx="stamp">WTA FINALS</div>`+
+card('08',1280,853,140,850,800,440,.86,-140,-205,-1.5,T(29.95),1,'ภาพ: DC Open 2025 (ไม่ใช่ WTA Finals)')+
+[...Array(5)].map((_,i)=>`<svg viewBox="0 0 100 100" style="left:${200+i*140}px;top:1330px;width:120px;height:120px" data-in="${T(32.5)}" data-fx="fade"><circle cx="50" cy="50" r="44" fill="none" stroke="#13284A" stroke-width="5" stroke-dasharray="12 9" opacity=".45"/></svg>`).join('')+balls+
+`<div class="badge" style="${st(815,690,'rotate:8deg;width:230px;height:230px')}" data-in="${T(33.75)}" data-fx="pop"><span style="font-size:112px">5–0</span></div>`);
+// 8 2026
+add(T(34.42)-.35,'navy','bounce',4,COURT('#67BFD6',T(34.6),.22)+`<div class="en c y" style="${st(0,250,'font-size:300px')}" data-in="${T(34.6)}" data-fx="up"><span data-count="${T(34.7)},${T(35.7)},2022,2026">2026</span></div>`+
+card('10',1280,960,60,630,620,440,.52,-20,-30,-3,T(35.2),0,'ภาพ: Wimbledon 2026')+
+card('09',1280,853,400,960,620,470,.95,-310,-215,2.5,T(36.2),0,'ภาพ: Wimbledon 2026','r')+
+`<div class="badge" style="${st(770,640,'rotate:8deg;width:240px;height:240px')}" data-in="${T(36.75)}" data-fx="pop"><span style="font-size:104px">+2</span><span style="font-size:31px">GRAND SLAMS</span></div>
+<div class="tag ty en" style="${st(60,1130,'rotate:-3deg;font-size:78px;font-family:Anton;font-weight:400')}" data-in="${T(37.63)}" data-fx="pop">AUSTRALIAN OPEN</div>
+<div class="tag ty en" style="${st(60,1290,'rotate:2deg;font-size:78px;font-family:Anton;font-weight:400')}" data-in="${T(39.12)}" data-fx="pop">US OPEN</div>`);
+// 8b No.1
+add(T(39.88)-.3,'blue','slant',4,`<div class="en c y" style="${st(-190,470,'font-size:800px;line-height:1.2')}" data-in="${T(39.95)}" data-fx="stamp">1</div>
+<div data-in="${T(39.8)}" data-fx="right" style="inset:0"><img src="c01.png" style="left:250px;top:110px;width:830px;height:1485px"></div>
+<div class="t" style="${st(60,262,'font-size:64px')}" data-in="${T(40.0)}" data-fx="up">ปิดปี 2026 ด้วย</div><div class="t" style="${st(60,350,'font-size:104px')}" data-in="${T(40.9)}" data-fx="up">มือหนึ่งโลก</div>
+<div class="tag tw" style="${st(60,1290,'rotate:-3deg;font-size:60px')}" data-in="${T(40.45)}" data-fx="pop">รวม 3 แกรนด์สแลม</div>
+<div class="lab" style="right:60px;top:1420px" data-in="${T(40.2)}" data-fx="fade">ภาพ: Wimbledon 2026</div>`);
+// 9 three strengths
+const band=(y,bg,at,img,nw,nh,s,ox,oy,txt,col,lab,flip)=>`<div style="left:0;top:${y}px;width:1080px;height:392px;overflow:hidden;background:${bg}" data-in="${at}" data-fx="${flip?'left':'right'}"><div style="${flip?'left:0':'left:500px'};top:0;width:580px;height:392px;overflow:hidden"><img src="${img}" style="left:${ox}px;top:${oy}px;width:${nw*s}px;height:${nh*s}px"></div><div class="t" style="${flip?'left:630px':'left:60px'};top:126px;font-size:92px;color:${col}">${txt}</div><div class="lab" style="${flip?'left:0':'right:0'};bottom:0;font-size:25px">${lab}</div></div>`;
+add(T(41.75)-.35,'ivory','bounce',4,band(262,'#2459C9',T(41.8),'p04.jpg',1280,960,.95,-280,-120,'เสิร์ฟหนัก','#fff','US Open 2022')+
+band(666,'#DDF247',T(42.5),'p05.jpg',960,1440,.72,-50,-205,'เกมบุกคม','#13284A','US Open 2023',1)+
+band(1070,'#13284A',T(43.75),'p08.jpg',1280,853,.72,-165,-10,'ความนิ่ง','#fff','DC Open 2025'));
+// 10 question
+add(T(47.56)-.35,'sky','slant',4,`<div class="t c" style="${st(0,262,'font-size:78px')}" data-in="${T(47.7)}" data-fx="up">คุณชอบอะไรในเกมของ</div>
+<div class="en c" style="${st(0,375,'font-size:220px')}" data-in="${T(48.3)}" data-fx="stamp">RYBAKINA?</div>`+
+card('12',960,1438,60,690,330,430,.42,-40,0,-5,T(47.75),0)+card('05',960,1440,375,670,330,430,.42,-40,-10,2,T(47.95),0)+card('08',1280,853,690,700,330,430,.56,-190,0,5,T(48.15),0)+
+`<div class="tag tb" style="${st(90,1190,'rotate:-3deg;font-size:58px')}" data-in="${T(48.7)}" data-fx="pop">เสิร์ฟ</div><div class="tag ty" style="${st(400,1210,'rotate:2deg;font-size:58px')}" data-in="${T(48.95)}" data-fx="pop">เกมบุก</div><div class="tag tw" style="${st(720,1190,'rotate:-2deg;font-size:58px')}" data-in="${T(49.2)}" data-fx="pop">ความนิ่ง</div>`);
+// 11 next
+const E=TL.E0,Z=TL.z;
+add(E-.32,'blue','bounce',4,COURT('#fff',E,.25)+`<div class="t c" style="${st(0,262,'font-size:104px')}" data-in="${E+.75}" data-fx="up">อยากรู้ประวัติ</div><div class="t c y" style="${st(0,392,'font-size:150px')}" data-in="${E+1.75}" data-fx="stamp">ใครต่อ?</div>
+<div class="card" style="${st(290,680,'width:500px;height:610px;rotate:-3deg')}" data-in="${E+.05}" data-fx="card"><div class="win" style="inset:0;background:#13284A"><div class="en c y" style="width:476px;top:-10px;font-size:470px">?</div></div></div>`+ballS(700,1130,190,`data-in="${E+.35}" data-fx="ball"`)+
+`<div class="tag tw en" style="${st(170,660,'rotate:-8deg;font-size:70px;font-family:Anton;font-weight:400')}" data-in="${E+.5}" data-fx="pop">EP.02</div>
+<div class="tag ty c" style="${st(215,1335,'width:650px;font-size:46px')}" data-in="${E+1.2}" data-fx="pop">พิมพ์ชื่อไว้ในคอมเมนต์เลยค่ะ</div>`);
+// 12 end
+add(Z[0]-.3,'navy','slant',4,COURT('#67BFD6',Z[0],.22)+`<div class="c" style="${st(0,270,"font-family:Kn;font-weight:900;font-size:112px;line-height:1.15")}" data-in="${Z[0]}" data-fx="up">LIFE AT<br><span class="y">15 LOVE</span></div>
+<div class="en" style="${st(96,620,'font-size:110px')}" data-in="${Z[1]}" data-fx="stamp">LIKE</div><div class="en" style="${st(366,620,'font-size:110px')}" data-in="${Z[2]}" data-fx="stamp">SHARE</div><div class="en y" style="${st(690,620,'font-size:110px')}" data-in="${Z[3]}" data-fx="stamp">FOLLOW</div>
+<div class="tag ty c" style="${st(190,800,'width:700px;font-size:56px')}" data-in="${Z[0]+.25}" data-fx="pop">TikTok @lifeat15_love</div>
+<div class="tag tw c" style="${st(190,925,'width:700px;font-size:56px')}" data-in="${Z[0]+.45}" data-fx="pop">FB · IG @lifeat15love</div>
+<div class="c" style="${st(90,1100,'width:900px;font-size:29px;line-height:1.55;font-weight:500')}" data-in="${Z[0]+.5}" data-fx="fade"><b>เครดิตภาพ · Wikimedia Commons</b> (ครอปและตัดพื้นหลังบางภาพ)<br>danielcooper850, Daniel Cooper, Hameltion — CC BY-SA 4.0<br>Peter Menzel, si.robi — CC BY-SA 2.0<br>ZooTennis.com — CC BY 3.0 · Ocoudis — CC0<br>ข้อมูล: WTA (ณ 22 ธ.ค. 2026) · รายละเอียดเต็มในแคปชัน</div>`);
+
+const stage=document.getElementById('stage');
+S.forEach((s,i)=>{const d=document.createElement('div');d.className='sc '+s.cls;d.innerHTML=s.html;stage.append(d);s.el=d;s.an=[...d.querySelectorAll('[data-in]')].map(e=>({e,at:+e.dataset.in,fx:e.dataset.fx||''}));
+ s.zo=[...d.querySelectorAll('[data-zoom]')].map(e=>({e,z:e.dataset.zoom.split(',').map(Number)}));s.ct=[...d.querySelectorAll('[data-count]')].map(e=>({e,z:e.dataset.count.split(',').map(Number)}));
+ s.dr=[...d.querySelectorAll('[data-draw]')].map(e=>({at:+e.dataset.draw,p:[...e.querySelectorAll('path')].map(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L+1;return{p,L}})}));
+ s.ou=[...d.querySelectorAll('[data-out]')].map(e=>({e,at:+e.dataset.out}));s.ru=[...d.querySelectorAll('[data-ruler]')].map(e=>({e,at:+e.dataset.ruler}))});
+document.getElementById('ball').innerHTML=BALL;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),out=x=>1-Math.pow(1-cl(x),4),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},back=x=>{x=cl(x);const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function seek(t){let cur=0;const ball=document.getElementById('ball');let bs='scale(0)';
+ S.forEach((s,i)=>{const w=t-s.t,next=S[i+1];const gone=next&&t>next.t+.56;s.el.style.display=(w<0||gone)?'none':'';
+  if(s.wipe=='slant'&&w>=-.05&&w<.6){const p=io((w)/.55),x=-420+p*1920;s.el.style.clipPath=p>=1?'none':`polygon(0 0,${x+220}px 0,${x-220}px 1920px,0 1920px)`;
+   const by=1250-Math.sin(p*Math.PI)*700;const bx=x+220-440*by/1920;bs=`translate(${bx-95}px,${by-95}px) rotate(${p*540}deg)`}
+  if(s.wipe=='bounce'){if(w>=-.3&&w<0){const q=(w+.3)/.3;bs=`translate(${445-(1-q)*260}px,${-200+q*q*1100}px) rotate(${q*200}deg)`}
+   if(w>=0&&w<.6){const p=out(w/.55);s.el.style.clipPath=p>=.995?'none':`circle(${p*1180}px at 540px 995px)`;const q=w/.55;bs=`translate(${445+q*420}px,${900-Math.sin(q*1.9)*1250}px) rotate(${200+q*400}deg)`+(q<.12?` scale(1.15,${.7+q*2.5})`:'')}}
+  if(w<0||gone)return;if(w>.25)cur=i;if(w>=.6)s.el.style.clipPath='none';
+  for(const{e,at,fx}of s.an){const d=t-at;if(!fx){continue}let o=cl(d/.12),tr='';
+   if(fx=='up')tr=`translateY(${(1-out(d/.45))*70}px)`;
+   if(fx=='stamp'){tr=`scale(${1+.55*(1-out(d/.26))})`;o=cl(d/.08)}
+   if(fx=='pop'){tr=`scale(${d<0?0:back(d/.32)})`}
+   if(fx=='card')tr=`translateY(${(1-out(d/.6))*420}px) rotate(${(1-out(d/.6))*7}deg) scale(${1+.03*cl(d/4)})`;
+   if(fx=='right')tr=`translateX(${(1-out(d/.55))*700}px)`;if(fx=='left')tr=`translateX(${-(1-out(d/.55))*700}px)`;
+   if(fx=='ball'){const q=cl(d/.9);tr=`translateY(${-Math.abs(Math.cos(q*Math.PI*2.5))*(1-q)*560}px) rotate(${q*300-300}deg)`}
+   e.style.opacity=d<0?0:o;e.style.transform=tr}
+  for(const{e,at}of s.ou){e.style.inset='0';e.style.opacity=1-cl((t-at)/.12);e.style.transform=`translateX(${-io((t-at)/.3)*400}px)`}
+  for(const{e,z}of s.zo)e.style.transform=`scale(${z[2]+(z[3]-z[2])*cl((t-z[0])/(z[1]-z[0]))})`;
+  for(const{e,z}of s.ct)e.textContent=Math.round(z[2]+(z[3]-z[2])*out((t-z[0])/(z[1]-z[0])));
+  for(const{at,p}of s.dr)for(const{p:q,L}of p)q.style.strokeDashoffset=(L+1)*(1-io((t-at)/.9));
+  for(const{e,at}of s.ru){const p=out((t-at)/1.2);let h=`<path d="M8 800V${800-800*p}" stroke="#13284A" stroke-width="8"/>`;for(let k=0;k<=18;k++){const y=800-k*43.5;if(800*p>=k*43.5)h+=`<path d="M8 ${y}H${k%5==0?58:34}" stroke="#13284A" stroke-width="6"/>`}h+=`<path d="M-60 ${800-800*p}H70" stroke="#DDF247" stroke-width="12"/>`;e.innerHTML=t<at?'':h}
+ });
+ ball.style.transform=bs;
+ const light=/ivory|sky|yel/.test(S[cur].cls);document.getElementById('top').className=/yel/.test(S[cur].cls)?'dk':'';document.getElementById('top').style.color=light?'#13284A':'#fff';
+ [...document.querySelectorAll('#score i')].forEach((e,i)=>e.className=i==S[cur].score?'on':'');
+ document.getElementById('top').style.opacity=cur==S.length-1?0:1;
+ const c=TL.caps.find(c=>t>=c[0]-.03&&t<c[1]+.08),k=document.querySelector('#cap div');k.style.display=c?'':'none';if(c)k.textContent=c[2].replace('|','\n');
+}
+window.seek=seek;window.CUES=S.map(s=>({t:s.t,w:s.wipe,an:s.an.map(a=>[a.at,a.fx])}));
+document.fonts.load('700 50px An','ก');document.fonts.load('50px Anton');document.fonts.load('900 50px Kn');seek(0);
+</script></body></html>
