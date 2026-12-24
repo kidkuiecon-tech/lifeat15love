@@ -1,91 +1,91 @@
-# Real product photo references
+# Real tennis string packshots — P01–P11
 
-ภาพจริงจากผู้ผลิต/ร้านค้า ใช้ตรวจชื่อรุ่นและวางแผนช็อตเท่านั้น ลิงก์เป็นภาพอ้างอิงภายนอก ไม่ใช่ไฟล์รูปที่ได้รับสิทธิ์ให้เผยแพร่ อาจเปลี่ยน URL/หมดอายุ ก่อนตัดต่อให้ใช้ภาพที่ถ่ายเองหรือขออนุญาต ใช้รุ่นตรง ไม่วาดซองเลียนแบบ ไม่อ้าง gauge จากรูปคนละรุ่น
+ไฟล์ภาพซองจริง 11 รุ่นอยู่ใน `assets/packs/` เป็นไฟล์ JPG/PNG ขนาด 512×512 px ทุกไฟล์ จากภาพจริงของผู้ผลิตหรือร้านค้า ไม่ใช่ซองที่สร้างด้วย AI และไม่ใช่เพียงลิงก์ภายนอก ใช้เรียงช็อตและ preview ได้จากไฟล์โดยตรง ตรวจสอบสิทธิ์ก่อนเผยแพร่คลิป (ไม่ได้ยืนยันสิทธิ์ใช้ภาพต้นทาง) หากต้องการ full-screen macro ให้อ้างอิง URL ต้นทางหรือถ่ายซองจริงความละเอียดสูง ห้ามระบุขนาดเอ็นที่ต่างจากคำพากย์โดยไม่แก้ป้ายกำกับ P05 และ P06 เป็นซองรุ่นและขนาดเดียวกับตัวอย่างม้วนเอ็น ไม่ใช่รูปม้วนต้นฉบับ
 
-## P01 · Luxilon 4G Soft 1.25
+## P01 · Luxilon 4G Soft 1.25 — 1.25 mm
 
-[ดูภาพจริง](https://luxilon.be/_next/image?q=75&url=https%3A%2F%2Fdonkeycomm-1.ams3.digitaloceanspaces.com%2Fluxilon-strapi%2Fluxilon_4_G_soft_125_92f5a9399e.png&w=1080) · [หน้าที่มาของภาพ](https://luxilon.be/sport/4g)
+![Luxilon 4G Soft 1.25 front packshot](packs/P01_luxilon_4g_soft_125.jpg)
 
-Co-polyester (Soft) · 00:02:29, 00:04:58
+- [เปิดไฟล์จริง](packs/P01_luxilon_4g_soft_125.jpg)
+- [หน้าที่มาของภาพ](https://luxilon.be/sport/4g) · [URL ภาพต้นทาง](https://luxilon.be/_next/image?q=75&url=https%3A%2F%2Fdonkeycomm-1.ams3.digitaloceanspaces.com%2Fluxilon-strapi%2Fluxilon_4_G_soft_125_92f5a9399e.png&w=1080)
+- Visual reference from clip: 00:02:29, 00:04:58
 
-Official brand pack; gold; 1.25
+## P02 · Solinco Hyper-G Soft — 1.20 mm
 
-## P02 · Solinco Hyper-G Soft
+![Solinco Hyper-G Soft front packshot](packs/P02_solinco_hyper_g_soft_120.png)
 
-[ดูภาพจริง](https://solincoph.com/cdn/shop/files/E8F26D39-9160-47CC-8E90-80C5EE5970FD.jpg?v=1722800626&width=1445) · [หน้าที่มาของภาพ](https://solincoph.com/products/solinco-hyper-g-soft-set)
+- [เปิดไฟล์จริง](packs/P02_solinco_hyper_g_soft_120.png)
+- [หน้าที่มาของภาพ](https://tennisexpress.com/products/solinco-hyper-g-soft-tennis-string-86630) · [URL ภาพต้นทาง](https://tennisexpress.com/cdn/shop/files/94164-DEFAULT-L.webp?v=1769461182)
+- Visual reference from clip: 00:07:28, 00:09:57
 
-Co-polyester (Soft) · 00:07:28, 00:09:57
+## P03 · Solinco Tour Bite Soft — 1.20 mm
 
-Green pack; reference 1.20 mm; confirm user's actual gauge
+![Solinco Tour Bite Soft front packshot](packs/P03_solinco_tour_bite_soft_120.jpg)
 
-## P03 · Solinco Tour Bite Soft
+- [เปิดไฟล์จริง](packs/P03_solinco_tour_bite_soft_120.jpg)
+- [หน้าที่มาของภาพ](https://www.templeducordage.com/products/cordage-solinco-tour-bite-soft) · [URL ภาพต้นทาง](https://www.templeducordage.com/cdn/shop/files/cordage-solinco-tour-bite-soft-1-20mm_1bc60990-cf18-430a-ad1b-a9f6ae943643.jpg?v=1753197429)
+- Visual reference from clip: Possible at 00:09:57; confirm label before claiming it is in source
 
-[ดูภาพจริง](https://www.extreme-tennis.eu/9637-zoom_default/solinco-tour-bite-soft.jpg) · [หน้าที่มาของภาพ](https://www.extreme-tennis.eu/solinco-tennis-strings/1051-solinco-tour-bite-soft.html)
+## P04 · Solinco Revolution — 1.25 mm
 
-Co-polyester (Soft) · Possible at 00:09:57; confirm label before claiming it is in source
+![Solinco Revolution front packshot](packs/P04_solinco_revolution_125.png)
 
-Supplementary reference; black/green pack; 1.20 mm
+- [เปิดไฟล์จริง](packs/P04_solinco_revolution_125.png)
+- [หน้าที่มาของภาพ](https://www.racquets4u.com/solinco-revolution-tennis-string-set-16l-1-25mm.html?srsltid=AfmBOoqdeJQS0BrlP6Q2N_rthIGld9b3G1zk5-O8oFtSlPwYApL-xOLt) · [URL ภาพต้นทาง](https://cdnmedia.racquets4u.com/media/iopt/catalog/product/cache/8f24f3f124e67ea1e49f457c6f2f1da7/s/o/solinco-revolution-tennis-string-set-16l-1-25mm.webp)
+- Visual reference from clip: 00:02:29
 
-## P04 · Solinco Revolution
+## P05 · Luxilon ALU Power 120 — 1.20 mm (set, not reel)
 
-[ดูภาพจริง](https://static.prospin.com.br/media/catalog/product/1/9/1920007-87-set-corda-solinco-revolution-16l-1-30mm-set-individual-azul.jpg) · [หน้าที่มาของภาพ](https://www.prospin.com.br/corda-solinco-revolution-16l-1-30mm-azul-set-individual)
+![Luxilon ALU Power 120 front packshot](packs/P05_luxilon_alu_power_120.png)
 
-Co-polyester · 00:02:29
+- [เปิดไฟล์จริง](packs/P05_luxilon_alu_power_120.png)
+- [หน้าที่มาของภาพ](https://www.merchantoftennis.com/products/luxilon-alu-power-120-string-set?srsltid=AfmBOoovTHvviYbY8M3DWZQUISZzsyJ94KsGpC_r7Wa9QZUIZVzmEUQJ) · [URL ภาพต้นทาง](https://www.merchantoftennis.com/cdn/shop/files/s95191_1024x.jpg?v=1719558245)
+- Visual reference from clip: 00:12:26
 
-Blue pack; verify gauge from physical product not listing title
+## P06 · Tecnifibre X-One Biphase 1.24 — 1.24 mm (set, not reel)
 
-## P05 · Luxilon ALU Power 120
+![Tecnifibre X-One Biphase 1.24 front packshot](packs/P06_tecnifibre_x_one_biphase_124.png)
 
-[ดูภาพจริง](https://www.doittennis.com/media/images/WRZ990160_Luxilon_ALU_Power_120_Silver_Tennis_String_%28Reel%29_a.jpg) · [หน้าที่มาของภาพ](https://www.doittennis.com/luxilon/alu/power-feel-120-220m-reel)
+- [เปิดไฟล์จริง](packs/P06_tecnifibre_x_one_biphase_124.png)
+- [หน้าที่มาของภาพ](https://www.holabirdsports.com/products/tecnifibre-x-one-biphase-17) · [URL ภาพต้นทาง](https://www.holabirdsports.com/cdn/shop/products/010939_nat_1.jpg?v=1756393528)
+- Visual reference from clip: 00:14:55
 
-Polyester-family monofilament · 00:12:26
+## P07 · Tecnifibre Razor Soft — 1.20 mm
 
-Reel reference; confirm ALU Power 120 label; not ALU Power 125 or ALU Power Soft
+![Tecnifibre Razor Soft front packshot](packs/P07_tecnifibre_razor_soft_carbon_120.png)
 
-## P06 · Tecnifibre X-One Biphase 1.24
+- [เปิดไฟล์จริง](packs/P07_tecnifibre_razor_soft_carbon_120.png)
+- [หน้าที่มาของภาพ](https://www.tecnifibre.com/en/products/garniture-razor-soft-carbon) · [URL ภาพต้นทาง](https://www.tecnifibre.com/cdn/shop/files/04GRAS120N_01.jpg?v=1772544215&width=1024)
+- Visual reference from clip: 00:09:57
 
-[ดูภาพจริง](https://cdn11.bigcommerce.com/s-iiwjfnucrp/images/stencil/1280x1280/products/5803/9186/tecnifibre-x-one-biphase-17-1-24mm-200m-reel__15608__84611.1698771418.jpg?c=1) · [หน้าที่มาของภาพ](https://www.wdstrings.com/tecnifibre-x-one-biphase-17-1-24mm-200m-reel/)
+## P08 · reString Zero — 12.2 m; gauge not visible
 
-Multifilament · 00:14:55
+![reString Zero front packshot](packs/P08_restring_zero.png)
 
-Reel; 1.24 mm
+- [เปิดไฟล์จริง](packs/P08_restring_zero.png)
+- [หน้าที่มาของภาพ](https://baselinetennis.ph/) · [URL ภาพต้นทาง](https://baselinetennis.ph/cdn/shop/files/1_1c204479-5503-4a7c-abd9-4c677a0f2388.png?v=1722833375)
+- Visual reference from clip: 00:07:28
 
-## P07 · Tecnifibre Razor Soft
+## P09 · Babolat Touch VS — 1.30 mm, black
 
-[ดูภาพจริง](https://cdn.blazimg.com/1800/product/0/4/04GRAS1.webp) · [หน้าที่มาของภาพ](https://smash-expert.co.uk/04gras120n-tennis-strings-tecnifibre-razor-soft-carbon)
+![Babolat Touch VS front packshot](packs/P09_babolat_touch_vs_130.png)
 
-Co-polyester monofilament · 00:09:57
+- [เปิดไฟล์จริง](packs/P09_babolat_touch_vs_130.png)
+- [หน้าที่มาของภาพ](https://www.tennisnuts.com/babolat-touch-vs-natural-gut-tennis-string-set-black-1478419.html) · [URL ภาพต้นทาง](https://www.tennisnuts.com/images/product/full/201031-105-130_touch-vs-16-natural-gut-black_A.jpg)
+- Visual reference from clip: Supplemental, not asserted visible in source
 
-Carbon pack model; verify gauge from label not URL
+## P10 · Prince Synthetic Gut Duraflex — 1.30 mm
 
-## P08 · reString Zero
+![Prince Synthetic Gut Duraflex front packshot](packs/P10_prince_synthetic_gut_duraflex_130.png)
 
-[ดูภาพจริง](https://baselinetennis.ph/cdn/shop/files/Screenshot2025-07-22at4.12.17PM.png?v=1753265055) · [หน้าที่มาของภาพ](https://baselinetennis.ph/products/restring-zero-1)
+- [เปิดไฟล์จริง](packs/P10_prince_synthetic_gut_duraflex_130.png)
+- [หน้าที่มาของภาพ](https://www.tennispro.eu/prince-super-synthetic-gut-duraflex-16-rope-12-metres-380486.html) · [URL ภาพต้นทาง](https://www.tennispro.eu/media/catalog/product/cache/5/thumbnail/1200x/9df78eab33525d08d6e5fb8d27136e95/7/j/7j329010_or_1.jpg)
+- Visual reference from clip: Supplemental, not asserted visible in source
 
-Co-polyester · 00:07:28
+## P11 · Solinco Vanquish — 1.30 mm
 
-Blue set shown as same model reference; original clip reel
+![Solinco Vanquish front packshot](packs/P11_solinco_vanquish_130.jpg)
 
-## P09 · Babolat Touch VS
-
-[ดูภาพจริง](https://strungout.com.au/cdn/shop/files/6755_179540_BABOLAT_touchvs1301612msetnatural_0.jpg?v=1759152048) · [หน้าที่มาของภาพ](https://strungout.com.au/products/babolat-vs-touch-130-16-string-12m-set-natural)
-
-Natural gut · Supplemental, not asserted visible in source
-
-Real 1.30 natural gut pack; sidebar only
-
-## P10 · Prince Synthetic Gut Duraflex
-
-[ดูภาพจริง](https://www.tennispro.eu/media/catalog/product/cache/5/thumbnail/1200x/9df78eab33525d08d6e5fb8d27136e95/7/j/7j329010_or_1.jpg) · [หน้าที่มาของภาพ](https://www.tennispro.eu/prince-super-synthetic-gut-duraflex-16-rope-12-metres-380486.html)
-
-Synthetic gut (nylon) · Supplemental, not asserted visible in source
-
-Real synthetic gut pack; sidebar only
-
-## P11 · Solinco Vanquish
-
-[ดูภาพจริง](https://allthingstennis.co.uk/cdn/shop/files/Solincovanquish12mnew.png?v=1704454165) · [หน้าที่มาของภาพ](https://allthingstennis.co.uk/products/solinco-vanquish-16g-12m-set)
-
-Multifilament · 00:07:28
-
-Real retail pack; verify gauge
+- [เปิดไฟล์จริง](packs/P11_solinco_vanquish_130.jpg)
+- [หน้าที่มาของภาพ](https://allthingstennis.co.uk/products/solinco-vanquish-16g-12m-set) · [URL ภาพต้นทาง](https://allthingstennis.co.uk/cdn/shop/files/Solincovanquish12mnew.png?v=1704454165)
+- Visual reference from clip: 00:07:28

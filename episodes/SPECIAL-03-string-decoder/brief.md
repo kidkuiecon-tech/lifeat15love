@@ -15,6 +15,8 @@
 | 113–132 | 3 questions & change one variable | G04; record owner speaking near court | วงสวิง · เป้าหมาย · ฟีล |
 | 132–150 | CTA | owner hold racket; clean final title card | ขึ้นเอ็นตัวไหนอยู่? |
 
+**Packshot asset mapping:** P01–P11 correspond to actual JPG/PNG files under `assets/packs/`. Resolve filenames from `assets_manifest.csv` and `assets/photo_references.md`. Use in preview; permission clearance required for final public release. P05 and P06 depict set packs, not reels. All packshots are 512×512; place as product cards and avoid extreme enlargement.
+
 Timing is scaffold, conform all captions to final recorded VO. If user supplies transcript, update VO and scene mapping before final.
 ### B-roll own footage shot list
 1. ถ่ายซองจริงด้านหน้าเรียง 3–5 ซอง, จากนั้น macro ให้เห็นรุ่น Soft และขนาด (ถ่ายเฉพาะซองที่มี)

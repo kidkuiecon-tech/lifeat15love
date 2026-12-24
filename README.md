@@ -47,4 +47,4 @@ Source footage อยู่ใน OneDrive ของเจ้าของงา�
 
 ## Tennis Strings 101 · SPECIAL 03 — อ่านเอ็นจากซองจริง
 
-[The String Decoder · production pack](episodes/SPECIAL-03-string-decoder/README.md) · [บทพากย์](episodes/SPECIAL-03-string-decoder/narration_th.txt) · [11 real-product photo references](episodes/SPECIAL-03-string-decoder/assets/photo_references.md) · [Claude handoff](episodes/SPECIAL-03-string-decoder/prompt_claude.md). Source visual sampling only; audio not transcribed; external photo links require reuse clearance. Do not publish automatically.
+[The String Decoder · production pack](episodes/SPECIAL-03-string-decoder/README.md) · [บทพากย์](episodes/SPECIAL-03-string-decoder/narration_th.txt) · [11 genuine JPG/PNG packshot assets](episodes/SPECIAL-03-string-decoder/assets/photo_references.md) · [Claude handoff](episodes/SPECIAL-03-string-decoder/prompt_claude.md). Source visual sampling only; audio not transcribed; saved packshots require reuse clearance for public videos. Do not publish automatically.
