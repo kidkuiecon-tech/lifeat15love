@@ -44,3 +44,7 @@ Source footage อยู่ใน OneDrive ของเจ้าของงา�
 ## Beyond the Baseline · EP.02 — Aryna Sabalenka
 
 [UNLEASH THE TIGRESS · production pack and 17 real photo assets](episodes/ATHLETE-02-sabalenka/README.md) · [Thai VO](episodes/ATHLETE-02-sabalenka/narration_th.txt) · [Verified interview quotes and clip references](episodes/ATHLETE-02-sabalenka/quotes_and_clips.md) · [Claude handoff](episodes/ATHLETE-02-sabalenka/prompt_claude.md). Draft for review; external footage requires clearance. Do not publish automatically.
+
+## Tennis Strings 101 · SPECIAL 03 — อ่านเอ็นจากซองจริง
+
+[The String Decoder · production pack](episodes/SPECIAL-03-string-decoder/README.md) · [บทพากย์](episodes/SPECIAL-03-string-decoder/narration_th.txt) · [11 real-product photo references](episodes/SPECIAL-03-string-decoder/assets/photo_references.md) · [Claude handoff](episodes/SPECIAL-03-string-decoder/prompt_claude.md). Source visual sampling only; audio not transcribed; external photo links require reuse clearance. Do not publish automatically.
