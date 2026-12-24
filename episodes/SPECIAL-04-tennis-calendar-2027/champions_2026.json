@@ -1,0 +1,215 @@
+[
+  {
+    "order": "01",
+    "calendar_month_as_supplied": "Jan",
+    "tournament": "ASB Classic",
+    "mens_singles_champion_2026": "Jakub Menšík",
+    "womens_singles_champion_2026": "Elina Svitolina",
+    "assets": [
+      "assets/01_Jan/01_ASB_Classic/logo_ASB_Classic.png",
+      "assets/01_Jan/01_ASB_Classic/men_Jakub_Mensik.jpg",
+      "assets/01_Jan/01_ASB_Classic/women_Elina_Svitolina.png"
+    ]
+  },
+  {
+    "order": "02",
+    "calendar_month_as_supplied": "Jan",
+    "tournament": "Australian Open",
+    "mens_singles_champion_2026": "Carlos Alcaraz",
+    "womens_singles_champion_2026": "Elena Rybakina",
+    "assets": [
+      "assets/01_Jan/02_Australian_Open/logo_Australian_Open.jpg",
+      "assets/01_Jan/02_Australian_Open/men_Carlos_Alcaraz.jpg",
+      "assets/01_Jan/02_Australian_Open/women_Elena_Rybakina.jpg"
+    ]
+  },
+  {
+    "order": "03",
+    "calendar_month_as_supplied": "Feb",
+    "tournament": "Qatar Open",
+    "mens_singles_champion_2026": "Carlos Alcaraz",
+    "womens_singles_champion_2026": "Karolína Muchová",
+    "assets": [
+      "assets/02_Feb/03_Qatar_Open/logo_atp_Qatar_Open.jpg",
+      "assets/02_Feb/03_Qatar_Open/logo_wta_Qatar_Open.jpg",
+      "assets/02_Feb/03_Qatar_Open/men_Carlos_Alcaraz.jpg",
+      "assets/02_Feb/03_Qatar_Open/women_Karolina_Muchova.jpg"
+    ]
+  },
+  {
+    "order": "04",
+    "calendar_month_as_supplied": "Feb",
+    "tournament": "Dubai Duty Free Tennis Championships",
+    "mens_singles_champion_2026": "Daniil Medvedev",
+    "womens_singles_champion_2026": "Jessica Pegula",
+    "assets": [
+      "assets/02_Feb/04_Dubai/logo_Dubai.jpg",
+      "assets/02_Feb/04_Dubai/men_Daniil_Medvedev.jpg",
+      "assets/02_Feb/04_Dubai/women_Jessica_Pegula.jpg"
+    ]
+  },
+  {
+    "order": "05",
+    "calendar_month_as_supplied": "Mar",
+    "tournament": "BNP Paribas Open",
+    "mens_singles_champion_2026": "Jannik Sinner",
+    "womens_singles_champion_2026": "Aryna Sabalenka",
+    "assets": [
+      "assets/03_Mar/05_Indian_Wells/logo_Indian_Wells.png",
+      "assets/03_Mar/05_Indian_Wells/men_Jannik_Sinner.jpg",
+      "assets/03_Mar/05_Indian_Wells/women_Aryna_Sabalenka.jpg"
+    ]
+  },
+  {
+    "order": "06",
+    "calendar_month_as_supplied": "Mar",
+    "tournament": "Miami Open",
+    "mens_singles_champion_2026": "Jannik Sinner",
+    "womens_singles_champion_2026": "Aryna Sabalenka",
+    "assets": [
+      "assets/03_Mar/06_Miami_Open/logo_Miami_Open.png",
+      "assets/03_Mar/06_Miami_Open/men_Jannik_Sinner.jpg",
+      "assets/03_Mar/06_Miami_Open/women_Aryna_Sabalenka.jpg"
+    ]
+  },
+  {
+    "order": "07",
+    "calendar_month_as_supplied": "Apr",
+    "tournament": "Rolex Monte-Carlo Masters",
+    "mens_singles_champion_2026": "Jannik Sinner",
+    "womens_singles_champion_2026": null,
+    "assets": [
+      "assets/04_Apr/07_Monte_Carlo/logo_Monte_Carlo.png",
+      "assets/04_Apr/07_Monte_Carlo/men_Jannik_Sinner.jpg"
+    ]
+  },
+  {
+    "order": "08",
+    "calendar_month_as_supplied": "Apr-May",
+    "tournament": "Mutua Madrid Open",
+    "mens_singles_champion_2026": "Jannik Sinner",
+    "womens_singles_champion_2026": "Marta Kostyuk",
+    "assets": [
+      "assets/04_Apr-May/08_Madrid_Open/logo_Madrid_Open.png",
+      "assets/04_Apr-May/08_Madrid_Open/men_Jannik_Sinner.jpg",
+      "assets/04_Apr-May/08_Madrid_Open/women_Marta_Kostyuk.jpg"
+    ]
+  },
+  {
+    "order": "09",
+    "calendar_month_as_supplied": "May",
+    "tournament": "Internazionali BNL d’Italia",
+    "mens_singles_champion_2026": "Jannik Sinner",
+    "womens_singles_champion_2026": "Elina Svitolina",
+    "assets": [
+      "assets/05_May/09_Italian_Open/logo_Italian_Open.png",
+      "assets/05_May/09_Italian_Open/men_Jannik_Sinner.jpg",
+      "assets/05_May/09_Italian_Open/women_Elina_Svitolina.jpg"
+    ]
+  },
+  {
+    "order": "10",
+    "calendar_month_as_supplied": "May-Jun",
+    "tournament": "Roland-Garros",
+    "mens_singles_champion_2026": "Alexander Zverev",
+    "womens_singles_champion_2026": "Mirra Andreeva",
+    "assets": [
+      "assets/05_May-Jun/10_Roland_Garros/logo_Roland_Garros.png",
+      "assets/05_May-Jun/10_Roland_Garros/men_Alexander_Zverev.jpg",
+      "assets/05_May-Jun/10_Roland_Garros/women_Mirra_Andreeva.jpg"
+    ]
+  },
+  {
+    "order": "11",
+    "calendar_month_as_supplied": "Jun-Jul",
+    "tournament": "Wimbledon",
+    "mens_singles_champion_2026": "Jannik Sinner",
+    "womens_singles_champion_2026": "Linda Nosková",
+    "assets": [
+      "assets/06_Jun-Jul/11_Wimbledon/logo_Wimbledon.png",
+      "assets/06_Jun-Jul/11_Wimbledon/men_Jannik_Sinner.jpg",
+      "assets/06_Jun-Jul/11_Wimbledon/women_Linda_Noskova.jpg"
+    ]
+  },
+  {
+    "order": "12",
+    "calendar_month_as_supplied": "Aug",
+    "tournament": "National Bank Open",
+    "mens_singles_champion_2026": "Ben Shelton",
+    "womens_singles_champion_2026": "Iga Świątek",
+    "assets": [
+      "assets/08_Aug/12_Canadian_Open/logo_Canadian_Open.png",
+      "assets/08_Aug/12_Canadian_Open/men_Ben_Shelton.jpg",
+      "assets/08_Aug/12_Canadian_Open/women_Iga_Swiatek.jpg"
+    ]
+  },
+  {
+    "order": "13",
+    "calendar_month_as_supplied": "Aug",
+    "tournament": "Cincinnati Open",
+    "mens_singles_champion_2026": "Arthur Fils",
+    "womens_singles_champion_2026": "Coco Gauff",
+    "assets": [
+      "assets/08_Aug/13_Cincinnati_Open/logo_Cincinnati_Open.jpg",
+      "assets/08_Aug/13_Cincinnati_Open/men_Arthur_Fils.jpg",
+      "assets/08_Aug/13_Cincinnati_Open/women_Coco_Gauff.jpg"
+    ]
+  },
+  {
+    "order": "14",
+    "calendar_month_as_supplied": "Aug-Sep",
+    "tournament": "US Open",
+    "mens_singles_champion_2026": "Alexander Zverev",
+    "womens_singles_champion_2026": "Elena Rybakina",
+    "assets": [
+      "assets/08_Aug-Sep/14_US_Open/logo_US_Open.png",
+      "assets/08_Aug-Sep/14_US_Open/men_Alexander_Zverev.jpg",
+      "assets/08_Aug-Sep/14_US_Open/women_Elena_Rybakina.jpg"
+    ]
+  },
+  {
+    "order": "15",
+    "calendar_month_as_supplied": "Sep-Oct",
+    "tournament": "China Open",
+    "mens_singles_champion_2026": "Novak Djokovic",
+    "womens_singles_champion_2026": "Zheng Qinwen",
+    "assets": [
+      "assets/09_Sep-Oct/15_China_Open/logo_China_Open.png",
+      "assets/09_Sep-Oct/15_China_Open/men_Novak_Djokovic.jpg",
+      "assets/09_Sep-Oct/15_China_Open/women_Zheng_Qinwen.jpg"
+    ]
+  },
+  {
+    "order": "16",
+    "calendar_month_as_supplied": "Oct",
+    "tournament": "Rolex Shanghai Masters",
+    "mens_singles_champion_2026": "Alejandro Davidovich Fokina",
+    "womens_singles_champion_2026": null,
+    "assets": [
+      "assets/10_Oct/16_Shanghai_Masters/logo_Shanghai_Masters.png",
+      "assets/10_Oct/16_Shanghai_Masters/men_Alejandro_Davidovich_Fokina.jpg"
+    ]
+  },
+  {
+    "order": "17",
+    "calendar_month_as_supplied": "Oct",
+    "tournament": "Wuhan Open",
+    "mens_singles_champion_2026": null,
+    "womens_singles_champion_2026": "Maja Chwalińska",
+    "assets": [
+      "assets/10_Oct/17_Wuhan_Open/logo_Wuhan_Open.png",
+      "assets/10_Oct/17_Wuhan_Open/women_Maja_Chwalinska.jpg"
+    ]
+  },
+  {
+    "order": "18",
+    "calendar_month_as_supplied": "Nov",
+    "tournament": "Rolex Paris Masters",
+    "mens_singles_champion_2026": "Carlos Alcaraz",
+    "womens_singles_champion_2026": null,
+    "assets": [
+      "assets/11_Nov/18_Paris_Masters/logo_Paris_Masters.jpg",
+      "assets/11_Nov/18_Paris_Masters/men_Carlos_Alcaraz.jpg"
+    ]
+  }
+]
