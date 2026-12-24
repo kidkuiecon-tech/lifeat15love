@@ -19,7 +19,7 @@ Luxilon Fuel 125 เอ็นแดงสายสปิน เข้ากั�
 คริสต์มาสนี้ ให้เอ็นใหม่เป็นของขวัญไม้คู่ใจกันค่ะ 🎅
 ไม้ของคุณเปลี่ยนเอ็นครั้งล่าสุดเมื่อไหร่ คอมเมนต์บอกกันได้นะคะ 👇
 
-📍 รายละเอียดเพิ่มเติมถามได้ที่ CV Collective
+📍 สนใจสั่งซื้อได้ที่ Wilson Thailand ทาง TikTok
 👉 ถ้าชอบคลิปนี้ อย่าลืมกดไลก์ กดแชร์ แล้วติดตามกันด้วยนะคะ
 TikTok @lifeat15_love · FB / IG @lifeat15love
 
@@ -28,5 +28,5 @@ TikTok @lifeat15_love · FB / IG @lifeat15love
 ## แบบสั้น (TikTok)
 
 X'Mas String Ho ho ho 🎅🎄 เอ็นที่โค้ชนุ่นใช้ ก็คือตัวนี้ละค้าบ 🎾 Luxilon Fuel 125 สายสปิน เข้ากันกับ Wilson Defyer เลย ❤️💚 ไม้ของคุณเปลี่ยนเอ็นครั้งล่าสุดเมื่อไหร่คะ 👇
-📍 ถามเพิ่มเติมได้ที่ CV Collective
+📍 สนใจสั่งซื้อได้ที่ Wilson Thailand ทาง TikTok
 #lifeat15love #เทนนิส #tennis #LuxilonFuel #WilsonDefyer #เอ็นเทนนิส #ChristmasTennis
