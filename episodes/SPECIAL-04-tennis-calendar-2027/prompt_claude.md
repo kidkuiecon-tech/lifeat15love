@@ -26,3 +26,6 @@ Retain the existing Thai VO script; revise only where needed to match official c
 - Validate exactly 18 scene entries, 19 logo reference images (two for Qatar) and 32 trophy/winner photo references (17 men, 15 women).
 - Review the manifest notes; source imagery is reference-only until publication rights and brand usage are cleared. Keep a credit/source list and flag every unlicensed asset. Do not remove watermarks or misrepresent endorsement.
 - Return revised storyboard, Thai VO script, silent MP4 preview and asset/credit checklist. Do not publish automatically.
+
+## Stadium BG add-on
+Read [background_inserts.md](background_inserts.md) and [bg_manifest.csv](bg_manifest.csv). Ask the owner for the privately provided `Lifeat15love_Tennis_Stadium_BG_Pack.zip` and extract it next to the champion asset ZIP. It contains 23 real venue backgrounds for 18 scene entries: two Canadian cities and four alternate Grand Slam angles. Insert the corresponding real venue as establishing shot/softened background (see insert instructions), preserve the 2:00 duration and keep on-screen names legible. This repo contains instructions and source links only; the image binaries are in the privately supplied ZIP.
