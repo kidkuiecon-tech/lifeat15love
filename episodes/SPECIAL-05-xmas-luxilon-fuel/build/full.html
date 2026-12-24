@@ -1,0 +1,66 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:A;src:url(fonts/Anuphan.ttf);font-weight:100 700}
+@font-face{font-family:K;src:url(fonts/Kanit-Bold.ttf);font-weight:700}
+@font-face{font-family:K;src:url(fonts/Kanit-SemiBold.ttf);font-weight:600}
+*{margin:0;box-sizing:border-box}html,body{background:transparent}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;color:#fff;font-family:A;text-shadow:0 2px 18px #0a1020aa}
+canvas,#gr{position:absolute;inset:0}
+.p{position:absolute;left:70px;width:900px;bottom:290px;opacity:0}
+h1{font:700 92px/1.3 K;white-space:nowrap}h1 .y,.y{color:#DDF247}
+.s{font-size:46px;line-height:1.45;font-weight:600}
+h2{font:600 44px/1.35 K;margin-bottom:14px;background:#0f5c46;display:table;padding:4px 28px;border-radius:40px;text-shadow:none}
+.p.up{bottom:285px;width:940px}.p.up h1{font-size:80px}.p.up h2{background:#fff;color:#0f5c46}
+.r{opacity:0}
+.b{display:grid;grid-template-columns:215px 1fr 84px;align-items:center;font-size:42px;font-weight:600;height:64px}
+.b i{height:20px;border-radius:10px;background:#ffffff38;display:block;overflow:hidden}.b u{display:block;height:100%;border-radius:10px;background:#fff}
+.b.top u{background:#DDF247}.b em{font:600 46px K;text-align:right}
+.n{font-size:32px;line-height:1.45;font-weight:500;color:#ffe3e4}
+#still{display:none;position:absolute;left:60px;width:960px;top:1075px;text-shadow:none}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 24px}.g div{border-top:3px solid #ffffff66;padding-top:6px}
+.g small{font-size:28px;color:#ffe3e4;font-weight:500;display:block}.g b{font:600 40px/1.35 K;white-space:nowrap}
+.sb{display:grid;grid-template-columns:repeat(5,1fr);margin:18px 0 12px;border-top:3px solid #ffffff66;padding-top:8px}.sb b{font:700 56px/1.15 K;display:block}.sb div{font-size:30px;font-weight:500}
+</style><canvas id=c width=1080 height=1920></canvas><div id=gr></div><canvas id=d width=1080 height=1920></canvas>
+<div class="p up" data-t="0,3"><h1 style="font-size:78px"><div class=r>คริสต์มาสนี้</div><div class="r y">ช้อปเอ็นใหม่ให้ไม้คุณไหมคะ</div></h1></div>
+<div class=p data-t="3,6"><h1><div class=r>ช้อปได้ที่</div><div class="r y" data-d=.45>CV Collective</div></h1></div>
+<div class="p up" data-t="6,8.6"><h1><div class=r>ที่โค้ชนุ่นใช้</div><div class="r y" data-d=1>ก็คือตัวนี้ละค้าบ</div></h1></div>
+<div class=p data-t="8.6,12.1"><h1 class=r style="font-size:100px">Luxilon Fuel 125</h1><div class="s r y" data-d=.9 style="font-size:56px">เข้ากันกับ Wilson Defyer เลย</div></div>
+<div class=p data-t="12.1,15.4"><h2 class=r>คุณสมบัติเบื้องต้น</h2><h1 style="font-size:76px"><div class=r data-d=.45>โพลี <span class="r y" data-d=1.3>ทรง 8 เหลี่ยม</span></div><div class=r data-d=2.1>ขนาด 1.25 มม. (17)</div></h1><div class="s r" data-d=2.5 style="font-size:40px">ยาว 12.2 ม. · ตึงไม่เกิน 25.5 กก. (56 ปอนด์)</div></div>
+<div class="p up" data-t="15.4,18.75"><h1 style="font-size:76px"><div class=r data-d=.1>เคลือบ NitroGlyde</div><div class="r y" data-d=.9>ลื่น ดีดกลับไว</div></h1></div>
+<div class=p data-t="18.75,24.85" style="bottom:270px"><h2 class=r>คะแนนบนซอง เต็ม 10</h2><div class="b r top" data-d=.95 data-v=10>สปิน<i><u></u></i><em>10</em></div><div class="b r" data-d=2.1 data-v=9.5>พลัง<i><u></u></i><em>9.5</em></div><div class="b r" data-d=3.2 data-v=9>คอนโทรล<i><u></u></i><em>9</em></div><div class="b r" data-d=3.4 data-v=9>ความทน<i><u></u></i><em>9</em></div><div class="b r" data-d=4.75 data-v=8>ความนุ่ม<i><u></u></i><em>8</em></div></div>
+<div class="p up" data-t="24.85,28.1"><h2 class=r>เหมาะกับใคร</h2><div class="s r y" data-d=.4 style="font-size:54px">สายท็อปสปิน สวิงเร็ว ตีเต็มวง</div><div class="s r" data-d=1.2>ตีหนักจากท้ายคอร์ต อยากให้ลูกมุดลง</div></div>
+<div class=p data-t="28.1,32.4"><div class="s r" data-d=.2 style="font-size:54px">รายละเอียดเพิ่มเติม ถามได้ที่</div><h1 class="r y" data-d=2 style="font-size:104px">CV Collective</h1></div>
+<div class="p up" data-t="32.4,99"><h1 class="r y">Merry Christmas</h1><div class="s r">LIKE · SHARE · FOLLOW</div><div class="s r" style="font-size:39px;white-space:nowrap">TikTok @lifeat15_love · FB / IG @lifeat15love</div></div>
+<div id=still><h2 style="margin-bottom:4px">ตัวที่โค้ชนุ่นใช้ คู่กับ Wilson Defyer</h2><h1>Luxilon Fuel 125</h1><div class=g><div><small>วัสดุ</small><b>โพลีเอสเตอร์</b></div><div><small>รูปทรง</small><b>8 เหลี่ยม</b></div><div><small>ขนาดเส้น</small><b>1.25 มม. (17)</b></div><div><small>เคลือบผิว</small><b>NitroGlyde</b></div><div><small>ความยาว</small><b>12.2 ม.</b></div><div><small>ตึงสูงสุด</small><b>25.5 กก.</b></div></div>
+<div class=sb><div><b class=y>10</b>สปิน</div><div><b>9.5</b>พลัง</div><div><b>9</b>คอนโทรล</div><div><b>9</b>ความทน</div><div><b>8</b>ความนุ่ม</div></div><div class=s style="font-size:38px">เหมาะกับสายท็อปสปิน สวิงเร็ว ตีหนักจากท้ายคอร์ต</div><div class=n>รายละเอียดเพิ่มเติมถามได้ที่ CV Collective<br>สเปกและคะแนน (เต็ม 10) จากซอง Luxilon</div></div>
+<script>
+let x=c.getContext('2d');const X0=x,X1=d.getContext('2d'),R=i=>{let v=Math.sin(i*127.1+3)*43758.5;return v-Math.floor(v)},cl=v=>Math.max(0,Math.min(1,v)),eo=v=>1-(1-cl(v))**3;
+// ---- 2D scene + santa (Canva artwork)
+const IM=n=>{const q=new Image();q.src=n;return q},SC=IM('scene.png'),SB=IM('s_base.png'),SR=IM('s_rk.png'),BL=IM('s_ball.png');
+const LT=[[276, 255], [297, 254], [261, 283], [260, 429], [385, 481], [215, 482], [257, 599], [412, 610], [384, 638], [178, 636], [368, 735], [252, 761], [416, 777], [100, 814], [230, 839], [437, 851], [363, 928], [124, 987], [192, 1022], [448, 1109], [353, 1165], [301, 1209]];
+// k: px scale; feet anchored at X,Y
+function santa2(X,Y,k,t,hop){const w=t*Math.PI*1.6,bob=Math.sin(w*2)*.012,sw=Math.sin(w)*.022;x.save();x.translate(X,Y);
+x.save();x.globalAlpha=.18*(1-Math.min(1,hop/160));x.fillStyle='#5a2a3a';x.beginPath();x.ellipse(0,2,170*k,15*k,0,0,7);x.fill();x.restore();
+x.translate(0,-hop);x.rotate(sw);x.scale(k*(1-bob),k*(1+bob));x.translate(-300,-728);
+x.save();x.translate(118,352);x.rotate(Math.sin(w*2-.4)*.13);x.translate(-118,-352);x.drawImage(SR,0,0);x.restore();
+x.drawImage(SB,0,0);
+const p=(t/1.25)%1,up=4*p*(1-p)*105;x.save();x.translate(521,306-up);x.rotate(t*3.2*(up>2?1:1));x.drawImage(BL,-44,-44);x.restore();x.restore()}
+const OY=-95;
+function pine(u,mode){const z=1+.012*u;x.save();x.translate(290,1200);x.scale(z,z);x.translate(-290,-1200);x.drawImage(SC,0,OY,1080,SC.height*1080/SC.width);
+x.globalCompositeOperation='lighter';LT.forEach((p,i)=>{const o=Math.max(0,Math.sin(u*4.5+i*2.4)),r=26;const h=x.createRadialGradient(p[0],p[1]+OY,1,p[0],p[1]+OY,r);h.addColorStop(0,`rgba(255,226,140,${.75*o})`);h.addColorStop(1,'rgba(255,200,90,0)');x.fillStyle=h;x.fillRect(p[0]-r,p[1]+OY-r,2*r,2*r)});
+{const sx=296,sy=262+OY,r=170+18*Math.sin(u*4),h=x.createRadialGradient(sx,sy,8,sx,sy,r);h.addColorStop(0,'rgba(255,214,110,.5)');h.addColorStop(1,'rgba(255,190,80,0)');x.fillStyle=h;x.fillRect(sx-r,sy-r,2*r,2*r)}
+x.restore();if(mode==2)return;
+const T=mode?0:cl((u-.2)/1.15),e=mode?1:T,dx=mode?0:(1-e)*560,hop=mode?0:Math.abs(Math.sin(T*Math.PI*3))*85*(1-T*.45);santa2(805+dx,1285,.92,u,hop)}
+// ---- snow
+const F=[...Array(130)].map((_,i)=>{const z=R(i+7)**2;return{x:R(i)*1140-30,o:R(i+99),r:2.2+z*8,v:110+z*230,a:.45+R(i+5)*.45,s:.6+R(i+61)}});
+let TY=9e9,TY2=0;function snow(t,k){for(let i=0;i<F.length*k;i++){const f=F[i],st=t<900?i*.02:0;const D=f.v*(t+(st?0:50))-(st?f.o*500:0)+(st?0:f.o*2000);if(D<0)continue;const y=D%1980-20;if(y>TY&&y<TY2&&f.x<1010)continue;x.globalAlpha=f.a;x.fillStyle='#fff';if(f.r>6){const g=x.createRadialGradient(0,0,0,0,0,f.r);g.addColorStop(0,'#fff');g.addColorStop(.5,'#ffffffcc');g.addColorStop(1,'#fff0');x.save();x.translate(f.x+22*Math.sin(t*f.s+i),y);x.fillStyle=g;x.beginPath();x.arc(0,0,f.r,0,7);x.fill();x.restore()}else{x.beginPath();x.arc(f.x+22*Math.sin(t*f.s+i),y,f.r*.75,0,7);x.fill()}}x.globalAlpha=1}
+// start, gradient start y, solid y, pine?
+const G=[[0,1285,1530,0,1],[3,1290,1450,1],[6,1285,1530,0,1],[8.6,1130,1340],[12.1,1010,1245],[15.4,1285,1530,0,1],[18.75,985,1225],[21.7,1060,1270],[24.85,1285,1530,0,1],[28.1,1290,1450,1],[32.4,1285,1530,0,1]];
+function setT(t,st){X0.clearRect(0,0,1080,1920);X1.clearRect(0,0,1080,1920);let g=G.filter(q=>t>=q[0]).pop();if(st)g=[0,930,1085];const u=t-g[0];
+x=X0;if(g[3])pine(u,g[0]>20);
+const a=g[1],b=g[2],noon=g[4];
+gr.style.background=noon?`linear-gradient(180deg,rgba(38,128,98,0) ${a}px,rgba(34,122,93,.42) ${a+(b-a)*.4}px,rgba(24,104,78,.88) ${a+(b-a)*.75}px,#14664d ${b}px,#0b4535 ${b+210}px,#05271e 1920px)`:`linear-gradient(180deg,rgba(207,38,48,0) ${a}px,rgba(207,38,48,.38) ${a+(b-a)*.4}px,rgba(200,34,45,.86) ${a+(b-a)*.75}px,#bf1f2b ${b}px,#8a1220 ${b+260}px,#560912 1920px)`;
+TY=st?1070:noon?1370:({18.75:1230,21.7:1230,12.1:1300}[g[0]]||1360);TY2=st?1860:noon?1650:1665;x=X1;snow(t,st?.45:1);
+still.style.display=st?'block':'none';if(st)santa2(962,1885,.31,.3,0);
+document.querySelectorAll('.p').forEach(p=>{const[a,b]=p.dataset.t.split(',').map(Number),u=t-a,on=!st&&t>=a&&t<b;p.style.opacity=on?cl((b-t)/.12):0;if(!on)return;
+[...p.querySelectorAll('.r')].forEach((r,i)=>{const dl=r.dataset.d?+r.dataset.d:.05+i*.2,e=eo((u-dl)/.35);r.style.opacity=e;if(r.tagName!='SPAN')r.style.transform=`translateY(${(1-e)*24}px)`;const v=r.dataset.v;if(v)r.querySelector('u').style.width=v*10*eo((u-dl)/.8)+'%'})})}
+</script>
