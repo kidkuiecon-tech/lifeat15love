@@ -1,0 +1,11 @@
+# Claude handoff — 2025–26 racket evolution photo update
+
+Read `2025-2026-photo-manifest.csv` in this episode and the user-provided `Lifeat15love_2025-26_Missing_Photos.zip` (attach the ZIP directly or use the user's separately shared private asset folder). Read the ZIP's `README.txt` and `manifest.csv`. The ZIP contains 6 athlete photos (5 from 2025–26, Alex de Minaur from 2024 as explicit fallback), and 3 exact 2026 HEAD product references. Khachanov is NOT FOUND; no substitute. Never imply pro-stock construction equals the marketing retail model. Review Tiafoe's racket, since branding is not legible. No AI-generated images, repainting, or false attribution.
+
+## Animation direction
+- Preserve the existing historical animated ranking chart through 2024.
+- At entry into 2025, smoothly morph the vertical bars into horizontal bars; make this a continuous transition, not an abrupt scene cut. Keep color identity, ranking, labels and motion coherent. Timeline then shows only 2025 and 2026 in this final redesigned segment.
+- Keep the left area for the continuously animated horizontal bar chart; use the right area to progressively introduce the three leading brands' top three marketed racket models (9 model cards in total), dated 2025–26, with the athlete marketed as the representative of each model/family. Use the existing project data and verify recency, ranking metric and official athlete associations; label unavailable facts and do not invent market-share rankings.
+- In the right area, use an exact-version product image and a real athlete photo when both are approved. Show brand, marketed model, model year, and athlete name. Never suggest the athletes endorse Lifeat15love.
+- Respect all attribution and licence requirements listed in the manifest. Do not publish REFERENCE_ONLY_PERMISSION_PENDING photographs; use a text-only product card until written permission is obtained. For NOT FOUND, use a text placeholder; no replacement player or incorrect product. No photos from Getty, ATP/WTA, Reuters or AP without permission.
+- Keep the visual identity, narration, chart data, and previous segments of the existing project unless explicitly revised. Check the final footage for truthful credits, legibility and no misplaced or distorted products. Include source credits in end credits or description as required.
