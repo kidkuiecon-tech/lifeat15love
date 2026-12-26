@@ -73,4 +73,4 @@ Source footage อยู่ใน OneDrive ของเจ้าของงา�
 
 ## Beyond the Baseline · EP.04 — Nick Kyrgios
 
-[THE BEAUTIFUL CHAOS · production pack](episodes/ATHLETE-04-kyrgios/README.md) · [Thai narration and English Think quotes](episodes/ATHLETE-04-kyrgios/narration_th.txt) · [Storyboard](episodes/ATHLETE-04-kyrgios/brief.md) · [Claude handoff](episodes/ATHLETE-04-kyrgios/prompt_claude.md). K&K as the emotional climax; the two clips and original soundtrack are supplied separately in the owner's private ZIP. Draft for review; verify rights before publishing.
+[THE BEAUTIFUL CHAOS · production pack](episodes/ATHLETE-04-kyrgios/README.md) · [Thai narration and English Think quotes](episodes/ATHLETE-04-kyrgios/narration_th.txt) · [Storyboard](episodes/ATHLETE-04-kyrgios/brief.md) · [Claude handoff](episodes/ATHLETE-04-kyrgios/prompt_claude.md). K&K as the emotional climax; the two clips, original soundtrack, 15 licensed photos and five Brisbane video stills are in the episode assets. Draft for review; verify rights before publishing.

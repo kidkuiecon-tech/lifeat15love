@@ -17,9 +17,11 @@ Sports Character Documentary × Basketball Mixtape. Strong contrast, black/charc
 The specific event/years must be accurate. V02 is the Brisbane 2026 reunion, not Australian Open 2022. Select source cuts after viewing full videos; previous inspection sampled frames, not full audio. Original video audio may contain third-party music, so mute it unless rights are cleared; add separately cleared court ambience. Retain image framing, credits and source context. Square 576×576 clips on vertical background with blurred margins: no crop that loses players or ball; do not remove source marks to imply ownership.
 
 ## Soundtrack
-Use provided Beautiful_Chaos_HipHop.wav (150 seconds, 48 kHz stereo) or MP3. Original instrumental, African-American hip-hop cultural influence, basketball-mixtape feel, 94 BPM target, boom-bap drums/trap hats, bass, sparse piano. Intended arc: swag → intensity → vulnerable breakdown → celebratory K&K beat drop → resilient closing. Timing cues are approximate: align to actual beat and speech; technical decoding and levels were checked, but audio was not aurally auditioned. No unrelated commercial tracks. Duck soundtrack under VO; keep quotes clear and avoid clipping.
+Use assets/audio/Beautiful_Chaos_HipHop.mp3 or restore the original 150-second 48 kHz stereo WAV with `python assets/audio/restore_wav.py`. Original instrumental, African-American hip-hop cultural influence, basketball-mixtape feel, 94 BPM target, boom-bap drums/trap hats, bass, sparse piano. Intended arc: swag → intensity → vulnerable breakdown → celebratory K&K beat drop → resilient closing. Timing cues are approximate: align to actual beat and speech; technical decoding and levels were checked, but audio was not aurally auditioned. No unrelated commercial tracks. Duck soundtrack under VO; keep quotes clear and avoid clipping.
 
-## Picture list (reference needs, not actual downloaded photos)
+## Picture plan (actual archived photos and remaining exact-event reference needs)
+
+See [real photo assets and contact index](assets/photo_references.md): 15 licensed Wikimedia Commons JPEGs plus 5 Brisbane stills from V02. Use appropriately dated photos; the reference needs below are not all supplied as exact-event photos.
 P01 Nick Kyrgios playing basketball / NBA jersey (off-court)
 P02 Nick Kyrgios vs Nadal at Wimbledon 2014, match action
 P03 Nick Kyrgios reacting / speaking to umpire at a dated match
