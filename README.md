@@ -10,6 +10,10 @@
 
 ชุดนี้เป็นต้นฉบับสำหรับผลิตวิดีโอ ลิงก์สื่อภายนอกยังไม่มีไฟล์ต้นฉบับหรือใบอนุญาตแนบมา
 
+### ผลงาน EP.1 (ผลิตแล้ว)
+
+ไฟล์ส่งงานอยู่ใน [`episodes/EP01-tennis-strings/output/`](episodes/EP01-tennis-strings/output/) · วิธี render ใหม่และขั้นตอนทำ EP.02 อยู่ใน [PRODUCTION.md](episodes/EP01-tennis-strings/PRODUCTION.md) · เครดิตและสถานะสิทธิ์ภาพอยู่ใน [CREDITS.md](episodes/EP01-tennis-strings/CREDITS.md)
+
 ## MaxSpin AutoTennis × Life at 15 Love · Mini Series (3 EP)
 
 เริ่มที่ [Production brief (Draft)](episodes/MaxSpin-AutoTennis/brief.md) — EP.1 Court Review & Meet the Owners, EP.2 Intermediate Training Advertorial, EP.3 Backhand Slice Coaching Experience. รอฟุตเทจจริงก่อนจัดทำบทพากย์ฉบับสุดท้ายและ shot-by-shot edit plan; ห้ามเผยแพร่โดยอัตโนมัติ
