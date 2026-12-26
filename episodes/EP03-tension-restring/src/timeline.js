@@ -1,0 +1,70 @@
+// EP03 timeline (series finale). All times are VOICE-OVER seconds (vo). Absolute = vo + OFF.
+window.OFF = 0.4;
+window.VO_END = 114.48;
+window.END = 117.38;
+window.EP_LABEL = 'TENNIS STRINGS 101 · EP.3/3';
+
+window.SHOTS = [
+  { a: -0.4,  b: 2.2,   k: 'versus' },
+  { a: 2.2,   b: 4.6,   k: 'broll', clip: 'B01', tag: 'ขึ้นกี่ปอนด์ดี?', big: 'ใครเลือกถูก?', big2: '' },
+  { a: 4.6,   b: 9.42,  k: 'throat' },
+  { a: 9.42,  b: 14.42, k: 'range' },
+  { a: 14.42, b: 18.24, k: 'machine' },
+  { a: 18.24, b: 21.44, k: 'startTitle' },
+  { a: 21.44, b: 32.92, k: 'startSplit' },
+  { a: 32.92, b: 43.90, k: 'otherRange', sum: 35.36, mid: 37.68, poly: 40.00 },
+  { a: 43.90, b: 45.92, k: 'broll', clip: 'B02', tag: 'ทดลองทีละ 2 ปอนด์', big: 'เหมาะกับเราไหม?', big2: '' },
+  { a: 45.92, b: 50.42, k: 'dial' },
+  { a: 50.42, b: 54.24, k: 'dial' },
+  { a: 54.24, b: 57.58, k: 'dial' },
+  { a: 57.58, b: 60.04, k: 'dial' },
+  { a: 60.04, b: 62.90, k: 'broll', clip: 'B03', tag: 'ทดลองแบบแฟร์ ๆ', big: 'เปลี่ยนแค่', big2: 'ความตึง' },
+  { a: 62.90, b: 65.96, k: 'variables' },
+  { a: 65.96, b: 70.48, k: 'checks3' },
+  { a: 70.48, b: 73.96, k: 'cross' },
+  { a: 73.96, b: 78.34, k: 'notch' },
+  { a: 78.34, b: 82.96, k: 'stuck' },
+  { a: 82.96, b: 87.42, k: 'broll', clip: 'B04', tag: 'จุดที่ 3', big: 'คุมความลึก', big2: 'ได้เหมือนเดิม?' },
+  { a: 87.42, b: 91.24, k: 'decay' },
+  { a: 91.24, b: 96.18, k: 'decide' },
+  { a: 96.18, b: 104.52, k: 'notebook' },
+  { a: 104.52, b: 118.14, k: 'summary', list: 104.52, finale: 107.06, cta: 110.72 }
+];
+
+window.SUBS = [
+  [0.00, 4.18, 'เพื่อนขึ้นเอ็น 55 ปอนด์ เราขึ้น 45 ใครเลือกถูกคะ?', 'My friend strings at 55 lbs and I string at 45. Who got it right?'],
+  [4.60, 6.70, 'ลองพลิกดูตรงคอไม้ของเราก่อนค่ะ', 'First, flip your racquet and check the throat.'],
+  [6.70, 9.04, 'มองหาคำว่า String Tension', 'Look for the words “String Tension”.'],
+  [9.42, 14.42, 'สมมติว่าไม้ระบุ 45–55 ปอนด์ ค่ากลางก็คือ 50 ค่ะ', 'Say it reads 45–55 lbs: the midpoint is 50.'],
+  [14.42, 17.94, 'ตัวเลขที่เราบอกช่าง คือแรงดึงที่ตั้งบนเครื่องตอนขึ้นเอ็น', 'The number you give your stringer is the pull set on the machine.'],
+  [18.24, 21.44, 'ถ้าเพิ่งลองไม้รุ่นนี้ Tennis Warehouse แนะนำว่า', 'If the racquet is new to you, Tennis Warehouse suggests:'],
+  [21.44, 26.66, 'ถ้าใช้ Synthetic Gut, มัลติ หรือเอ็นธรรมชาติ ลองเริ่มที่ค่ากลางได้เลยค่ะ', 'with synthetic gut, multifilament or natural gut, start at the midpoint.'],
+  [26.66, 30.68, 'ส่วนโพลีที่มักจะแข็งกว่า ลองต่ำกว่าค่ากลาง 2 ปอนด์', 'With stiffer poly, try 2 lbs below the midpoint.'],
+  [30.68, 32.92, 'ไม้ตัวอย่างนี้ก็จะเป็น 48 ค่ะ', 'For this example racquet, that is 48.'],
+  [32.96, 35.12, 'เช่น ไม้ระบุ 50–60 ปอนด์', 'For example, a racquet marked 50–60 lbs:'],
+  [35.36, 38.95, 'เอาสองค่ามาบวกกันแล้วหารสอง ได้ค่ากลาง 55', 'add the two and divide by two: the midpoint is 55.'],
+  [39.62, 43.45, 'ถ้าใช้โพลี ก็ลดลงอีก 2 ปอนด์ เหลือ 53 ค่ะ', 'With poly, take off 2 more lbs: 53.'],
+  [43.90, 45.60, 'แล้วจะรู้ได้ยังไงว่าเหมาะกับเรา?', 'So how do you know it suits you?'],
+  [45.92, 50.20, 'สมมติใช้มัลติ 50 ปอนด์ สวิงตามปกติแล้วลูกยังตกสั้น', "Say you use multi at 50 lbs and normal swings still land short."],
+  [50.42, 53.84, 'อยากให้ลูกไปลึกขึ้น ครั้งหน้าลองลดเหลือ 48', 'If you want more depth, try 48 next time.'],
+  [54.24, 57.28, 'ถ้าตีเลยเส้นหลังบ่อย อยากลองเพิ่มการควบคุม', 'If you often hit long and want more control,'],
+  [57.58, 60.04, 'ลองขยับจาก 50 เป็น 52 ค่ะ', 'try moving from 50 to 52.'],
+  [60.04, 62.90, 'ใช้ไม้เดิม เอ็นรุ่นเดิม ขนาดเดิม', 'Same racquet, same string, same gauge,'],
+  [62.90, 65.60, 'เปลี่ยนแค่ความตึง จะได้รู้ว่าชอบแบบไหน', 'change only the tension, and you will learn what you like.'],
+  [65.96, 68.38, 'ทีนี้ เอ็นยังไม่ขาด ต้องเปลี่ยนไหม?', "Now, if the strings haven't broken, should you change them?"],
+  [68.72, 70.48, 'ลองสังเกต 3 อย่างค่ะ', 'Check three things.'],
+  [70.48, 73.96, '1 ดูตรงจุดที่เอ็นไขว้กัน มีรอยบากลึกไหม', 'One: where the strings cross, are there deep notches?'],
+  [74.30, 77.80, 'ถ้าใช้มัลติ ดูด้วยว่าเส้นใยรุ่ยจนบางลงมากหรือยัง', 'With multi, also check whether fraying has thinned the string a lot.'],
+  [78.34, 82.96, '2 สังเกตเอ็นเส้นตั้งที่เคยดีดกลับ ตอนนี้เลื่อนแล้วค้างบ่อยขึ้นไหม', 'Two: do mains that used to snap back now slide and stay out of place more often?'],
+  [82.96, 87.42, '3 เวลาตีลูกเดิม ๆ เรายังคุมความลึกได้เหมือนเดิมหรือเปล่า?', 'Three: on your usual shots, can you still control depth like before?'],
+  [87.64, 90.64, 'เอ็นค่อย ๆ เสียความตึง และเสียดสีกันมากขึ้นได้', 'Strings gradually lose tension and can rub against each other more.'],
+  [90.64, 94.36, 'ถ้าเอ็นสึกมาก หรือฟีลเปลี่ยนต่อเนื่องจนคุมลูกยาก', 'If they are badly worn, or the feel keeps changing until control is hard,'],
+  [94.52, 96.18, 'ก็ถึงเวลาลองเปลี่ยนค่ะ', "it's time to try a restring."],
+  [96.18, 98.44, 'ครั้งหน้าที่ขึ้นเอ็น ถ่ายรูปซอง', 'Next time you restring, photograph the pack,'],
+  [98.44, 101.50, 'จดปอนด์ วันที่ขึ้น และชั่วโมงที่ตีไว้', 'note the tension, the date and the hours you play,'],
+  [101.50, 104.22, 'จะได้รู้ว่าเอ็นชุดหนึ่งอยู่กับเราได้นานแค่ไหน', 'so you know how long one set lasts you.'],
+  [104.52, 106.70, 'แล้วเพื่อน ๆ ใช้เอ็นอะไร กี่ปอนด์กันคะ?', 'Which string and tension are you using?'],
+  [107.06, 110.34, 'ขอบคุณที่ดู Tennis Strings 101 ครบทั้ง 3 ตอนนะคะ', 'Thank you for watching all three episodes of Tennis Strings 101.'],
+  [110.72, 113.34, 'ถ้าชอบคลิปนี้ อย่าลืมกดไลก์ กดแชร์', "If you liked this clip, don't forget to like and share"],
+  [113.34, 114.48, 'แล้วติดตามกันด้วยนะคะ', 'and follow along!']
+];
