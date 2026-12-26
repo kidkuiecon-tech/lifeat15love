@@ -23,6 +23,7 @@
 
 [ชุดผลิต EP.2](episodes/EP02-shape-gauge/README.md) · [บทพากย์](episodes/EP02-shape-gauge/narration_th.txt) · [คิวตัดต่อ](episodes/EP02-shape-gauge/brief.md)
 
+
 ## Tennis Strings 101 · EP.3 ขึ้นเอ็นกี่ปอนด์? ยังไม่ขาด เปลี่ยนเมื่อไหร่?
 
 [ชุดผลิตตอนจบ](episodes/EP03-tension-restring/README.md) · [บทพากย์](episodes/EP03-tension-restring/narration_th.txt) · [คิวตัดต่อ](episodes/EP03-tension-restring/brief.md)
