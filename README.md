@@ -1,5 +1,18 @@
 # Life at 15 Love 🎾
 
+## 📚 Series · Tennis Strings 101 — รู้เรื่องเอ็นเทนนิสใน 6 นาที (ผลิตแล้ว)
+
+| ตอน | หัวข้อ | ไฟล์ส่งงาน (MP4 9:16 · ปก · SRT TH/EN · แคปชัน) |
+|---|---|---|
+| EP.01 | เอ็นเทนนิส 4 ประเภท เลือกแบบไหนดี | [EP01-tennis-strings/output](episodes/EP01-tennis-strings/output/) |
+| EP.02 | ยิ่งเหลี่ยม ยิ่งสปินจริงไหม (รูปทรงและขนาดเอ็น) | [EP02-shape-gauge/output](episodes/EP02-shape-gauge/output/) |
+| EP.03 | ขึ้นเอ็นกี่ปอนด์ · ยังไม่ขาด เปลี่ยนเมื่อไหร่ | [EP03-tension-restring/output](episodes/EP03-tension-restring/output/) |
+| SPECIAL 02 | 10 สูตรขึ้นเอ็น Hybrid ฉบับ Wilson × Luxilon (ฉบับล่าสุด มีเสียงฟีลทุกสูตร) | [SPECIAL-02-hybrid-top10/Thailand/output](episodes/SPECIAL-02-hybrid-top10/Thailand/output/) (`SP02WL_*`) |
+
+- ฉบับก่อนหน้าของ SPECIAL 02 (สากล `SP02_*` และร้านไทย `SP02TH_*`) เก็บไว้เป็นประวัติ
+- กติกาของซีรีส์: ไม่ระบุราคาสินค้าในเสียง บนจอ ตารางสรุป และแคปชัน (ใส่ลิงก์ร้านในแคปชันได้) · ใช้ภาพสินค้าจริงพร้อมเครดิต ไม่ crop และไม่สร้างซองจำลองด้วย AI · B-roll เทนนิสเท่านั้น · ไม่โพสต์โซเชียลอัตโนมัติ
+- วิธี render ใหม่อยู่ใน `PRODUCTION.md` ของแต่ละตอน · เครดิตภาพอยู่ใน `CREDITS.md`
+
 ## Tennis Strings 101 · EP.1 เอ็นเทนนิส 4 ประเภท เลือกแบบไหนดี?
 
 เริ่มที่ [Production brief](episodes/EP01-tennis-strings/brief.md) แล้วอ่าน [บทพากย์](episodes/EP01-tennis-strings/narration_th.txt) และ [แหล่งภาพและข้อมูล](episodes/EP01-tennis-strings/sources.md)
